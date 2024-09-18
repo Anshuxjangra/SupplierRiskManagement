@@ -1,0 +1,41 @@
+.LeftBtnSection{
+    width: 100%;
+    display: flex;
+    align-items:  flex-start;
+    flex-direction: column;
+    background-color: #fff;
+    min-height: 436px;
+    border-radius: 4rem 0rem 0rem 4rem;
+    margin-left: 23px;
+    padding-top: 2rem;
+    justify-content: flex-start;
+}
+
+.ButtonGroupControl{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 89%;
+}
+.headingMineDomain{
+    color: #0F2634;
+    font-size: 32px;
+    font-weight: 700;
+    padding: 1rem 1.4rem;
+    text-align: start;
+}
+
+.btnDesignMine{
+    color: #0F2634;
+    background-color: #fff;
+    border: 1px solid #0F2634;
+    border-radius: 8px;
+    padding: 8px 36px;
+    margin: 1rem 1rem;
+
+}
+.NewRightDesign{
+    background-color: #fff;
+    max-height: 436px;
+}
