@@ -1,0 +1,38 @@
+.leftSection{
+    background-color: #BCDAFF;
+    min-height: 87vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.RightSection{
+    background-color: #0F2634;
+    min-height: 87vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+   
+}
+
+.headingMine {
+    font-weight: 800;
+    font-size: 48px;
+    color: #BCDAFF;
+    max-width: 80%;
+}
+.subHeading{
+font-size: 24px;
+font-weight: 700;
+color: #BCDAFF;
+max-width: 80%;
+}
+
+.subText{
+    margin-top: 1rem;
+    font-size: 20px;
+    font-weight: 400;
+    color: #BCDAFF;
+    max-width: 80%;
+}
