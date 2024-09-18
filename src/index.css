@@ -5,6 +5,9 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* bluish background color given to whole body */
+  background-color: #0f2634;
+
 }
 
 code {

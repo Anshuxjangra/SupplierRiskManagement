@@ -36,3 +36,20 @@ max-width: 80%;
     color: #BCDAFF;
     max-width: 80%;
 }
+/* leanr more button css */
+.learnMore {
+    color: black;
+    background-color: #bcdaff;
+    padding: 0.8em 1.1em;
+    width: 9em;
+    border: none;
+    border-radius: 6px;
+  }
+/* card/image border with shadows and all whit dark nature */
+  .darkCardBorder {
+    border: 2px solid #bcdaff;
+    box-shadow: 0px 4px 40px rgba(188, 218, 255, 0.5),
+      inset 0px 2px 30px rgba(188, 218, 255, 0.3);
+    border-radius: 6px;
+  }
+  
