@@ -1,56 +1,68 @@
-.leftSection{
-    background-color: #BCDAFF;
-    min-height: 87vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.leftSection {
+  background-color: #bcdaff;
+  min-height: 87vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.RightSection{
-    background-color: #0F2634;
-    min-height: 87vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-   
+.RightSection {
+  background-color: #0f2634;
+  min-height: 87vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
 }
 
 .headingMine {
-    font-weight: 800;
-    font-size: 48px;
-    color: #BCDAFF;
-    max-width: 80%;
+  font-weight: 800;
+  font-size: 48px;
+  color: #bcdaff;
+  max-width: 80%;
 }
-.subHeading{
-font-size: 24px;
-font-weight: 600;
-/* color: #BCDAFF; */
-color: #ffffff;
-max-width: 80%;
+.subHeading {
+  font-size: 24px;
+  font-weight: 600;
+  /* color: #BCDAFF; */
+  color: #ffffff;
+  max-width: 80%;
+  font-style: italic;
 }
 
-.subText{
-    margin-top: 1rem;
-    font-size: 20px;
-    font-weight: 400;
-    color: #BCDAFF;
-    max-width: 80%;
+.subText {
+  margin-top: 1rem;
+  font-size: 20px;
+  font-weight: 400;
+  color: #bcdaff;
+  max-width: 80%;
 }
 /* leanr more button css */
 .learnMore {
-    color: black;
-    background-color: #bcdaff;
-    padding: 0.8em 1.1em;
-    width: 9em;
-    border: none;
-    border-radius: 6px;
-  }
+  color: black;
+  background-color: #bcdaff;
+  padding: 0.8em 1.1em;
+  width: 9em;
+  border: none;
+  border-radius: 6px;
+}
 /* card/image border with shadows and all whit dark nature */
-  .darkCardBorder {
-    border: 2px solid #bcdaff;
-    box-shadow: 0px 4px 40px rgba(188, 218, 255, 0.5),
-      inset 0px 2px 30px rgba(188, 218, 255, 0.3);
-    border-radius: 6px;
-  }
-  
+.darkCardBorder {
+  border: 2px solid #bcdaff;
+  box-shadow: 0px 4px 40px rgba(188, 218, 255, 0.5),
+    inset 0px 2px 30px rgba(188, 218, 255, 0.3);
+  border-radius: 6px;
+}
+/* some css for light solution component */
+.lightCardBorder {
+  border: 2px solid black;
+  border-radius: 6px;
+}
+.lightLearnMore {
+  color: white;
+  background-color: #0f2634;
+  padding: 0.8em 1.1em;
+  width: 9em;
+  border: none;
+  border-radius: 6px;
+}
