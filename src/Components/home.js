@@ -1,6 +1,7 @@
 import React from "react";
 import ImagePath from "../images/images";
 import "../Style/Global.css";
+import Domain from "./Domains"
 
 export default function home() {
   return (
@@ -277,6 +278,10 @@ export default function home() {
           </div>
         </div>
         {/* 7th screen ends */}
+
+        {/* domains add start */}
+        <Domain/>
+        {/* {domains end } */}
       </div>
     </div>
   );

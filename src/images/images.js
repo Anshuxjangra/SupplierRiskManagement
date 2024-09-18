@@ -6,6 +6,9 @@ import WMS from './wms.png'
 import RPA from './rpa.png'
 import APS from './aps.png'
 import EMS from './EMS.png'
+import FireflyLightAcousticSystems from "./Firefly_Light_AcousticSystems.png"
+
+
 
 const Images = {
     MindaLogo,
@@ -15,6 +18,7 @@ const Images = {
     WMS,
     RPA,
     APS,
-    EMS
+    EMS,
+    FireflyLightAcousticSystems,
 };
 export default Images;
