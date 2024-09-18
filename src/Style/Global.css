@@ -24,8 +24,9 @@
 }
 .subHeading{
 font-size: 24px;
-font-weight: 700;
-color: #BCDAFF;
+font-weight: 600;
+/* color: #BCDAFF; */
+color: #ffffff;
 max-width: 80%;
 }
 
