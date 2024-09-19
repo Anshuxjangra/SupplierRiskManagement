@@ -19,7 +19,7 @@ export default function Header() {
       </div>
       <div className="righthead">
         <ul>
-          {['Home', 'Polution', 'Domain', 'Plant', 'Bussiness'].map((item) => (
+          {['Home', 'Solution', 'Domain', 'Plant', 'Bussiness'].map((item) => (
             <li
               key={item}
               className={activeItem === item ? 'active' : ''}

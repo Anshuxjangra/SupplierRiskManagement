@@ -1,3 +1,11 @@
+
+*{
+   font-family: 'Playfair Display'!important;
+}
+body {
+     font-family: 'Playfair Display' !important;
+}
+
 .leftSection {
   background-color: #bcdaff;
   min-height: 87vh;
