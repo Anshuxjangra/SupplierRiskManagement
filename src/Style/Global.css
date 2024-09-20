@@ -6,6 +6,10 @@ body {
      font-family: 'Playfair Display' !important;
 }
 
+.subText{
+  /* font-family: 'Roboto', sans-serif; */
+    font-family: "Manrope", sans-serif !important;
+}
 .leftSection {
   background-color: #bcdaff;
   min-height: 87vh;
