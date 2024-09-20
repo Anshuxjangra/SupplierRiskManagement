@@ -32,7 +32,6 @@ const Images = {
     EMS,
     FireflyLightAcousticSystems,
     AM_big,
-    AM,
     ECS,
     ECS_big,
     LAS,
