@@ -6,9 +6,9 @@ import Domain from "./Domains"
 export default function home() {
   return (
     <div>
-      <div class="container-fluid text-center">
-        <div class="row">
-          <div class="col-md-6 p-0">
+      <div className="container-fluid text-center">
+        <div className="row">
+          <div className="col-md-6 p-0">
             <div className="leftSection">
               <img
                 style={{ maxHeight: "387px", maxWidth: "80%" }}
@@ -17,7 +17,7 @@ export default function home() {
               />
             </div>
           </div>
-          <div class="col-md-6 p-0">
+          <div className="col-md-6 p-0">
             <div className="RightSection">
               <h3 className="headingMine">SMART FACTORY</h3>
               <h5 className="subHeading">
@@ -39,8 +39,8 @@ export default function home() {
           SOLUTIONS
         </h2>
         {/* 2nd page starts*/}
-        <div class="row py-5">
-          <div class="col-md-6 p-0">
+        <div className="row py-5">
+          <div className="col-md-6 p-0">
             <div className="RightSection">
               <h3 className="headingMine">Internet Of Things</h3>
               <h5 className="subHeading">
@@ -56,7 +56,7 @@ export default function home() {
               </p>
             </div>
           </div>
-          <div class="col-md-6 p-0">
+          <div className="col-md-6 p-0">
             <div className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">IOT</h4>
@@ -77,9 +77,9 @@ export default function home() {
         {/* 3RD PAGE STARTS  */}
         <div
           style={{ backgroundColor: "white" }}
-          class="row py-5 flex-row-reverse"
+          className="row py-5 flex-row-reverse"
         >
-          <div class="col-md-6 p-0">
+          <div className="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
               <h3 style={{ color: "black" }} className="headingMine">
                 Manufacturing Execution System
@@ -97,7 +97,7 @@ export default function home() {
               </p>
             </div>
           </div>
-          <div class="col-md-6 p-0">
+          <div className="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 lightCardBorder">
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
@@ -119,8 +119,8 @@ export default function home() {
         </div>
         {/* 3rd screens ends  */}
         {/* 4th screen starts */}
-        <div class="row py-5">
-          <div class="col-md-6 p-0">
+        <div className="row py-5">
+          <div className="col-md-6 p-0">
             <div className="RightSection">
               <h3 className="headingMine">Warehouse Management</h3>
               <h5 className="subHeading">
@@ -136,7 +136,7 @@ export default function home() {
               </p>
             </div>
           </div>
-          <div class="col-md-6 p-0">
+          <div className="col-md-6 p-0">
             <div className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">WMS</h4>
@@ -157,9 +157,9 @@ export default function home() {
         {/* 5th screen starts */}
         <div
           style={{ backgroundColor: "white" }}
-          class="row py-5 flex-row-reverse"
+          className="row py-5 flex-row-reverse"
         >
-          <div class="col-md-6 p-0">
+          <div className="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
               <h3 style={{ color: "black" }} className="headingMine">
               Energy Monitoring System
@@ -177,7 +177,7 @@ export default function home() {
               </p>
             </div>
           </div>
-          <div class="col-md-6 p-0">
+          <div className="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 lightCardBorder">
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
@@ -199,8 +199,8 @@ export default function home() {
         </div>
         {/* 5th screen ends */}
         {/* 6th screen starts */}
-        <div class="row py-5">
-          <div class="col-md-6 p-0">
+        <div className="row py-5">
+          <div className="col-md-6 p-0">
             <div className="RightSection">
               <h3 className="headingMine">Robotic Process Automation</h3>
               <h5 className="subHeading">
@@ -216,7 +216,7 @@ export default function home() {
               </p>
             </div>
           </div>
-          <div class="col-md-6 p-0">
+          <div className="col-md-6 p-0">
             <div className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">RPA</h4>
@@ -237,9 +237,9 @@ export default function home() {
         {/* 7th screen starts */}
         <div
           style={{ backgroundColor: "white" }}
-          class="row py-5 flex-row-reverse"
+          className="row py-5 flex-row-reverse"
         >
-          <div class="col-md-6 p-0">
+          <div className="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
               <h3 style={{ color: "black" }} className="headingMine">
               Advanced Planning System
@@ -257,7 +257,7 @@ export default function home() {
               </p>
             </div>
           </div>
-          <div class="col-md-6 p-0">
+          <div className="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 lightCardBorder">
                 <h4 style={{ color: "black" }} className="headingMine fs-2">

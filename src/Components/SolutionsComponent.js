@@ -2,8 +2,8 @@
 
 // const SolutionsComponent = (props) => {
 //   return (
-//     <div class={`row mt-5 ${props.dark ? "bg-blue" : "flex-row-reverse lightHeading bg-white"}`}>
-//       <div class="col-md-6 p-0">
+//     <div className={`row mt-5 ${props.dark ? "bg-blue" : "flex-row-reverse lightHeading bg-white"}`}>
+//       <div className="col-md-6 p-0">
 //         <div className="RightSection">
 //           <h3 className="headingMine">{props.heading}</h3>
 //           <h5 className="subHeading">
@@ -13,7 +13,7 @@
 //           <p className="subText">{props.subText}</p>
 //         </div>
 //       </div>
-//       <div class="col-md-6 p-0">
+//       <div className="col-md-6 p-0">
 //         <div className="RightSection">
 //           <div
 //             className={`d-flex flex-column align-items-center p-3 ${
