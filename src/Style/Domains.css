@@ -1,7 +1,36 @@
-.LeftBtnSection{
+/* Domain Design changes */
+.Box {
+    max-width: 129px;
+}
+
+.imageparent {
+    background-color: #CFDDDD;
+    min-width: 202px;
+    min-height: 129px;
+    border-radius: 22px;
+}
+
+.parentContent {
+    background-color: #BCDAFF;
+    border-radius: 22px;
+    min-width: 202px;
+    min-height: 129px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.parentContent h2 {
+    color: #0F2634;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+
+.LeftBtnSection {
     width: 100%;
     display: flex;
-    align-items:  flex-start;
+    align-items: flex-start;
     flex-direction: column;
     background-color: #fff;
     min-height: 436px;
@@ -11,14 +40,15 @@
     justify-content: flex-start;
 }
 
-.ButtonGroupControl{
+.ButtonGroupControl {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     width: 89%;
 }
-.headingMineDomain{
+
+.headingMineDomain {
     color: #0F2634;
     font-size: 32px;
     font-weight: 700;
@@ -26,7 +56,7 @@
     text-align: start;
 }
 
-.btnDesignMine{
+.btnDesignMine {
     color: #0F2634;
     background-color: #fff;
     border: 1px solid #0F2634;
@@ -35,7 +65,8 @@
     margin: 1rem 1rem;
 
 }
-.NewRightDesign{
+
+.NewRightDesign {
     background-color: #fff;
     max-height: 436px;
 }

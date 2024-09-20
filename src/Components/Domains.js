@@ -5,11 +5,67 @@ import ImagePath from "../images/images";
 export default function Domains() {
   return (
     <div>
-        <>
-        <div class="row mt-5  ">
+      <>
+      <div className='container'>
+      <div class="row mt-5  ">
           <h2 style={{ color: "white" }} className="fs-1 mb-5">
-                DOMAINS
+            DOMAINS
           </h2>
+          <div className='col'>
+            <div className='Box'>
+              <div className='imageparent'>
+                <img style={{ width: "139px", height: "139px" }} src={ImagePath.ECS_big} alt='Electronics & Control Systems' />
+              </div>
+              <div className='parentContent'>
+                <h2>Electronics & Control Systems</h2>
+              </div>
+            </div>
+
+          </div>
+          <div className='col'>
+          <div className='Box'>
+              <div className='imageparent'>
+                <img style={{ width: "139px", height: "139px" }} src={ImagePath.ECS} alt='Light Metal & Powertrain Systems' />
+              </div>
+              <div className='parentContent'>
+                <h2>Light Metal & Powertrain Systems </h2>
+              </div>
+            </div>
+          </div>
+          <div className='col'>
+          <div className='Box'>
+              <div className='imageparent'>
+                <img style={{ width: "139px", height: "139px" }} src={ImagePath.LAS} alt='Light & Acoustic Systems' />
+              </div>
+              <div className='parentContent'>
+                <h2>Light & Acoustic Systems</h2>
+              </div>
+            </div>
+          </div>
+          <div className='col'>
+          <div className='Box'>
+              <div className='imageparent'>
+                <img style={{ width: "139px", height: "139px" }} src={ImagePath.SCS} alt='Safety & Comfort Systems' />
+              </div>
+              <div className='parentContent'>
+                <h2> Safety & Comfort Systems</h2>
+              </div>
+            </div>
+          </div>
+          <div className='col'>
+          <div className='Box'>
+              <div className='imageparent'>
+                <img style={{ width: "139px", height: "139px" }} src={ImagePath.AM} alt='Aftermarket ' />
+              </div>
+              <div className='parentContent'>
+                <h2>Aftermarket </h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+        <div class="row mt-5  ">
           <div class="col-md-6 p-0">
             <div className="LeftBtnSection">
               <h3 className="headingMineDomain">Light & Acoustic System</h3>
@@ -25,18 +81,20 @@ export default function Domains() {
           <div class="col-md-6 p-0 bg-white">
             <div className="NewRightDesign">
               <div className="d-flex flex-column align-items-center p-3 ">
-                <div style={{position:"relative",minHeight:"436px",width:"100%"}}>
+                <div style={{ position: "relative", minHeight: "436px", width: "100%" }}>
                   <img
-                        style={{ height: "500px", maxWidth: "100%",display:"flex",alignItems:"center", position:"absolute",top: "-12%",left: "15%"}}
-                        src={ImagePath.FireflyLightAcousticSystems}
-                        alt="IotImage"
-                        />
+                    style={{ height: "500px", maxWidth: "100%", display: "flex", alignItems: "center", position: "absolute", top: "-12%", left: "15%" }}
+                    src={ImagePath.FireflyLightAcousticSystems}
+                    alt="IotImage"
+                  />
                 </div>
               </div>
             </div>
           </div>
         </div>
-        </>
+
+
+      </>
     </div>
   )
 }

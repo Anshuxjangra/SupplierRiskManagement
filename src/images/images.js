@@ -15,9 +15,10 @@ import LAS_big from "./LAS_big.png"
 import LPS from "./LAS.png"
 import SCS from "./SCS.png"
 import SCS_big from "./SCS_big.png"
+import AM from "./AM.png"
+// import LPS_big from "./LAS_big.png"
 // import AM from "./AM.png"
-// import AM from "./AM.png"
-// import AM from "./AM.png"
+
 
 
 
@@ -31,6 +32,7 @@ const Images = {
     APS,
     EMS,
     FireflyLightAcousticSystems,
+    AM,
     AM_big,
     ECS,
     ECS_big,
@@ -39,6 +41,7 @@ const Images = {
     LPS,
     SCS,
     SCS_big,
+    
 
     
 };
