@@ -1,6 +1,7 @@
 import React from 'react'
 import "../Style/Domains.css";
 import ImagePath from "../images/images";
+import ReviewSlide from './Reviewslider';
 
 export default function Domains() {
   return (
@@ -92,6 +93,10 @@ export default function Domains() {
             </div>
           </div>
         </div>
+        <>
+        {/* Render the review slide */}
+      <ReviewSlide />
+        </>
 
 
       </>

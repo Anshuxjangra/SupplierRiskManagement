@@ -17,7 +17,12 @@ import SCS from "./SCS.png"
 import SCS_big from "./SCS_big.png"
 import AM from "./AM.png"
 // import LPS_big from "./LAS_big.png"
-// import AM from "./AM.png"
+// slider images start"
+import slide_1 from "./silde_1.jpg"
+import slide_2 from "./slide_2.png"
+import slide_3 from "./slide_3.png"
+import slide_4 from "./slide_4.png"
+
 
 
 
@@ -41,6 +46,10 @@ const Images = {
     LPS,
     SCS,
     SCS_big,
+    slide_1,
+    slide_2,
+    slide_3,
+    slide_4,
     
 
     
