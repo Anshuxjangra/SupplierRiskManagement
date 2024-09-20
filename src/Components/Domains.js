@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import "../Style/Domains.css";
 import ImagePath from "../images/images";
 import DomainData from "../rawData/DomainsData.json";
+import ReviewSlide from "./Reviewslider";
 
 export default function Domains() {
   // set the state of domain selected
@@ -168,7 +169,7 @@ export default function Domains() {
                 </h3>
                 <h5 className="subHeadingDomain">Businesses</h5>
                 {/* showing business work starts */}
-                <div ref={domainSelectedRef}  className="ButtonGroupControl">
+                <div ref={domainSelectedRef} className="ButtonGroupControl">
                   {DomainData[domainSelected].Businesses.length > 0 &&
                     DomainData[domainSelected].Businesses?.map(
                       (item, index) => {
@@ -238,6 +239,10 @@ export default function Domains() {
             </div>
           </div>
         )}
+        <>
+          {/* Render the review slide */}
+          <ReviewSlide />
+        </>
       </>
     </div>
   );
