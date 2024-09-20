@@ -4,22 +4,10 @@ import ImagePath from "../images/images"; // Ensure this path correctly points t
 
 // Sample review data with corresponding images
 const slides = [
-  {
-    id: 1,
-    image: ImagePath.slide_1, // Ensure this points to the actual image path
-  },
-  {
-    id: 2,
-    image: ImagePath.slide_2, // Fixed typo: changed 'mage' to 'image'
-  },
-  {
-    id: 3,
-    image: ImagePath.slide_3, // Ensure this points to the actual image path
-  },
-  {
-    id: 4,
-    image: ImagePath.slide_4, // Ensure this points to the actual image path
-  },
+  {  id: 1,  image: ImagePath.slide_1, },
+  {  id: 2,   image: ImagePath.slide_2, },
+  {  id: 3, image: ImagePath.slide_3,},
+  {  id: 4, image: ImagePath.slide_4, },
 ];
 
 const ReviewSlide = () => {
