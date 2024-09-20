@@ -31,11 +31,16 @@ export default function Header({ onScroll }) {
               style={{ position: "relative" }}
               key={item}
               className={activeItem === item ? "active" : ""}
-              onClick={() => handleMenuClick(item)}
               onMouseEnter={() => setHoveredItem(item)}
               onMouseLeave={() => setHoveredItem(null)}
             >
-              {item}
+              <p
+                style={{ marginBottom: "0px" }}
+                onClick={() => handleMenuClick(item)}
+              >
+                {item}
+              </p>
+
               {hoveredItem === item && (
                 <ul
                   style={{
@@ -45,7 +50,7 @@ export default function Header({ onScroll }) {
                     border: "1px solid #ccc", // Optional border for visibility
                     padding: "1em 0.5em", // Optional padding
                     zIndex: 1, // Ensure dropdown appears above other elements
-                    width : "8em"
+                    width: "8em",
                   }}
                   className="d-flex flex-column"
                 >
