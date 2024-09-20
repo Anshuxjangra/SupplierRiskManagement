@@ -1,9 +1,14 @@
 import React from "react";
 import ImagePath from "../images/images";
 import "../Style/Global.css";
-import Domain from "./Domains"
+import Domain from "./Domains";
 
-export default function home() {
+export default function Home({
+  solutionsRef,
+  domainRef,
+  plantRef,
+  businessRef,
+}) {
   return (
     <div>
       <div class="container-fluid text-center">
@@ -35,7 +40,7 @@ export default function home() {
           </div>
         </div>
         {/* solutions page starts */}
-        <h2 style={{ color: "white" }} className="fs-1 my-5">
+        <h2 ref={solutionsRef} style={{ color: "white" }} className="fs-1 my-5">
           SOLUTIONS
         </h2>
         {/* 2nd page starts*/}
@@ -162,7 +167,7 @@ export default function home() {
           <div class="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
               <h3 style={{ color: "black" }} className="headingMine">
-              Energy Monitoring System
+                Energy Monitoring System
               </h3>
               <h5 style={{ color: "black" }} className="subHeading">
                 {" "}
@@ -242,7 +247,7 @@ export default function home() {
           <div class="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
               <h3 style={{ color: "black" }} className="headingMine">
-              Advanced Planning System
+                Advanced Planning System
               </h3>
               <h5 style={{ color: "black" }} className="subHeading">
                 {" "}
@@ -280,7 +285,9 @@ export default function home() {
         {/* 7th screen ends */}
 
         {/* domains add start */}
-        <Domain/>
+        <div ref={domainRef}>
+          <Domain />
+        </div>
         {/* {domains end } */}
       </div>
     </div>

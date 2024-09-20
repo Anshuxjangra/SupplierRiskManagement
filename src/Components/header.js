@@ -3,13 +3,14 @@ import ImagePath from "../images/images";
 import "../Style/header.css";
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
 
-export default function Header() {
+export default function Header({onScroll}) {
   // State to keep track of the active menu item
   const [activeItem, setActiveItem] = useState('Home');
 
   // Function to handle menu item click
   const handleMenuClick = (item) => {
     setActiveItem(item);
+    onScroll(item);
   };
 
   return (
@@ -19,7 +20,7 @@ export default function Header() {
       </div>
       <div className="righthead">
         <ul>
-          {['Home', 'Solution', 'Domain', 'Plant', 'Bussiness'].map((item) => (
+          {['Home', 'Solution', 'Domain', 'Bussiness','Plant'].map((item) => (
             <li
               key={item}
               className={activeItem === item ? 'active' : ''}
