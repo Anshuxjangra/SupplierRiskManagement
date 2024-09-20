@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import ImagePath from "../images/images";
 import "../Style/header.css";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
+import categoryList from "../rawData/categoryList";
 export default function Header({ onScroll }) {
   // State to keep track of the active menu item
   const [activeItem, setActiveItem] = useState("Home");
@@ -14,6 +15,29 @@ export default function Header({ onScroll }) {
 
   //show popover menue or not
   const [hoveredItem, setHoveredItem] = useState(null);
+  //array for navItems
+  const navItems = [
+    {
+      title: "Home",
+      list: [],
+    },
+    {
+      title: "Solution",
+      list: [],
+    },
+    {
+      title: "Domain",
+      list: categoryList.domainNames,
+    },
+    {
+      title: "Bussiness",
+      list: categoryList.businessNames,
+    },
+    {
+      title: "Plant",
+      list: categoryList.plantNames,
+    },
+  ];
 
   return (
     <div className="header-container">
@@ -26,22 +50,22 @@ export default function Header({ onScroll }) {
       </div>
       <div className="righthead">
         <ul>
-          {["Home", "Solution", "Domain", "Bussiness", "Plant"].map((item) => (
+          {navItems.map((item) => (
             <li
               style={{ position: "relative" }}
               key={item}
               className={activeItem === item ? "active" : ""}
-              onMouseEnter={() => setHoveredItem(item)}
+              onMouseEnter={() => setHoveredItem(item.title)}
               onMouseLeave={() => setHoveredItem(null)}
             >
               <p
                 style={{ marginBottom: "0px" }}
                 onClick={() => handleMenuClick(item)}
               >
-                {item}
+                {item.title}
               </p>
 
-              {hoveredItem === item && (
+              {hoveredItem === item.title && item.list.length > 0 ? (
                 <ul
                   style={{
                     position: "absolute",
@@ -51,14 +75,16 @@ export default function Header({ onScroll }) {
                     padding: "1em 0.5em", // Optional padding
                     zIndex: 1, // Ensure dropdown appears above other elements
                     width: "8em",
+                    
                   }}
                   className="d-flex flex-column"
                 >
-                  <li style={{ color: "#0f2634" }}>Option 1</li>
-                  <li style={{ color: "#0f2634" }}>Option 2</li>
-                  <li style={{ color: "#0f2634" }}>Option 3</li>
-                  <li style={{ color: "#0f2634" }}>Option 4</li>
+                  {item.list.map((item, index) => {
+                    return <li key={index} style={{ color: "#0f2634" }}>{item}</li>;
+                  })}
                 </ul>
+              ) : (
+                ""
               )}
             </li>
           ))}
