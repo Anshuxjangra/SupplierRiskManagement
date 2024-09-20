@@ -43,8 +43,9 @@ export default function Header({ onScroll }) {
                     top: "1.9em",
                     backgroundColor: "white",
                     border: "1px solid #ccc", // Optional border for visibility
-                    padding: "0.5em 0", // Optional padding
+                    padding: "1em 0.5em", // Optional padding
                     zIndex: 1, // Ensure dropdown appears above other elements
+                    width : "8em"
                   }}
                   className="d-flex flex-column"
                 >

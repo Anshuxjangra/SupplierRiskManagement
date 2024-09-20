@@ -113,10 +113,10 @@ export default function Home({
                   src={ImagePath.Mes}
                   alt="IotImage"
                 />
-                <h6
+                {/* <h6
                   style={{ color: "black" }}
                   className="headingMine fs-6 mt-3 fw-normal"
-                ></h6>
+                ></h6> */}
                 <button className="lightLearnMore mt-3">Learn More</button>
               </div>
             </div>

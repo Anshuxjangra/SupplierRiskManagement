@@ -1,0 +1,97 @@
+[
+    {
+      "DomainID": 1,
+      "DomainName": "Electronics & Control Systems",
+      "Businesses": [
+        {
+          "BusinessID": 1,
+          "BusinessName": "2W Switch",
+          "Plants": [
+            {
+              "PlantID": 1,
+              "PlantName": "UML SWITCH Manesar",
+              "LinkName": "https://www.google.co.in/"
+            },
+            {
+              "PlantID": 2,
+              "PlantName": "UML SWITCH Pune",
+              "LinkName": "https://www.google.co.in/"
+            },
+            {
+              "PlantID": 3,
+              "PlantName": "UML SWITCH Gujrat",
+              "LinkName": "https://www.google.co.in/"
+            }
+          ]
+        },
+        {
+          "BusinessID": 2,
+          "BusinessName": "MRPL",
+          "Plants": [
+            {
+              "PlantID": 4,
+              "PlantName": "MRPL - Manesar",
+              "LinkName": "https://www.google.co.in/"
+            },
+            {
+              "PlantID": 5,
+              "PlantName": "MRPL - Chennai",
+              "LinkName": "https://www.google.co.in/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "DomainID": 2,
+      "DomainName": "Light Metal & Powertrain Systems",
+      "Businesses": [
+        {
+          "BusinessID": 3,
+          "BusinessName": "Sensors",
+          "Plants": [
+            {
+              "PlantID": 6,
+              "PlantName": "UML - Sensor Pune",
+              "LinkName": "https://www.google.co.in/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "DomainID": 3,
+      "DomainName": "Safety & Comfort Systems",
+      "Businesses": [
+        {
+          "BusinessID": 4,
+          "BusinessName": "Minda Katolec",
+          "Plants": []
+        },
+        {
+          "BusinessID": 5,
+          "BusinessName": "TNMI-MTNI",
+          "Plants": []
+        }
+      ]
+    },
+    {
+      "DomainID": 4,
+      "DomainName": "After Market",
+      "Businesses": [
+        {
+          "BusinessID": 6,
+          "BusinessName": "TRMN",
+          "Plants": []
+        }
+      ]
+    },
+    {
+      "DomainID": 5,
+      "DomainName": "Lighting & Acoustics Systems",
+      "Businesses": [
+       
+      ]
+    }
+  ]
+  

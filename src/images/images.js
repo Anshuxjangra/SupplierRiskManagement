@@ -6,17 +6,17 @@ import WMS from './wms.png'
 import RPA from './rpa.png'
 import APS from './aps.png'
 import EMS from './EMS.png'
-import FireflyLightAcousticSystems from "./Firefly_Light_AcousticSystems.png"
+// import FireflyLightAcousticSystems from "./Firefly_Light_AcousticSystems.png"
 import AM_big from "./AM_big.png";
 import ECS from "./ECS.png"
 import ECS_big from "./ECS_big.png"
 import LAS from "./LAS.png"
 import LAS_big from "./LAS_big.png"
-import LPS from "./LAS.png"
+import LPS from "./LPS.png"
 import SCS from "./SCS.png"
 import SCS_big from "./SCS_big.png"
 import AM from "./AM.png"
-// import LPS_big from "./LAS_big.png"
+import LPS_big from "./LPS_big.png"
 // import AM from "./AM.png"
 
 
@@ -31,7 +31,7 @@ const Images = {
     RPA,
     APS,
     EMS,
-    FireflyLightAcousticSystems,
+    LPS_big,
     AM,
     AM_big,
     ECS,

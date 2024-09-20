@@ -55,6 +55,13 @@
     padding: 1rem 1.4rem;
     text-align: start;
 }
+.subHeadingDomain {
+    color: #0F2634;
+    /* font-size: 32px; */
+    font-weight: 700;
+    padding: 1rem 1.4rem;
+    text-align: start;
+}
 
 .btnDesignMine {
     color: #0F2634;
