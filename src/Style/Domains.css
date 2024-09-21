@@ -22,8 +22,10 @@
 
 .parentContent h2 {
     color: #0F2634;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 600;
+    padding: 8px 24px;
+    text-align: center;
 }
 
 
@@ -42,7 +44,7 @@
 
 .ButtonGroupControl {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     flex-wrap: wrap;
     width: 89%;
@@ -69,7 +71,7 @@
     border: 1px solid #0F2634;
     border-radius: 8px;
     padding: 8px 36px;
-    margin: 1rem 1rem;
+    margin: 0.5rem 1rem;
 
 }
 .btnDesignMine:hover {
