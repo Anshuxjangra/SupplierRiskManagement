@@ -3,11 +3,16 @@ import "../Style/Domains.css";
 import ImagePath from "../images/images";
 import DomainData from "../rawData/DomainsData.json";
 import ReviewSlide from "./Reviewslider";
+import { useDispatch, useSelector } from "react-redux";
+import { setBusinessSelected, setDomainSelected } from "../store/slices/domainSlice";
 
 export default function Domains() {
   // set the state of domain selected
-  const [domainSelected, setDomainSelected] = useState(null);
-  const [businessSelected, setBusinessSelected] = useState(null);
+  const dispatch = useDispatch();
+  const domainSelected = useSelector((state)=> state.domain.domainIndex);
+  const businessSelected = useSelector((state)=> state.domain.businessIndex);
+  // const [domainSelected, setDomainSelected] = useState(null);
+  // const [businessSelected, setBusinessSelected] = useState(null);
   //imageLinks arranged in the order of domains in data
   const ImagesLink = [
     {
@@ -34,7 +39,7 @@ export default function Domains() {
   //scroll on domain selected
   const domainSelectedRef = useRef(null);
   useEffect(() => {
-    if (domainSelected !== null && domainSelectedRef.current) {
+    if (domainSelected !== 0 && domainSelectedRef.current) {
       domainSelectedRef.current.scrollIntoView({
         behavior: "smooth",
         block: "end",
@@ -48,7 +53,7 @@ export default function Domains() {
     if (businessSelected !== null && businessSelectedRef.current) {
       businessSelectedRef.current.scrollIntoView({
         behavior: "smooth",
-        block: "start",
+        block: "end",
         // inline: "nearest",
       });
     }
@@ -66,8 +71,10 @@ export default function Domains() {
                 <div
                   key={index}
                   onClick={() => {
-                    setDomainSelected(index);
-                    setBusinessSelected(null);
+                    dispatch(setDomainSelected(index));
+                    dispatch(setBusinessSelected(null));
+                    // setDomainSelected(index);
+                    // setBusinessSelected(null);
                   }}
                   style={{ cursor: "pointer" }}
                   className="col"
@@ -160,7 +167,7 @@ export default function Domains() {
           </div>
         </div>
 
-        {domainSelected != null && (
+        { (
           <div className="row mt-5 pt-5 ">
             <div className="col-md-6 p-0">
               <div className="LeftBtnSection">
@@ -176,10 +183,10 @@ export default function Domains() {
                         return (
                           <button
                             onClick={() => {
-                              setBusinessSelected(index);
+                              dispatch(setBusinessSelected(index));
                             }}
                             key={index}
-                            className="btnDesignMine"
+                            className={`${businessSelected === index ? "btnDark":"btnDesignMine"}`}
                           >
                             {item.BusinessName}
                           </button>

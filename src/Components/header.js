@@ -3,7 +3,15 @@ import ImagePath from "../images/images";
 import "../Style/header.css";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import categoryList from "../rawData/categoryList";
+import { useDispatch, useSelector } from "react-redux";
+import { setBusinessSelected, setDomainSelected, setPlantIndices } from "../store/slices/domainSlice";
+import globalFunctions from "../functions/globalFunctions";
+import { Dialpad } from "@mui/icons-material";
+// import { hslToRgb } from "@mui/material";
 export default function Header({ onScroll }) {
+  const dispatch = useDispatch();
+  const domain = useSelector((state) => state.domain.domainIndex);
+  const business = useSelector((state) => state.domain.businessIndex);
   // State to keep track of the active menu item
   const [activeItem, setActiveItem] = useState("Home");
 
@@ -38,7 +46,23 @@ export default function Header({ onScroll }) {
       list: categoryList.plantNames,
     },
   ];
-
+  //handle nav items clicked
+  const handleNavButtonClick = (item, i) => {
+    if (i===2){
+      let index = globalFunctions.findDomainIndex(item);
+      dispatch(setDomainSelected(index))
+    }
+    if (i===3){
+      let bi = globalFunctions.findDomainAndBusinessIndices(item).businessIndex
+      let di = globalFunctions.findDomainAndBusinessIndices(item).domainIndex
+      dispatch(setDomainSelected(di))
+      dispatch(setBusinessSelected(bi))
+    }
+    if (i === 4) {
+      dispatch(setPlantIndices({ plantName: item }));
+      console.log("clicked", business, domain);
+    }
+  };
   return (
     <div className="header-container">
       <div className="lefthead">
@@ -50,17 +74,17 @@ export default function Header({ onScroll }) {
       </div>
       <div className="righthead">
         <ul>
-          {navItems.map((item) => (
+          {navItems.map((item, i) => (
             <li
               style={{ position: "relative" }}
-              key={item}
-              className={activeItem === item ? "active" : ""}
+              key={i}
+              className={activeItem === item.title ? "active" : ""}
               onMouseEnter={() => setHoveredItem(item.title)}
               onMouseLeave={() => setHoveredItem(null)}
             >
               <p
                 style={{ marginBottom: "0px" }}
-                onClick={() => handleMenuClick(item)}
+                onClick={() => handleMenuClick(item.title)}
               >
                 {item.title}
               </p>
@@ -76,13 +100,16 @@ export default function Header({ onScroll }) {
                     padding: "1em 0.5em", // Optional padding
                     zIndex: 1, // Ensure dropdown appears above other elements
                     minWidth: "12em",
-                    borderRadius : "1em"
+                    borderRadius: "1em",
                   }}
                   className="d-flex flex-column"
                 >
                   {item.list.map((item, index) => {
                     return (
                       <button
+                        onClick={() => {
+                          handleNavButtonClick(item, i);
+                        }}
                         className="navDropdown"
                         key={index}
                         style={{
