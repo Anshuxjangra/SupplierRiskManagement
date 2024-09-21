@@ -21,7 +21,7 @@ const ReviewSlide = () => {
     autoplay: true,
     autoplaySpeed: 2000,
     centerMode: true,
-    centerPadding: '60px',
+    centerPadding: '160px',
   };
 
   return (
@@ -37,7 +37,7 @@ const ReviewSlide = () => {
               src={slide.image}
               alt={`Slide ${slide.id}`}
               style={{
-                width: '100%',
+                width: '90%',
                 height: 'auto',
                 borderRadius: '10px', // Optional: add some border radius for a nicer look
               }}
