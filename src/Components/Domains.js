@@ -213,7 +213,7 @@ export default function Domains() {
                           businessSelected
                         ].Plants?.map((item, index) => {
                           return (
-                            <button key={index} className="btnDesignMine">
+                            <button key={index} className={`btnDesignMine ${item.LinkName !==""?"":"disabled"}`}>
                               {item.PlantName}
                             </button>
                           );
