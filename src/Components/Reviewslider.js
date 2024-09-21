@@ -13,7 +13,7 @@ const slides = [
 const ReviewSlide = () => {
   // Slider settings
   const settings = {
-    dots: true,
+    dots: false,
     infinite: true,
     speed: 500,
     slidesToShow: 1,
@@ -30,6 +30,7 @@ const ReviewSlide = () => {
         <h2 style={{ color: "#BCDAFF" }}>Unlock Tomorrow’s Technology Today</h2>
         <h3 style={{ color: "#fff" }}>Explore Our Latest Smart Factory Updates</h3>
       </div>
+      <div style={{overflow:"hidden" ,width:"100%"}}>
       <Slider {...settings}>
         {slides.map(slide => (
           <div key={slide.id} className="review-slide">
@@ -39,12 +40,14 @@ const ReviewSlide = () => {
               style={{
                 width: '90%',
                 height: 'auto',
-                borderRadius: '10px', // Optional: add some border radius for a nicer look
+                borderRadius: '10px',
+                // Optional: add some border radius for a nicer look
               }}
             />
           </div>
         ))}
       </Slider>
+      </div>
     </div>
   );
 };
