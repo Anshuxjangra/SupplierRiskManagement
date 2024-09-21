@@ -3,7 +3,7 @@ import ImagePath from "../images/images";
 import "../Style/Global.css";
 import Domain from "./Domains";
 import "../Style/Global.css";
-
+import Slider from "react-slick";
 
 export default function Home({
   solutionsRef,
@@ -11,6 +11,40 @@ export default function Home({
   plantRef,
   businessRef,
 }) {
+  // Slider settings
+  const settings = {
+    dots: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 2000,
+  };
+  const slides = [
+    {
+      id: 1,
+      title: "SMART FACTORY",
+      subtitle: "Where Vision meets innovation",
+      description:
+        "Uno Minda's smart factories are a testament to their commitment to innovation and quality, incorporating cutting-edge technologies to enhance efficiency, productivity, and sustainability.",
+    },
+    {
+      id: 2,
+      title: "FUTURE READY",
+      subtitle: "Empowering the next generation",
+      description:
+        "Our focus on technology and innovation positions us at the forefront of the industry, ready to meet the challenges of tomorrow.",
+    },
+    {
+      id: 3,
+      title: "SUSTAINABLE SOLUTIONS",
+      subtitle: "Driving eco-friendly initiatives",
+      description:
+        "We strive to create a sustainable future by integrating eco-friendly practices into our manufacturing processes.",
+    },
+  ];
+
   return (
     <div>
       <div className="container-fluid text-center">
@@ -26,18 +60,35 @@ export default function Home({
           </div>
           <div className="col-md-6 p-0">
             <div className="RightSection">
-              <h3 className="headingMine">SMART FACTORY</h3>
-              <h5 className="subHeading">
-                {" "}
-                Where Vision{" "}
-                <span style={{ color: "#BCDAFF" }}>meets innovation</span>
-              </h5>
-              <p className="subText">
-                Uno Minda's smart factories are a testament to their commitment
-                to innovation and quality, incorporating cutting-edge
-                technologies to enhance efficiency, productivity, and
-                sustainability.
-              </p>
+              <div style={{ width: "31em" }}>
+                <Slider {...settings}>
+                  {slides.map((slide) => (
+                    <div
+                      key={slide.id}
+                      style={{
+                        width: "31em",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "center",
+                        alignItems : "center",
+                        padding : "0em 0em 0em 50em"
+                      }}
+                      className=""
+                    >
+                      <h3 className="headingMine">{slide.title}</h3>
+                      <h5 className="subHeading">
+                        {" "}
+                        {slide.subtitle}{" "}
+                        <span style={{ color: "#BCDAFF" }}>
+                          meets innovation
+                        </span>
+                      </h5>
+                      <p className="subText">{slide.description}</p>
+                    </div>
+                  ))}
+                </Slider>
+              </div>
+              {/* */}
             </div>
           </div>
         </div>
@@ -61,7 +112,10 @@ export default function Home({
                 technologies to enhance efficiency, productivity, and
                 sustainability.
               </p>
-              <div className="container" style={{display : "flex", flexWrap : "wrap", width:"39em"}}>
+              <div
+                className="container"
+                style={{ display: "flex", flexWrap: "wrap", width: "39em" }}
+              >
                 <button className="btnBright">After Market</button>
                 <button className="btnBright">After Market</button>
                 <button className="btnBright">After Market</button>
@@ -108,7 +162,10 @@ export default function Home({
                 technologies to enhance efficiency, productivity, and
                 sustainability.
               </p>
-              <div className="container" style={{display : "flex", flexWrap : "wrap" , width :"30em"}}>
+              <div
+                className="container"
+                style={{ display: "flex", flexWrap: "wrap", width: "30em" }}
+              >
                 <button className="btnDark">After Market</button>
                 <button className="btnDark">After Market</button>
               </div>
