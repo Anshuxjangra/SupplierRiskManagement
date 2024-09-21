@@ -60,4 +60,12 @@
     color: #002C61;
     ; /* Change text color to ensure readability */
   }
+
+  .navDropdown {
+    background-color: white; /* Default background */
+  }
+  
+  .navDropdown:hover {
+    background-color: rgb(230, 229, 229); /* Background on hover */
+  }
   

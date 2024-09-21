@@ -66,23 +66,39 @@ export default function Header({ onScroll }) {
               </p>
 
               {hoveredItem === item.title && item.list.length > 0 ? (
-                <ul
+                <div
                   style={{
                     position: "absolute",
                     top: "1.9em",
+                    right: "0em",
                     backgroundColor: "white",
                     border: "1px solid #ccc", // Optional border for visibility
                     padding: "1em 0.5em", // Optional padding
                     zIndex: 1, // Ensure dropdown appears above other elements
-                    width: "8em",
-                    
+                    minWidth: "12em",
+                    borderRadius : "1em"
                   }}
                   className="d-flex flex-column"
                 >
                   {item.list.map((item, index) => {
-                    return <li key={index} style={{ color: "#0f2634" }}>{item}</li>;
+                    return (
+                      <button
+                        className="navDropdown"
+                        key={index}
+                        style={{
+                          color: "#0f2634",
+                          border: "none",
+                          // backgroundColor: "white",
+                          fontSize: "0.9em",
+                          whiteSpace: "nowrap",
+                          padding: "0.5em 0em",
+                        }}
+                      >
+                        {item}
+                      </button>
+                    );
                   })}
-                </ul>
+                </div>
               ) : (
                 ""
               )}
