@@ -78,3 +78,20 @@ body {
   border: none;
   border-radius: 6px;
 }
+.btnBright{
+  color: black;
+  background-color:#BCDAFF;
+  border: 1px solid #0F2634;
+  border-radius: 500px !important;
+  padding: 8px 36px;
+  margin: 1rem 1rem;
+}
+.btnDark {
+  color: white;
+  background-color: #0F2634;
+  border: 1px solid #0F2634;
+  border-radius: 500px !important;
+  padding: 8px 36px;
+  margin: 1rem 1rem;
+
+}

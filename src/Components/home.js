@@ -2,6 +2,8 @@ import React from "react";
 import ImagePath from "../images/images";
 import "../Style/Global.css";
 import Domain from "./Domains";
+import "../Style/Global.css";
+
 
 export default function Home({
   solutionsRef,
@@ -59,6 +61,12 @@ export default function Home({
                 technologies to enhance efficiency, productivity, and
                 sustainability.
               </p>
+              <div className="container" style={{display : "flex", flexWrap : "wrap", width:"39em"}}>
+                <button className="btnBright">After Market</button>
+                <button className="btnBright">After Market</button>
+                <button className="btnBright">After Market</button>
+                <button className="btnBright">After Market</button>
+              </div>
             </div>
           </div>
           <div className="col-md-6 p-0">
@@ -100,6 +108,10 @@ export default function Home({
                 technologies to enhance efficiency, productivity, and
                 sustainability.
               </p>
+              <div className="container" style={{display : "flex", flexWrap : "wrap" , width :"30em"}}>
+                <button className="btnDark">After Market</button>
+                <button className="btnDark">After Market</button>
+              </div>
             </div>
           </div>
           <div className="col-md-6 p-0">
