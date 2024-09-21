@@ -4,13 +4,16 @@ import ImagePath from "../images/images";
 import DomainData from "../rawData/DomainsData.json";
 import ReviewSlide from "./Reviewslider";
 import { useDispatch, useSelector } from "react-redux";
-import { setBusinessSelected, setDomainSelected } from "../store/slices/domainSlice";
+import {
+  setBusinessSelected,
+  setDomainSelected,
+} from "../store/slices/domainSlice";
 
 export default function Domains() {
   // set the state of domain selected
   const dispatch = useDispatch();
-  const domainSelected = useSelector((state)=> state.domain.domainIndex);
-  const businessSelected = useSelector((state)=> state.domain.businessIndex);
+  const domainSelected = useSelector((state) => state.domain.domainIndex);
+  const businessSelected = useSelector((state) => state.domain.businessIndex);
   // const [domainSelected, setDomainSelected] = useState(null);
   // const [businessSelected, setBusinessSelected] = useState(null);
   //imageLinks arranged in the order of domains in data
@@ -167,7 +170,7 @@ export default function Domains() {
           </div>
         </div>
 
-        { (
+        {
           <div className="row mt-5 pt-5 ">
             <div className="col-md-6 p-0">
               <div className="LeftBtnSection">
@@ -186,7 +189,11 @@ export default function Domains() {
                               dispatch(setBusinessSelected(index));
                             }}
                             key={index}
-                            className={`${businessSelected === index ? "btnDark":"btnDesignMine"}`}
+                            className={`${
+                              businessSelected === index
+                                ? "btnDark"
+                                : "btnDesignMine"
+                            } ${item.Plants.length > 0 ? "" : "disabled"}`}
                           >
                             {item.BusinessName}
                           </button>
@@ -245,7 +252,7 @@ export default function Domains() {
               </div>
             </div>
           </div>
-        )}
+        }
         <>
           {/* Render the review slide */}
           <ReviewSlide />
