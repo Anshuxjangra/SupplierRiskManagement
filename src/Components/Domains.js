@@ -8,8 +8,48 @@ import {
   setBusinessSelected,
   setDomainSelected,
 } from "../Store/slices/domainSlice";
-
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+gsap.registerPlugin(ScrollTrigger);
 export default function Domains() {
+  // gsap animation work starts
+  useGSAP(()=>{
+    gsap.from('#domains > *', {
+        scrollTrigger: {
+          trigger: '#domains',
+          start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
+          toggleActions: "play none none reverse", // Play on enter, reverse on exit
+        },
+        opacity: 0,
+        y: -200,
+        duration: 0.8,
+        stagger : 0.2,
+      });
+    gsap.from('#btnSection', {
+        scrollTrigger: {
+          trigger: '#detailsSection',
+          start: "top 70%", // Start when the top of the iotRef hits the center of the viewport
+          toggleActions: "play none none reverse", // Play on enter, reverse on exit
+        },
+        opacity: 0,
+        x: -200,
+        duration: 0.8,
+        stagger : 0.2,
+      });
+    gsap.from('#imgSection', {
+        scrollTrigger: {
+          trigger: '#detailsSection',
+          start: "top 70%", // Start when the top of the iotRef hits the center of the viewport
+          toggleActions: "play none none reverse", // Play on enter, reverse on exit
+        },
+        opacity: 0,
+        x: 200,
+        duration: 0.8,
+        stagger : 0.2,
+      });
+  })
+  // gsap animation work ends
   // set the state of domain selected
   const dispatch = useDispatch();
   const domainSelected = useSelector((state) => state.domain.domainIndex);
@@ -72,13 +112,14 @@ export default function Domains() {
     <div>
       <>
         <div className="container">
-          <div className="row my-5  ">
+          <div id="domains" className="row my-5  ">
             <h2 style={{ color: "white" }} className="fs-1 mb-5">
               DOMAINS
             </h2>
             {DomainData.map((item, index) => {
               return (
                 <div
+                id={`domain${index}`}
                   key={index}
                   onClick={() => {
                     dispatch(setDomainSelected(index));
@@ -178,9 +219,11 @@ export default function Domains() {
         </div>
 
         {
-          <div className="row mt-5 pt-5 ">
+          <div id="detailsSection" className="row mt-5 pt-5 ">
             <div className="col-md-6 p-0">
-              <div className="LeftBtnSection">
+              <div  className="LeftBtnSection">
+                <div id="btnSection">
+
                 <h3 className="headingMineDomain">
                   {DomainData[domainSelected].DomainName}
                 </h3>
@@ -192,15 +235,15 @@ export default function Domains() {
                       (item, index) => {
                         return (
                           <button
-                            onClick={() => {
-                              dispatch(setBusinessSelected(index));
-                            }}
-                            key={index}
-                            className={`${
-                              businessSelected === index
-                                ? "btnDark"
-                                : "btnDesignMine"
-                            } ${item.Plants.length > 0 ? "" : "disabled"}`}
+                          onClick={() => {
+                            dispatch(setBusinessSelected(index));
+                          }}
+                          key={index}
+                          className={`${
+                            businessSelected === index
+                            ? "btnDark"
+                            : "btnDesignMine"
+                          } ${item.Plants.length > 0 ? "" : "disabled"}`}
                           >
                             {item.BusinessName}
                           </button>
@@ -221,19 +264,19 @@ export default function Domains() {
                         ].Plants?.map((item, index) => {
                           return (
                             <a
-                              className={`${
-                                item.LinkName !== "" ? "" : "disabledAnchor"
+                            className={`${
+                              item.LinkName !== "" ? "" : "disabledAnchor"
                               }`}
                               href={item.LinkName}
                               rel="noreferrer"
                               target="_blank"
-                            >
+                              >
                               <button
                                 key={index}
                                 className={`btnDesignMine ${
                                   item.LinkName !== "" ? "" : "disabled"
                                 }`}
-                              >
+                                >
                                 {item.PlantName}
                               </button>
                             </a>
@@ -242,11 +285,12 @@ export default function Domains() {
                     </div>
                   </div>
                 )}
+                </div>
                 {/* showing plants work ends */}
               </div>
             </div>
             <div className="col-md-6 p-0 bg-white">
-              <div className="NewRightDesign">
+              <div id="imgSection" className="NewRightDesign">
                 <div className="d-flex flex-column align-items-center p-3 ">
                   <div
                     style={{

@@ -103,8 +103,9 @@ export default function Home({
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
-      // x: 300,
-      duration: 1.2,
+      scale : 0,
+      y: 300,
+      duration: 0.8,
       // stagger : 0.2,
     });
   })
