@@ -48,39 +48,45 @@ export default function Home({
     {
       id: 1,
       title: "SMART FACTORY",
-      subtitle: "Where Vision meets innovation",
+      subtitle: "Where Vision",
+      subtitle2: "meets innovation",
       description:
         "Uno Minda's smart factories are a testament to their commitment to innovation and quality, incorporating cutting-edge technologies to enhance efficiency, productivity, and sustainability.",
     },
     {
       id: 2,
       title: "What is Smart Manufacturing?",
-      subtitle: "Empowering the next generation",
+      subtitle: "Empowering the Next Generation",
+      subtitle2: "Integrating Advanced Technologies.",
       description:
         "Smart manufacturing integrates advanced technologies and data analytics into manufacturing processes.",
     },
     {
       id: 3,
       title: "The Future of Smart Manufacturing",
-      subtitle: "Driving eco-friendly initiatives",
+      subtitle: "Revolutionizing Production",
+      subtitle2: "Where Efficiency Drives Innovation.",
       description:
-        "Overview of trends such as digital twins, augmented reality, and advanced analytics. Expected advancements in AI and automation technologies over the next decade.",
+        "The Future of Smart Manufacturing envisions a landscape where advanced technologies drive efficiency and innovation. By integrating IoT, AI, and automation, manufacturers enhance productivity, reduce costs, and ensure high-quality output.",
     },
     {
       id: 4,
       title: "Cybersecurity in Smart Manufacturing",
-      subtitle: "Driving eco-friendly initiatives",
+      subtitle: "Securing Innovation",
+      subtitle2: "Protecting Against Threats.",
       description:
-        "Recommendations for securing networks, such as regular software updates and employee training.",
+        "Cybersecurity in Smart Manufacturing safeguards critical systems against evolving threats. As manufacturers embrace digital transformation, robust cybersecurity measures ensure data integrity and operational continuity.",
     },
     {
       id: 5,
-      title: "Collaborative Robots in Manufacturing*",
-      subtitle: "Driving eco-friendly initiatives",
+      title: "Collaborative Robots in Manufacturing",
+      subtitle: "Empowering Productivity",
+      subtitle2: "The Rise of Cobots.",
       description:
-        "Overview of trends such as digital twins, augmented reality, and advanced analytics. Expected advancements in AI and automation technologies over the next decade.",
+        "Collaborative robots, or cobots, work alongside human operators to enhance efficiency, safety, and flexibility in manufacturing processes.",
     },
   ];
+  
 
   return (
     <div>
@@ -118,7 +124,7 @@ export default function Home({
                         {" "}
                         {slide.subtitle}{" "}
                         <span style={{ color: "#BCDAFF" ,textAlign:"center",minWidth:"100%"}}>
-                          meets innovation
+                          {slide.subtitle2}
                         </span>
                       </h5>
                       <p style={{textAlign:"center",width:"100%",minWidth:"100%",padding:"8px 1rem"}} className="subText">{slide.description}</p>
