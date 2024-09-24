@@ -119,8 +119,8 @@ export default function Home({
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 2000,
-    vertical : true,
-    verticalSwiping: true,
+    // vertical : true,
+    // verticalSwiping: true,
     // centerMode : true,
   };
   const slides = [
