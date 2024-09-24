@@ -19,15 +19,93 @@ export default function Home({
 }) {
   //animation GSAP work starts
   useGSAP(()=>{
-    gsap.from('#iot', {
+    gsap.from('#iot > *', {
       scrollTrigger: {
         trigger: '#iot',
-        start: "top ends", // Start when the top of the iotRef hits the center of the viewport
+        start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
-      y: 50,
-      duration: 1,
+      y: 300,
+      duration: 0.8,
+      stagger : 0.2,
+    });
+    gsap.from('#mes1 > *', {
+      scrollTrigger: {
+        trigger: '#mes',
+        start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
+        toggleActions: "play none none reverse", // Play on enter, reverse on exit
+      },
+      opacity: 0,
+      x: 300,
+      duration: 0.8,
+      stagger : 0.2,
+    });
+    gsap.from('#mes2 > *', {
+      scrollTrigger: {
+        trigger: '#mes',
+        start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
+        toggleActions: "play none none reverse", // Play on enter, reverse on exit
+      },
+      opacity: 0,
+      x: -300,
+      duration: 0.8,
+      stagger : 0.2,
+    });
+    gsap.from('#wms > *', {
+      scrollTrigger: {
+        trigger: '#wms',
+        start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
+        toggleActions: "play none none reverse", // Play on enter, reverse on exit
+      },
+      opacity: 0,
+      x: -300,
+      duration: 0.8,
+      stagger : 0.2,
+    });
+    gsap.from('#ems > *', {
+      scrollTrigger: {
+        trigger: '#ems',
+        start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
+        toggleActions: "play none none reverse", // Play on enter, reverse on exit
+      },
+      opacity: 0,
+      x: 300,
+      duration: 0.8,
+      stagger : 0.2,
+    });
+    gsap.from('#rpa1', {
+      scrollTrigger: {
+        trigger: '#rpa',
+        start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
+        toggleActions: "play none none reverse", // Play on enter, reverse on exit
+      },
+      opacity: 0,
+      y: -300,
+      duration: 0.8,
+      stagger : 0.2,
+    });
+    gsap.from('#rpa2> *', {
+      scrollTrigger: {
+        trigger: '#rpa',
+        start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
+        toggleActions: "play none none reverse", // Play on enter, reverse on exit
+      },
+      opacity: 0,
+      y: 300,
+      duration: 0.8,
+      stagger : 0.2,
+    });
+    gsap.from('#aps > *', {
+      scrollTrigger: {
+        trigger: '#aps',
+        start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
+        toggleActions: "play none none reverse", // Play on enter, reverse on exit
+      },
+      opacity: 0,
+      // x: 300,
+      duration: 1.2,
+      // stagger : 0.2,
     });
   })
   //animation GSAP work ends
@@ -182,9 +260,10 @@ export default function Home({
         <div
           style={{ backgroundColor: "white" }}
           className="row py-5 flex-row-reverse"
+          id="mes"
         >
           <div className="col-md-6 p-0">
-            <div style={{ backgroundColor: "white" }} className="RightSection">
+            <div id="mes1" style={{ backgroundColor: "white" }} className="RightSection">
               <h3 style={{ color: "black" }} className="headingMine">
                 Manufacturing Execution System
               </h3>
@@ -209,7 +288,7 @@ export default function Home({
             </div>
           </div>
           <div className="col-md-6 p-0">
-            <div style={{ backgroundColor: "white" }} className="RightSection">
+            <div id="mes2" style={{ backgroundColor: "white" }} className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 lightCardBorder">
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
                   MES
@@ -230,7 +309,7 @@ export default function Home({
         </div>
         {/* 3rd screens ends  */}
         {/* 4th screen starts */}
-        <div className="row py-5">
+        <div id="wms" className="row py-5">
           <div className="col-md-6 p-0">
             <div className="RightSection">
               <h3 className="headingMine">Warehouse Management</h3>
@@ -269,6 +348,7 @@ export default function Home({
         <div
           style={{ backgroundColor: "white" }}
           className="row py-5 flex-row-reverse"
+          id="ems"
         >
           <div className="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
@@ -310,9 +390,9 @@ export default function Home({
         </div>
         {/* 5th screen ends */}
         {/* 6th screen starts */}
-        <div className="row py-5">
+        <div id="rpa" className="row py-5">
           <div className="col-md-6 p-0">
-            <div className="RightSection">
+            <div id="rpa1" className="RightSection">
               <h3 className="headingMine">Robotic Process Automation</h3>
               <h5 className="subHeading">
                 {" "}
@@ -328,7 +408,7 @@ export default function Home({
             </div>
           </div>
           <div className="col-md-6 p-0">
-            <div className="RightSection">
+            <div id="rpa2" className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">RPA</h4>
                 <img
@@ -349,6 +429,7 @@ export default function Home({
         <div
           style={{ backgroundColor: "white" }}
           className="row py-5 flex-row-reverse"
+          id="aps"
         >
           <div className="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
