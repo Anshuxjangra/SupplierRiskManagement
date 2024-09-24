@@ -59,7 +59,7 @@ export default function Home({
             </div>
           </div>
           <div className="col-md-6 p-0">
-            <div className="RightSection">
+            <section className="RightSection  animate__fadeInLeft"  data-wow-duration="2s" data-wow-delay="2s">
               <div style={{ width: "31em" }}>
                 <Slider {...settings}>
                   {slides.map((slide) => (
@@ -75,56 +75,48 @@ export default function Home({
                       }}
                       className=""
                     >
-                      <h3 className="headingMine">{slide.title}</h3>
-                      <h5 className="subHeading">
+                      <h3 style={{textAlign:"center",width:"100%",minWidth:"100%"}} className="headingMine">{slide.title}</h3>
+                      <h5 style={{textAlign:"center",width:"100%",minWidth:"100%"}} className="subHeading">
                         {" "}
                         {slide.subtitle}{" "}
-                        <span style={{ color: "#BCDAFF" }}>
+                        <span style={{ color: "#BCDAFF" ,textAlign:"center",minWidth:"100%"}}>
                           meets innovation
                         </span>
                       </h5>
-                      <p className="subText">{slide.description}</p>
+                      <p style={{textAlign:"center",width:"100%",minWidth:"100%",padding:"8px 1rem"}} className="subText">{slide.description}</p>
                     </div>
                   ))}
                 </Slider>
               </div>
               {/* */}
-            </div>
+            </section>
           </div>
         </div>
         {/* solutions page starts */}
-        <h2 ref={solutionsRef} style={{ color: "white" }} className="fs-1 my-5">
+        <h2 ref={solutionsRef} style={{ color: "white" }} className="fs-1 my-5  wow slideInLeft" data-wow-duration="2s" data-wow-delay="5s">
           SOLUTIONS
         </h2>
         {/* 2nd page starts*/}
         <div className="row py-5">
           <div className="col-md-6 p-0">
-            <div className="RightSection">
-              <h3 className="headingMine">Internet Of Things</h3>
-              <h5 className="subHeading">
-                {" "}
-                Where Vision{" "}
-                <span style={{ color: "#BCDAFF" }}> meets innovation</span>
-              </h5>
-              <p className="subText">
-                Uno Minda's smart factories are a testament to their commitment
-                to innovation and quality, incorporating cutting-edge
-                technologies to enhance efficiency, productivity, and
-                sustainability.
-              </p>
-              <div
-                className="container"
-                style={{ display: "flex", flexWrap: "wrap", width: "39em" }}
-              >
-                <button className="btnBright">After Market</button>
-                <button className="btnBright">After Market</button>
-                <button className="btnBright">After Market</button>
-                <button className="btnBright">After Market</button>
-              </div>
-            </div>
+          <section className="RightSection animate__fadeInLeft" data-wow-duration="2s" data-wow-delay="2s">
+          <h3 className="headingMine">Internet Of Things</h3>
+          <h5 className="subHeading">
+            Where Vision <span style={{ color: "#BCDAFF" }}> meets innovation</span>
+          </h5>
+          <p className="subText">
+            Uno Minda's smart factories are a testament to their commitment to innovation and quality, incorporating cutting-edge technologies to enhance efficiency, productivity, and sustainability.
+          </p>
+          <div className="container" style={{ display: "flex", flexWrap: "wrap", width: "39em" }}>
+            <button className="btnBright">After Market</button>
+            <button className="btnBright">After Market</button>
+            <button className="btnBright">After Market</button>
+            <button className="btnBright">After Market</button>
+          </div>
+        </section>
           </div>
           <div className="col-md-6 p-0">
-            <div className="RightSection">
+            <section className="RightSection animate wow slideInLeft" data-wow-duration="2s" data-wow-delay="2s">
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">IOT</h4>
                 <img
@@ -137,7 +129,8 @@ export default function Home({
                 </h6>
                 <button className="learnMore mt-3 ">Learn More</button>
               </div>
-            </div>
+            </section>
+
           </div>
         </div>
         {/* 2nd page*/}

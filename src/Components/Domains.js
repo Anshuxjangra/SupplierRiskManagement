@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   setBusinessSelected,
   setDomainSelected,
-} from "../store/slices/domainSlice";
+} from "../Store/slices/domainSlice";
 
 export default function Domains() {
   // set the state of domain selected

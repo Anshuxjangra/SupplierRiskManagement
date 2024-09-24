@@ -4,7 +4,7 @@ import "../Style/header.css";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import categoryList from "../rawData/categoryList";
 import { useDispatch, useSelector } from "react-redux";
-import { setBusinessSelected, setDomainSelected, setPlantIndices } from "../store/slices/domainSlice";
+import { setBusinessSelected, setDomainSelected, setPlantIndices } from "../Store/slices/domainSlice";
 import globalFunctions from "../functions/globalFunctions";
 import { Dialpad } from "@mui/icons-material";
 // import { hslToRgb } from "@mui/material";
