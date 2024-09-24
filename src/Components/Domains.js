@@ -14,6 +14,7 @@ export default function Domains() {
   const dispatch = useDispatch();
   const domainSelected = useSelector((state) => state.domain.domainIndex);
   const businessSelected = useSelector((state) => state.domain.businessIndex);
+  const plantSelected = useSelector((state) => state.domain.plantIndex);
   // const [domainSelected, setDomainSelected] = useState(null);
   // const [businessSelected, setBusinessSelected] = useState(null);
   //imageLinks arranged in the order of domains in data
@@ -39,10 +40,16 @@ export default function Domains() {
       big: ImagePath.LAS_big,
     },
   ];
+  //to check if component mounted or not
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => {
+    // Set mounted state after the first render
+    setIsMounted(true);
+  }, []);
   //scroll on domain selected
   const domainSelectedRef = useRef(null);
   useEffect(() => {
-    if (domainSelected !== 0 && domainSelectedRef.current) {
+    if (isMounted && domainSelected !== null && domainSelectedRef.current) {
       domainSelectedRef.current.scrollIntoView({
         behavior: "smooth",
         block: "end",
@@ -60,7 +67,7 @@ export default function Domains() {
         // inline: "nearest",
       });
     }
-  }, [businessSelected]);
+  }, [businessSelected , plantSelected]);
   return (
     <div>
       <>
@@ -213,9 +220,23 @@ export default function Domains() {
                           businessSelected
                         ].Plants?.map((item, index) => {
                           return (
-                            <button key={index} className={`btnDesignMine ${item.LinkName !==""?"":"disabled"}`}>
-                              {item.PlantName}
-                            </button>
+                            <a
+                              className={`${
+                                item.LinkName !== "" ? "" : "disabledAnchor"
+                              }`}
+                              href={item.LinkName}
+                              rel="noreferrer"
+                              target="_blank"
+                            >
+                              <button
+                                key={index}
+                                className={`btnDesignMine ${
+                                  item.LinkName !== "" ? "" : "disabled"
+                                }`}
+                              >
+                                {item.PlantName}
+                              </button>
+                            </a>
                           );
                         })}
                     </div>

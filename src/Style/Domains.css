@@ -113,3 +113,7 @@
     opacity: 0.6; /* Slightly reduce opacity for disabled effect */
     pointer-events: none; /* Prevent any click events */
 }
+.disabledAnchor{
+    cursor: not-allowed;
+    pointer-events: none;
+}
