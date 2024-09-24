@@ -4,6 +4,12 @@ import "../Style/Global.css";
 import Domain from "./Domains";
 import "../Style/Global.css";
 import Slider from "react-slick";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import gsap from "gsap";
+
+gsap.registerPlugin(ScrollTrigger);
+
 
 export default function Home({
   solutionsRef,
@@ -11,6 +17,20 @@ export default function Home({
   plantRef,
   businessRef,
 }) {
+  //animation GSAP work starts
+  useGSAP(()=>{
+    gsap.from('#iot', {
+      scrollTrigger: {
+        trigger: '#iot',
+        start: "top ends", // Start when the top of the iotRef hits the center of the viewport
+        toggleActions: "play none none reverse", // Play on enter, reverse on exit
+      },
+      opacity: 0,
+      y: 50,
+      duration: 1,
+    });
+  })
+  //animation GSAP work ends
   // Slider settings
   const settings = {
     dots: false,
@@ -20,6 +40,9 @@ export default function Home({
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 2000,
+    vertical : true,
+    verticalSwiping: true,
+    // centerMode : true,
   };
   const slides = [
     {
@@ -31,17 +54,31 @@ export default function Home({
     },
     {
       id: 2,
-      title: "FUTURE READY",
+      title: "What is Smart Manufacturing?",
       subtitle: "Empowering the next generation",
       description:
-        "Our focus on technology and innovation positions us at the forefront of the industry, ready to meet the challenges of tomorrow.",
+        "Smart manufacturing integrates advanced technologies and data analytics into manufacturing processes.",
     },
     {
       id: 3,
-      title: "SUSTAINABLE SOLUTIONS",
+      title: "The Future of Smart Manufacturing",
       subtitle: "Driving eco-friendly initiatives",
       description:
-        "We strive to create a sustainable future by integrating eco-friendly practices into our manufacturing processes.",
+        "Overview of trends such as digital twins, augmented reality, and advanced analytics. Expected advancements in AI and automation technologies over the next decade.",
+    },
+    {
+      id: 4,
+      title: "Cybersecurity in Smart Manufacturing",
+      subtitle: "Driving eco-friendly initiatives",
+      description:
+        "Recommendations for securing networks, such as regular software updates and employee training.",
+    },
+    {
+      id: 5,
+      title: "Collaborative Robots in Manufacturing*",
+      subtitle: "Driving eco-friendly initiatives",
+      description:
+        "Overview of trends such as digital twins, augmented reality, and advanced analytics. Expected advancements in AI and automation technologies over the next decade.",
     },
   ];
 
@@ -59,19 +96,20 @@ export default function Home({
             </div>
           </div>
           <div className="col-md-6 p-0">
-            <section className="RightSection  animate__fadeInLeft"  data-wow-duration="2s" data-wow-delay="2s">
-              <div style={{ width: "31em" }}>
+            <section className="RightSection "  >
+              <div style={{ width: "31em"}}>
                 <Slider {...settings}>
                   {slides.map((slide) => (
                     <div
                       key={slide.id}
                       style={{
                         width: "31em",
+                        // height : "300px",
                         display: "flex",
                         flexDirection: "column",
                         justifyContent: "center",
                         alignItems : "center",
-                        padding : "0em 0em 0em 50em"
+                        padding : "0"
                       }}
                       className=""
                     >
@@ -97,7 +135,7 @@ export default function Home({
           SOLUTIONS
         </h2>
         {/* 2nd page starts*/}
-        <div className="row py-5">
+        <div id="iot" className="row py-5">
           <div className="col-md-6 p-0">
           <section className="RightSection animate__fadeInLeft" data-wow-duration="2s" data-wow-delay="2s">
           <h3 className="headingMine">Internet Of Things</h3>
