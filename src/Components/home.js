@@ -7,6 +7,7 @@ import Slider from "react-slick";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
+import VerticalSlider from "./VerticalSlider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -183,7 +184,8 @@ export default function Home({
           <div className="col-md-6 p-0">
             <section className="RightSection "  >
               <div style={{ width: "31em"}}>
-                <Slider {...settings}>
+                <VerticalSlider/>
+                {/* <Slider {...settings}>
                   {slides.map((slide) => (
                     <div
                       key={slide.id}
@@ -209,7 +211,7 @@ export default function Home({
                       <p style={{textAlign:"center",width:"100%",minWidth:"100%",padding:"8px 1rem"}} className="subText">{slide.description}</p>
                     </div>
                   ))}
-                </Slider>
+                </Slider> */}
               </div>
               {/* */}
             </section>
