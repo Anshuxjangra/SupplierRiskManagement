@@ -1,7 +1,7 @@
 const plantNames = [
   "UML SWITCH Manesar",
   "UML SWITCH Pune",
-  "UML SWITCH Gujrat",
+  "UML SWITCH Gujarat",
   "MRPL - Manesar",
   "MRPL - Chennai",
   "UML - Sensor Pune",
