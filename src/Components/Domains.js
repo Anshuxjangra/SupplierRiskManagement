@@ -14,6 +14,7 @@ export default function Domains() {
   const dispatch = useDispatch();
   const domainSelected = useSelector((state) => state.domain.domainIndex);
   const businessSelected = useSelector((state) => state.domain.businessIndex);
+  const plantSelected = useSelector((state) => state.domain.plantIndex);
   // const [domainSelected, setDomainSelected] = useState(null);
   // const [businessSelected, setBusinessSelected] = useState(null);
   //imageLinks arranged in the order of domains in data
@@ -60,7 +61,7 @@ export default function Domains() {
         // inline: "nearest",
       });
     }
-  }, [businessSelected]);
+  }, [businessSelected , plantSelected]);
   return (
     <div>
       <>
@@ -213,9 +214,23 @@ export default function Domains() {
                           businessSelected
                         ].Plants?.map((item, index) => {
                           return (
-                            <button key={index} className={`btnDesignMine ${item.LinkName !==""?"":"disabled"}`}>
-                              {item.PlantName}
-                            </button>
+                            <a
+                              className={`${
+                                item.LinkName !== "" ? "" : "disabledAnchor"
+                              }`}
+                              href={item.LinkName}
+                              rel="noreferrer"
+                              target="_blank"
+                            >
+                              <button
+                                key={index}
+                                className={`btnDesignMine ${
+                                  item.LinkName !== "" ? "" : "disabled"
+                                }`}
+                              >
+                                {item.PlantName}
+                              </button>
+                            </a>
                           );
                         })}
                     </div>
