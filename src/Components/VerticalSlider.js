@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
-import "../Style/Slider.css";
+// import "../Style/Slider.css";
 const VerticalSlider = () => {
-  const themes = [
-    { theme: "dark", priClr: "#1e2022", secClr: "#333539" },
-    { theme: "light", priClr: "#fff", secClr: "#cecece" },
-    { theme: "custom", priClr: "#ccdff9", secClr: "#60a5fa" },
-  ];
+  // const themes = [
+  //   { theme: "dark", priClr: "#1e2022", secClr: "#333539" },
+  //   { theme: "light", priClr: "#fff", secClr: "#cecece" },
+  //   { theme: "custom", priClr: "#ccdff9", secClr: "#60a5fa" },
+  // ];
 
-  const componentID = "66aae00acee507776b3673b1";
-  let baseURL = `https://we-code.dev/components/component?id=${componentID}`;
+  // const componentID = "66aae00acee507776b3673b1";
+  // let baseURL = `https://we-code.dev/components/component?id=${componentID}`;
 
-  const [themeIndex, setThemeIndex] = useState(0);
+  // const [themeIndex, setThemeIndex] = useState(0);
   const [slideTransforms, setSlideTransforms] = useState([
     "translate3d(0, -200%, 0rem) scale(0.85)",
     "translate3d(0, -150%, 3rem) scale(0.9)",
@@ -65,19 +65,19 @@ const VerticalSlider = () => {
     },
   ];
 
-  useEffect(() => {
-    const containerEle = document.querySelector(".container");
-    const { priClr, secClr } = themes[themeIndex];
+  // useEffect(() => {
+  //   const containerEle = document.querySelector(".container");
+  //   const { priClr, secClr } = themes[themeIndex];
 
-    containerEle.style.setProperty(
-      "--matchBg",
-      `linear-gradient(to bottom right, ${priClr}, ${secClr})`
-    );
-  }, [themeIndex]);
+  //   containerEle.style.setProperty(
+  //     "--matchBg",
+  //     `linear-gradient(to bottom right, ${priClr}, ${secClr})`
+  //   );
+  // }, [themeIndex]);
 
-  const handleThemeChange = (index) => {
-    setThemeIndex(index);
-  };
+  // const handleThemeChange = (index) => {
+  //   setThemeIndex(index);
+  // };
 
   const navigateTo = (next) => {
     setSlideTransforms((prevTransforms) => {
@@ -91,19 +91,19 @@ const VerticalSlider = () => {
     });
   };
 
-  const redirectToCode = () => {
-    window.open(baseURL, "_blank");
-  };
+  // const redirectToCode = () => {
+  //   window.open(baseURL, "_blank");
+  // };
 
   return (
-    <div className="container" data-theme={themes[themeIndex].theme}>
+    <div className="container">
       {/* <div className="component-header">
                 <h2>Vertical Slider</h2>
                 <button aria-label="Get Code" title="See Preview and Code" onClick={redirectToCode}>
                     Code
                 </button>
             </div> */}
-      <div className="slider-container">
+      <div style={{height:"25em" ,}} className="slider-container">
         <div className="slider">
           {slides.map((slide, index) => (
             <div

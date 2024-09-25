@@ -3,11 +3,10 @@ import ImagePath from "../images/images";
 import "../Style/Global.css";
 import Domain from "./Domains";
 import "../Style/Global.css";
-import Slider from "react-slick";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
-import VerticalSlider from "./VerticalSlider";
+import SwiperSlider from "./SwiperSlider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -183,35 +182,8 @@ export default function Home({
           </div>
           <div className="col-md-6 p-0">
             <section className="RightSection "  >
-              <div style={{ width: "31em"}}>
-                <VerticalSlider/>
-                {/* <Slider {...settings}>
-                  {slides.map((slide) => (
-                    <div
-                      key={slide.id}
-                      style={{
-                        width: "31em",
-                        // height : "300px",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "center",
-                        alignItems : "center",
-                        padding : "0"
-                      }}
-                      className=""
-                    >
-                      <h3 style={{textAlign:"center",width:"100%",minWidth:"100%"}} className="headingMine">{slide.title}</h3>
-                      <h5 style={{textAlign:"center",width:"100%",minWidth:"100%"}} className="subHeading">
-                        {" "}
-                        {slide.subtitle}{" "}
-                        <span style={{ color: "#BCDAFF" ,textAlign:"center",minWidth:"100%"}}>
-                          {slide.subtitle2}
-                        </span>
-                      </h5>
-                      <p style={{textAlign:"center",width:"100%",minWidth:"100%",padding:"8px 1rem"}} className="subText">{slide.description}</p>
-                    </div>
-                  ))}
-                </Slider> */}
+              <div style={{ height:"23em"}}>
+                <SwiperSlider/>
               </div>
               {/* */}
             </section>
