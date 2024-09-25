@@ -7,10 +7,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
   /* bluish background color given to whole body */
   background-color: #0f2634;
-
+  overflow-x: hidden;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+

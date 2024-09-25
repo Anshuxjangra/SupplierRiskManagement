@@ -47,7 +47,7 @@
     justify-content: flex-start;
     align-items: center;
     flex-wrap: wrap;
-    width: 89%;
+    width: 100%;
 }
 
 .headingMineDomain {
@@ -74,8 +74,48 @@
     margin: 0.5rem 1rem;
 
 }
+.btnDesignMine:hover {
+    color: white;
+    background-color: #0F2634;
+}
+/* dark color button */
+.btnDark {
+    color: white;
+    background-color: #0F2634;
+    border: 1px solid #0F2634;
+    border-radius: 8px;
+    padding: 8px 36px;
+    margin: 1rem 1rem;
+
+}
+/* bright color button */
+.btnBright{
+    color: black;
+    background-color:#BCDAFF;
+    /* border: 1px solid #0F2634; */
+    border-radius: 8px;
+    padding: 8px 36px;
+    margin: 1rem 1rem;
+}
 
 .NewRightDesign {
     background-color: #fff;
     max-height: 436px;
 }
+.disabled {
+    cursor: not-allowed; /* Change cursor to indicate it's not clickable */
+    color: #A0A0A0; /* Change text color to a lighter shade */
+    background-color: #F5F5F5; /* Light background color for disabled state */
+    border: 1px solid #A0A0A0; /* Border matches the text color */
+    border-radius: 8px; /* Same border radius */
+    padding: 8px 36px; /* Same padding */
+    margin: 0.5rem 1rem; /* Same margin */
+    opacity: 0.6; /* Slightly reduce opacity for disabled effect */
+    pointer-events: none; /* Prevent any click events */
+}
+.disabledAnchor{
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+

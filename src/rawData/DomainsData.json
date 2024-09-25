@@ -10,17 +10,17 @@
             {
               "PlantID": 1,
               "PlantName": "UML SWITCH Manesar",
-              "LinkName": "https://www.google.co.in/"
+              "LinkName": "https://digitalfactory-mrpl-mh74d54d.azurewebsites.net/v02/uc/login"
             },
             {
               "PlantID": 2,
               "PlantName": "UML SWITCH Pune",
-              "LinkName": "https://www.google.co.in/"
+              "LinkName": "https://digitalfactory-mrpl-mh74d54d.azurewebsites.net/v02/uc/login"
             },
             {
               "PlantID": 3,
-              "PlantName": "UML SWITCH Gujrat",
-              "LinkName": "https://www.google.co.in/"
+              "PlantName": "UML SWITCH Gujarat",
+              "LinkName": "https://digitalfactory-mrpl-mh74d54d.azurewebsites.net/v02/uc/login"
             }
           ]
         },
@@ -31,12 +31,12 @@
             {
               "PlantID": 4,
               "PlantName": "MRPL - Manesar",
-              "LinkName": "https://www.google.co.in/"
+              "LinkName": ""
             },
             {
               "PlantID": 5,
               "PlantName": "MRPL - Chennai",
-              "LinkName": "https://www.google.co.in/"
+              "LinkName": ""
             }
           ]
         }
@@ -53,7 +53,7 @@
             {
               "PlantID": 6,
               "PlantName": "UML - Sensor Pune",
-              "LinkName": "https://www.google.co.in/"
+              "LinkName": ""
             }
           ]
         }
