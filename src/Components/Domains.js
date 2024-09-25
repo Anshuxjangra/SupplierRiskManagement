@@ -3,6 +3,7 @@ import "../Style/Domains.css";
 import ImagePath from "../images/images";
 import DomainData from "../rawData/DomainsData.json";
 import ReviewSlide from "./Reviewslider";
+import Faq from "./Faq"
 
 export default function Domains() {
   // set the state of domain selected
@@ -242,6 +243,11 @@ export default function Domains() {
         <>
           {/* Render the review slide */}
           <ReviewSlide />
+          <>
+
+          <Faq></Faq>
+
+          </>
         </>
       </>
     </div>
