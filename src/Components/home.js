@@ -216,13 +216,13 @@ export default function Home({
           </div>
         </div>
         {/* solutions page starts */}
-        <h2 ref={solutionsRef} style={{ color: "white" }} className="fs-1 my-5  wow slideInLeft" data-wow-duration="2s" data-wow-delay="5s">
+        <h2 ref={solutionsRef} style={{ color: "white" }} className="fs-1 my-5  " >
           SOLUTIONS
         </h2>
         {/* 2nd page starts*/}
         <div id="iot" className="row py-5">
           <div className="col-md-6 p-0">
-          <section className="RightSection animate__fadeInLeft" data-wow-duration="2s" data-wow-delay="2s">
+          <section className="RightSection">
           <h3 className="headingMine">Internet Of Things</h3>
           <h5 className="subHeading">
             Where Vision <span style={{ color: "#BCDAFF" }}> meets innovation</span>
@@ -239,7 +239,7 @@ export default function Home({
         </section>
           </div>
           <div className="col-md-6 p-0">
-            <section className="RightSection animate wow slideInLeft" data-wow-duration="2s" data-wow-delay="2s">
+            <section className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">IOT</h4>
                 <img
