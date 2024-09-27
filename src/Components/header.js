@@ -4,84 +4,85 @@ import "../Style/header.css";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import categoryList from "../rawData/categoryList";
 import { useDispatch, useSelector } from "react-redux";
-import { setBusinessSelected, setDomainSelected, setPlantIndices, setPlantSelected } from "../Store/slices/domainSlice";
+import {
+  setBusinessSelected,
+  setDomainSelected,
+  setPlantIndices,
+  setPlantSelected,
+} from "../Store/slices/domainSlice";
 import globalFunctions from "../functions/globalFunctions";
-import { Dialpad } from "@mui/icons-material";
-// import { hslToRgb } from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import { IconButton } from "@mui/material";
+
 export default function Header({ onScroll }) {
   const dispatch = useDispatch();
   const domain = useSelector((state) => state.domain.domainIndex);
   const business = useSelector((state) => state.domain.businessIndex);
-  // State to keep track of the active menu item
   const [activeItem, setActiveItem] = useState("Home");
+  const [expandedItem, setExpandedItem] = useState(null); // State for expanded mobile menu item
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Function to handle menu item click
+  const navItems = [
+    { title: "Home", list: [] },
+    { title: "Solution", list: [] },
+    { title: "Domain", list: categoryList.domainNames },
+    { title: "Bussiness", list: categoryList.businessNames },
+    { title: "Plant", list: categoryList.plantNames },
+  ];
+
   const handleMenuClick = (item) => {
     setActiveItem(item);
     onScroll(item);
   };
 
-  //show popover menue or not
-  const [hoveredItem, setHoveredItem] = useState(null);
-  //array for navItems
-  const navItems = [
-    {
-      title: "Home",
-      list: [],
-    },
-    {
-      title: "Solution",
-      list: [],
-    },
-    {
-      title: "Domain",
-      list: categoryList.domainNames,
-    },
-    {
-      title: "Bussiness",
-      list: categoryList.businessNames,
-    },
-    {
-      title: "Plant",
-      list: categoryList.plantNames,
-    },
-  ];
-  //handle nav items clicked
   const handleNavButtonClick = (item, i) => {
-    if (i===2){
+    if (i === 2) {
       let index = globalFunctions.findDomainIndex(item);
-      dispatch(setDomainSelected(index))
-    }
-    if (i===3){
-      let bi = globalFunctions.findDomainAndBusinessIndices(item).businessIndex
-      let di = globalFunctions.findDomainAndBusinessIndices(item).domainIndex
-      dispatch(setDomainSelected(di))
-      dispatch(setBusinessSelected(bi))
-    }
-    if (i === 4) {
+      dispatch(setDomainSelected(index));
+    } else if (i === 3) {
+      let { businessIndex: bi, domainIndex: di } = globalFunctions.findDomainAndBusinessIndices(item);
+      dispatch(setDomainSelected(di));
+      dispatch(setBusinessSelected(bi));
+    } else if (i === 4) {
       dispatch(setPlantIndices({ plantName: item }));
-      dispatch(setPlantSelected(item))
-      // console.log("clicked", business, domain);
+      dispatch(setPlantSelected(item));
     }
   };
+
+  const handleToggle = () => {
+    setIsMenuOpen((prev) => !prev);
+  };
+
+  const handleItemClick = (item, i) => {
+    if (expandedItem === item.title) {
+      setExpandedItem(null); // Collapse if already expanded
+    } else {
+      setExpandedItem(item.title); // Expand the clicked item
+    }
+    // handleMenuClick(item.title); // Call the click handler for main items
+  };
+
   return (
     <div className="header-container">
       <div className="lefthead">
         <img
-          style={{ maxWidth: "112px", minHeight: "60px" }}
+          style={{ maxWidth: "112px", minHeight: "60px" , height : "88px" }}
           src={ImagePath.MindaLogo}
           alt="logo"
         />
       </div>
-      <div className="righthead">
+
+      {/* for desktop */}
+      <div className="righthead desktopMenu">
         <ul>
           {navItems.map((item, i) => (
             <li
               style={{ position: "relative" }}
               key={i}
               className={activeItem === item.title ? "active" : ""}
-              onMouseEnter={() => setHoveredItem(item.title)}
-              onMouseLeave={() => setHoveredItem(null)}
+              onMouseEnter={() => setExpandedItem(item.title)} // Use for hover
+              onMouseLeave={() => setExpandedItem(null)} // Use for hover
             >
               <p
                 style={{ marginBottom: "0px" }}
@@ -90,52 +91,116 @@ export default function Header({ onScroll }) {
                 {item.title}
               </p>
 
-              {hoveredItem === item.title && item.list.length > 0 ? (
+              {expandedItem === item.title && item.list.length > 0 ? (
                 <div
                   style={{
                     position: "absolute",
                     top: "1.9em",
                     right: "0em",
                     backgroundColor: "white",
-                    border: "1px solid #ccc", // Optional border for visibility
-                    padding: "1em 0.5em", // Optional padding
-                    zIndex: 1, // Ensure dropdown appears above other elements
+                    border: "1px solid #ccc",
+                    padding: "1em 0.5em",
+                    zIndex: 1,
                     minWidth: "12em",
                     borderRadius: "1em",
                   }}
                   className="d-flex flex-column"
                 >
-                  {item.list.map((item, index) => {
-                    return (
-                      <button
-                        onClick={() => {
-                          handleNavButtonClick(item, i);
-                        }}
-                        className="navDropdown"
-                        key={index}
-                        style={{
-                          color: "#0f2634",
-                          border: "none",
-                          // backgroundColor: "white",
-                          fontSize: "0.9em",
-                          whiteSpace: "nowrap",
-                          padding: "0.5em 0em",
-                        }}
-                      >
-                        {item}
-                      </button>
-                    );
-                  })}
+                  {item.list.map((subItem, index) => (
+                    <button
+                      onClick={() => handleNavButtonClick(subItem, i)}
+                      className="navDropdown"
+                      key={index}
+                      style={{
+                        color: "#0f2634",
+                        border: "none",
+                        fontSize: "0.9em",
+                        whiteSpace: "nowrap",
+                        padding: "0.5em 0em",
+                      }}
+                    >
+                      {subItem}
+                    </button>
+                  ))}
                 </div>
-              ) : (
-                ""
-              )}
+              ) : null}
             </li>
           ))}
           <li className="filter-icon">
             <FilterAltIcon />
           </li>
         </ul>
+      </div>
+
+      {/* for mobile */}
+      <div className="righthead mobileMenu">
+        <IconButton onClick={handleToggle} sx={{ color: "white" }}>
+          {isMenuOpen ? (
+            <CloseIcon sx={{ fontSize: "40px" }} />
+          ) : (
+            <MenuIcon sx={{ fontSize: "40px" }} />
+          )}
+        </IconButton>
+
+        {isMenuOpen && (
+          <ul
+            style={{
+              marginTop: "3.5em",
+              color: "black",
+              backgroundColor: "white",
+              border: "1px solid #ccc",
+              padding: "1em 0.5em",
+              zIndex: 1001,
+              minWidth: "12em",
+              borderRadius: "1em",
+            }}
+            className="dropdown-menu show"
+            aria-labelledby="navbarDropdown"
+          >
+            {navItems.map((item, i) => (
+              <div key={i}>
+                <li
+                  style={{
+                    color: "#0f2634",
+                    border: "none",
+                    fontSize: "0.9em",
+                    whiteSpace: "nowrap",
+                    padding: "0.5em 0em",
+                  }}
+                  className="navDropdown"
+                  onClick={() => handleItemClick(item, i)}
+                >
+                  {item.title}
+                </li>
+                {expandedItem === item.title && item.list.length > 0 && (
+                  <div
+                    style={{
+                      paddingLeft: "1em", // Indentation for sub-items
+                      backgroundColor: "#f9f9f9", // Optional background color for sub-items
+                    }}
+                  >
+                    {item.list.map((subItem, index) => (
+                      <button
+                        onClick={() => handleNavButtonClick(subItem, i)}
+                        className="navDropdown"
+                        key={index}
+                        style={{
+                          color: "#0f2634",
+                          border: "none",
+                          fontSize: "0.9em",
+                          whiteSpace: "nowrap",
+                          padding: "0.5em 0em",
+                        }}
+                      >
+                        {subItem}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );

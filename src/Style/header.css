@@ -15,7 +15,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-start; /* Centers logo horizontally */
-    padding: 10px; /* Adjust padding as needed */
+    padding: 10px;
    
   }
   
@@ -72,4 +72,19 @@
     color: #fff !important;
     border-radius: 8px;
   }
-  
+
+  /* media queries to hide the desktop menu */
+  @media (max-width: 1200px) {
+    .desktopMenu {
+      display: none;
+    }
+  }
+  .mobileMenu{
+    padding: 1em;
+  }
+  /* media queries to hide the mobile menu */
+  @media (min-width: 1200px) {
+    .mobileMenu {
+      display: none;
+    }
+  }

@@ -204,7 +204,7 @@ export default function Home({
           <p className="subText">
             Uno Minda's smart factories are a testament to their commitment to innovation and quality, incorporating cutting-edge technologies to enhance efficiency, productivity, and sustainability.
           </p>
-          <div className="container" style={{ display: "flex", flexWrap: "wrap", width: "39em" }}>
+          <div className="container" style={{ display: "flex", flexWrap: "wrap", width: "45vw" , justifyContent: "center" }}>
             <button className="btnBright">After Market</button>
             <button className="btnBright">After Market</button>
             <button className="btnBright">After Market</button>
@@ -255,7 +255,7 @@ export default function Home({
               </p>
               <div
                 className="container"
-                style={{ display: "flex", flexWrap: "wrap", width: "30em" }}
+                style={{ display: "flex", flexWrap: "wrap", width: "32vw" , justifyContent : "center" }}
               >
                 <button className="btnDark">After Market</button>
                 <button className="btnDark">After Market</button>
