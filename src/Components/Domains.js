@@ -124,8 +124,6 @@ export default function Domains() {
                   onClick={() => {
                     dispatch(setDomainSelected(index));
                     dispatch(setBusinessSelected(null));
-                    // setDomainSelected(index);
-                    // setBusinessSelected(null);
                   }}
                   style={{ cursor: "pointer" }}
                   className="col"
@@ -136,6 +134,7 @@ export default function Domains() {
                         style={{ height: "139px" }}
                         src={ImagesLink[index].small}
                         alt={item.DomainName}
+                        className="imgTag"
                       />
                     </div>
                     <div className="parentContent">
@@ -145,76 +144,6 @@ export default function Domains() {
                 </div>
               );
             })}
-            {/* <div className="col">
-              <div className="Box">
-                <div className="imageparent">
-                  <img
-                    style={{ height: "139px" }}
-                    src={ImagePath.ECS_big}
-                    alt="Electronics & Control Systems"
-                  />
-                </div>
-                <div className="parentContent">
-                  <h2>Electronics & Control Systems</h2>
-                </div>
-              </div>
-            </div>
-            <div className="col">
-              <div className="Box">
-                <div className="imageparent">
-                  <img
-                    style={{ height: "139px" }}
-                    src={ImagePath.ECS}
-                    alt="Light Metal & Powertrain Systems"
-                  />
-                </div>
-                <div className="parentContent">
-                  <h2>Light Metal & Powertrain Systems </h2>
-                </div>
-              </div>
-            </div>
-            <div className="col">
-              <div className="Box">
-                <div className="imageparent">
-                  <img
-                    style={{ height: "139px" }}
-                    src={ImagePath.LAS}
-                    alt="Light & Acoustic Systems"
-                  />
-                </div>
-                <div className="parentContent">
-                  <h2>Light & Acoustic Systems</h2>
-                </div>
-              </div>
-            </div>
-            <div className="col">
-              <div className="Box">
-                <div className="imageparent">
-                  <img
-                    style={{ height: "139px" }}
-                    src={ImagePath.SCS}
-                    alt="Safety & Comfort Systems"
-                  />
-                </div>
-                <div className="parentContent">
-                  <h2> Safety & Comfort Systems</h2>
-                </div>
-              </div>
-            </div>
-            <div className="col">
-              <div className="Box">
-                <div className="imageparent">
-                  <img
-                    style={{ height: "139px" }}
-                    src={ImagePath.AM}
-                    alt="Aftermarket "
-                  />
-                </div>
-                <div className="parentContent">
-                  <h2>Aftermarket </h2>
-                </div>
-              </div>
-            </div> */}
           </div>
         </div>
 
@@ -305,12 +234,13 @@ export default function Domains() {
                         maxWidth: "100%",
                         display: "flex",
                         alignItems: "center",
-                        position: "absolute",
-                        top: "-12%",
-                        left: "15%",
+                        // position: "absolute",
+                        // top: "-12%",
+                        // left: "15%",
                       }}
                       src={ImagesLink[domainSelected].big}
                       alt="IotImage"
+                      className="domainRightImage"
                     />
                   </div>
                 </div>

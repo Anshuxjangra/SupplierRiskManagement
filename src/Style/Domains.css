@@ -1,121 +1,140 @@
 /* Domain Design changes */
 .Box {
-    max-width: 129px;
+  max-width: 129px;
+  /* margin: 1em 1em; */
+  /* margin: 1rem 2rem; */
 }
-
 .imageparent {
-    background-color: #CFDDDD;
-    min-width: 202px;
-    min-height: 129px;
-    border-radius: 22px;
+  background-color: #cfdddd;
+  min-width: 202px;
+  min-height: 129px;
+  border-radius: 22px;
 }
 
 .parentContent {
-    background-color: #BCDAFF;
-    border-radius: 22px;
-    min-width: 214px;
-    min-height: 129px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  background-color: #bcdaff;
+  border-radius: 22px;
+  min-width: 214px;
+  min-height: 129px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .parentContent h2 {
-    color: #0F2634;
-    font-size: 17px;
-    font-weight: 600;
-    padding: 8px 24px;
-    text-align: center;
+  color: #0f2634;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 8px 24px;
+  text-align: center;
 }
 
-
 .LeftBtnSection {
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-    flex-direction: column;
-    background-color: #fff;
-    min-height: 436px;
-    border-radius: 4rem 0rem 0rem 4rem;
-    margin-left: 23px;
-    padding-top: 2rem;
-    justify-content: flex-start;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  background-color: #fff;
+  min-height: 436px;
+  border-radius: 4rem 0rem 0rem 4rem;
+  margin-left: 23px;
+  padding-top: 2rem;
+  justify-content: flex-start;
 }
 
 .ButtonGroupControl {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    flex-wrap: wrap;
-    width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
 }
 
 .headingMineDomain {
-    color: #0F2634;
-    font-size: 32px;
-    font-weight: 700;
-    padding: 1rem 1.4rem;
-    text-align: start;
+  color: #0f2634;
+  font-size: 32px;
+  font-weight: 700;
+  padding: 1rem 1.4rem;
+  text-align: start;
 }
 .subHeadingDomain {
-    color: #0F2634;
-    /* font-size: 32px; */
-    font-weight: 700;
-    padding: 1rem 1.4rem;
-    text-align: start;
+  color: #0f2634;
+  /* font-size: 32px; */
+  font-weight: 700;
+  padding: 1rem 1.4rem;
+  text-align: start;
 }
 
 .btnDesignMine {
-    color: #0F2634;
-    background-color: #fff;
-    border: 1px solid #0F2634;
-    border-radius: 8px;
-    padding: 8px 36px;
-    margin: 0.5rem 1rem;
-
+  color: #0f2634;
+  background-color: #fff;
+  border: 1px solid #0f2634;
+  border-radius: 8px;
+  padding: 8px 36px;
+  margin: 0.5rem 1rem;
 }
 .btnDesignMine:hover {
-    color: white;
-    background-color: #0F2634;
+  color: white;
+  background-color: #0f2634;
 }
 /* dark color button */
 .btnDark {
-    color: white;
-    background-color: #0F2634;
-    border: 1px solid #0F2634;
-    border-radius: 8px;
-    padding: 8px 36px;
-    margin: 1rem 1rem;
-
+  color: white;
+  background-color: #0f2634;
+  border: 1px solid #0f2634;
+  border-radius: 8px;
+  padding: 8px 36px;
+  margin: 1rem 1rem;
 }
 /* bright color button */
-.btnBright{
-    color: black;
-    background-color:#BCDAFF;
-    /* border: 1px solid #0F2634; */
-    border-radius: 8px;
-    padding: 8px 36px;
-    margin: 1rem 1rem;
+.btnBright {
+  color: black;
+  background-color: #bcdaff;
+  /* border: 1px solid #0F2634; */
+  border-radius: 8px;
+  padding: 8px 36px;
+  margin: 1rem 1rem;
 }
 
 .NewRightDesign {
-    background-color: #fff;
-    max-height: 436px;
+  background-color: #fff;
+  max-height: 436px;
 }
 .disabled {
-    cursor: not-allowed; /* Change cursor to indicate it's not clickable */
-    color: #A0A0A0; /* Change text color to a lighter shade */
-    background-color: #F5F5F5; /* Light background color for disabled state */
-    border: 1px solid #A0A0A0; /* Border matches the text color */
-    border-radius: 8px; /* Same border radius */
-    padding: 8px 36px; /* Same padding */
-    margin: 0.5rem 1rem; /* Same margin */
-    opacity: 0.6; /* Slightly reduce opacity for disabled effect */
-    pointer-events: none; /* Prevent any click events */
+  cursor: not-allowed; /* Change cursor to indicate it's not clickable */
+  color: #a0a0a0; /* Change text color to a lighter shade */
+  background-color: #f5f5f5; /* Light background color for disabled state */
+  border: 1px solid #a0a0a0; /* Border matches the text color */
+  border-radius: 8px; /* Same border radius */
+  padding: 8px 36px; /* Same padding */
+  margin: 0.5rem 1rem; /* Same margin */
+  opacity: 0.6; /* Slightly reduce opacity for disabled effect */
+  pointer-events: none; /* Prevent any click events */
 }
-.disabledAnchor{
-    cursor: not-allowed;
-    pointer-events: none;
+.disabledAnchor {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.domainRightImage {
+  position: absolute;
+  top: -12%;
+  left: 15%;
 }
 
-
+@media (max-width: 768px) {
+  .LeftBtnSection {
+    border-radius: 0;
+    margin-left: 0;
+  }
+  .domainRightImage {
+    position: relative;
+    top: 0;
+    left: 0;
+  }
+}
+@media (max-width: 1200px) {
+  .Box {
+    margin: 1rem 2rem;
+    /* gap: 5rem; */
+  }
+}

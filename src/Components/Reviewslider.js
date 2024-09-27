@@ -22,6 +22,14 @@ const ReviewSlide = () => {
     autoplaySpeed: 2000,
     centerMode: true,
     centerPadding: '160px',
+    responsive: [
+      {
+          breakpoint: 768,
+          settings: {
+              centerPadding: '10px',
+          }
+      }
+  ]
   };
 
   return (
