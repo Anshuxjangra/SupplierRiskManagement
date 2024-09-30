@@ -240,8 +240,13 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back">
-                      {/* Content for the back side can be added here */}
+                    <div className="back d-flex justify-content-center align-items-center">
+                      <button type="button" class="btn btn-warning">
+                        UML - Manesar
+                      </button>
+                      <button type="button" class="btn btn-success">
+                        UML - Pune
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -304,11 +309,26 @@ export default function Home({
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
                   MES
                 </h4>
-                <img
-                  style={{ maxHeight: "387px", maxWidth: "100%" }}
-                  src={ImagePath.Mes}
-                  alt="IotImage"
-                />
+                <div className="content">
+                  <div className="flip-card">
+                    <div className="front">
+                      <img
+                        style={{ maxHeight: "387px", maxWidth: "100%" }}
+                        src={ImagePath.Mes}
+                        alt="IotImage"
+                        className="front"
+                      />
+                    </div>
+                    <div className="back d-flex justify-content-center align-items-center">
+                      <button type="button" class="btn btn-warning">
+                        UML - Manesar
+                      </button>
+                      <button type="button" class="btn btn-success">
+                        UML - Pune
+                      </button>
+                    </div>
+                  </div>
+                </div>
                 {/* <h6
                   style={{ color: "black" }}
                   className="headingMine fs-6 mt-3 fw-normal"
@@ -341,13 +361,28 @@ export default function Home({
             <div className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">WMS</h4>
-                <img
-                  style={{ maxHeight: "387px", maxWidth: "100%" }}
-                  src={ImagePath.WMS}
-                  alt="IotImage"
-                />
+                <div className="content">
+                  <div className="flip-card">
+                    <div className="front">
+                      <img
+                        style={{ maxHeight: "387px", maxWidth: "100%" }}
+                        src={ImagePath.WMS}
+                        alt="IotImage"
+                        className="front"
+                      />
+                    </div>
+                    <div className="back d-flex justify-content-center align-items-center">
+                      <button type="button" class="btn btn-warning">
+                        UML - Manesar
+                      </button>
+                      <button type="button" class="btn btn-success">
+                        UML - Pune
+                      </button>
+                    </div>
+                  </div>
+                </div>
                 <h6 className="headingMine fs-6 mt-3 fw-normal">
-                  Internet of Things
+                  Warehouse Management{" "}
                 </h6>
                 <button className="learnMore mt-3 ">Learn More</button>
               </div>
@@ -386,11 +421,26 @@ export default function Home({
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
                   EMS
                 </h4>
-                <img
-                  style={{ maxHeight: "387px", maxWidth: "100%" }}
-                  src={ImagePath.EMS}
-                  alt="IotImage"
-                />
+                <div className="content">
+                  <div className="flip-card">
+                    <div className="front">
+                      <img
+                        style={{ maxHeight: "387px", maxWidth: "100%" }}
+                        src={ImagePath.EMS}
+                        alt="IotImage"
+                        className="front"
+                      />
+                    </div>
+                    <div className="back d-flex justify-content-center align-items-center">
+                      <button type="button" class="btn btn-warning">
+                        UML - Manesar
+                      </button>
+                      <button type="button" class="btn btn-success">
+                        UML - Pune
+                      </button>
+                    </div>
+                  </div>
+                </div>
                 {/* <h6
                   style={{ color: "black" }}
                   className="headingMine fs-6 mt-3 fw-normal"
@@ -423,13 +473,28 @@ export default function Home({
             <div id="rpa2" className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">RPA</h4>
-                <img
-                  style={{ maxHeight: "387px", maxWidth: "100%" }}
-                  src={ImagePath.RPA}
-                  alt="IotImage"
-                />
+                <div className="content">
+                  <div className="flip-card">
+                    <div className="front">
+                      <img
+                        style={{ maxHeight: "387px", maxWidth: "100%" }}
+                        src={ImagePath.RPA}
+                        alt="IotImage"
+                        className="front"
+                      />
+                    </div>
+                    <div className="back d-flex justify-content-center align-items-center">
+                      <button type="button" class="btn btn-warning">
+                        UML - Manesar
+                      </button>
+                      <button type="button" class="btn btn-success">
+                        UML - Pune
+                      </button>
+                    </div>
+                  </div>
+                </div>
                 <h6 className="headingMine fs-6 mt-3 fw-normal">
-                  Internet of Things
+                Robotic Process Automation
                 </h6>
                 <button className="learnMore mt-3 ">Learn More</button>
               </div>
@@ -468,11 +533,26 @@ export default function Home({
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
                   APS
                 </h4>
-                <img
-                  style={{ maxHeight: "387px", maxWidth: "100%" }}
-                  src={ImagePath.APS}
-                  alt="IotImage"
-                />
+                <div className="content">
+                  <div className="flip-card">
+                    <div className="front">
+                      <img
+                        style={{ maxHeight: "387px", maxWidth: "100%" }}
+                        src={ImagePath.APS}
+                        alt="IotImage"
+                        className="front"
+                      />
+                    </div>
+                    <div className="back d-flex justify-content-center align-items-center">
+                      <button type="button" class="btn btn-warning">
+                        UML - Manesar
+                      </button>
+                      <button type="button" class="btn btn-success">
+                        UML - Pune
+                      </button>
+                    </div>
+                  </div>
+                </div>
                 {/* <h6
                   style={{ color: "black" }}
                   className="headingMine fs-6 mt-3 fw-normal"
