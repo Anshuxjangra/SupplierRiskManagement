@@ -100,7 +100,7 @@ export default function Header({ onScroll }) {
                     backgroundColor: "white",
                     border: "1px solid #ccc",
                     padding: "1em 0.5em",
-                    zIndex: 1,
+                    zIndex: 2,
                     minWidth: "12em",
                     borderRadius: "1em",
                   }}

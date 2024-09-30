@@ -10,7 +10,6 @@ import SwiperSlider from "./SwiperSlider";
 
 gsap.registerPlugin(ScrollTrigger);
 
-
 export default function Home({
   solutionsRef,
   domainRef,
@@ -18,97 +17,97 @@ export default function Home({
   businessRef,
 }) {
   //animation GSAP work starts
-  useGSAP(()=>{
-    gsap.from('#iot > *', {
+  useGSAP(() => {
+    gsap.from("#iot > *", {
       scrollTrigger: {
-        trigger: '#iot',
+        trigger: "#iot",
         start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
       y: 300,
       duration: 0.8,
-      stagger : 0.2,
+      stagger: 0.2,
     });
-    gsap.from('#mes1 > *', {
+    gsap.from("#mes1 > *", {
       scrollTrigger: {
-        trigger: '#mes',
+        trigger: "#mes",
         start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
       x: 300,
       duration: 0.8,
-      stagger : 0.2,
+      stagger: 0.2,
     });
-    gsap.from('#mes2 > *', {
+    gsap.from("#mes2 > *", {
       scrollTrigger: {
-        trigger: '#mes',
+        trigger: "#mes",
         start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
       x: -300,
       duration: 0.8,
-      stagger : 0.2,
+      stagger: 0.2,
     });
-    gsap.from('#wms > *', {
+    gsap.from("#wms > *", {
       scrollTrigger: {
-        trigger: '#wms',
+        trigger: "#wms",
         start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
       x: -300,
       duration: 0.8,
-      stagger : 0.2,
+      stagger: 0.2,
     });
-    gsap.from('#ems > *', {
+    gsap.from("#ems > *", {
       scrollTrigger: {
-        trigger: '#ems',
+        trigger: "#ems",
         start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
       x: 300,
       duration: 0.8,
-      stagger : 0.2,
+      stagger: 0.2,
     });
-    gsap.from('#rpa1', {
+    gsap.from("#rpa1", {
       scrollTrigger: {
-        trigger: '#rpa',
+        trigger: "#rpa",
         start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
       y: -300,
       duration: 0.8,
-      stagger : 0.2,
+      stagger: 0.2,
     });
-    gsap.from('#rpa2> *', {
+    gsap.from("#rpa2> *", {
       scrollTrigger: {
-        trigger: '#rpa',
+        trigger: "#rpa",
         start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
       y: 300,
       duration: 0.8,
-      stagger : 0.2,
+      stagger: 0.2,
     });
-    gsap.from('#aps > *', {
+    gsap.from("#aps > *", {
       scrollTrigger: {
-        trigger: '#aps',
+        trigger: "#aps",
         start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
-      scale : 0,
+      scale: 0,
       y: 300,
       duration: 0.8,
       // stagger : 0.2,
     });
-  })
+  });
   //animation GSAP work ends
   // Slider settings
   const settings = {
@@ -165,7 +164,6 @@ export default function Home({
         "Collaborative robots, or cobots, work alongside human operators to enhance efficiency, safety, and flexibility in manufacturing processes.",
     },
   ];
-  
 
   return (
     <div>
@@ -181,53 +179,78 @@ export default function Home({
             </div>
           </div>
           <div className="col-md-6 p-0">
-            <section className="RightSection "  >
-              <div style={{ height:"23em"}}>
-                <SwiperSlider/>
+            <section className="RightSection ">
+              <div style={{ height: "23em" }}>
+                <SwiperSlider />
               </div>
               {/* */}
             </section>
           </div>
         </div>
         {/* solutions page starts */}
-        <h2 ref={solutionsRef} style={{ color: "white" }} className="fs-1 my-5  " >
+        <h2
+          ref={solutionsRef}
+          style={{ color: "white" }}
+          className="fs-1 my-5  "
+        >
           SOLUTIONS
         </h2>
         {/* 2nd page starts*/}
         <div id="iot" className="row py-5">
           <div className="col-md-6 p-0">
-          <section className="RightSection">
-          <h3 className="headingMine">Internet Of Things</h3>
-          <h5 className="subHeading">
-            Where Vision <span style={{ color: "#BCDAFF" }}> meets innovation</span>
-          </h5>
-          <p className="subText">
-            Uno Minda's smart factories are a testament to their commitment to innovation and quality, incorporating cutting-edge technologies to enhance efficiency, productivity, and sustainability.
-          </p>
-          <div className="container" style={{ display: "flex", flexWrap: "wrap", width: "45vw" , justifyContent: "center" }}>
-            <button className="btnBright">After Market</button>
-            <button className="btnBright">After Market</button>
-            <button className="btnBright">After Market</button>
-            <button className="btnBright">After Market</button>
-          </div>
-        </section>
+            <section className="RightSection">
+              <h3 className="headingMine">Internet Of Things</h3>
+              <h5 className="subHeading">
+                Where Vision{" "}
+                <span style={{ color: "#BCDAFF" }}> meets innovation</span>
+              </h5>
+              <p className="subText">
+                Uno Minda's smart factories are a testament to their commitment
+                to innovation and quality, incorporating cutting-edge
+                technologies to enhance efficiency, productivity, and
+                sustainability.
+              </p>
+              <div
+                className="container"
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  width: "45vw",
+                  justifyContent: "center",
+                }}
+              >
+                <button className="btnBright">After Market</button>
+                <button className="btnBright">After Market</button>
+                <button className="btnBright">After Market</button>
+                <button className="btnBright">After Market</button>
+              </div>
+            </section>
           </div>
           <div className="col-md-6 p-0">
             <section className="RightSection">
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">IOT</h4>
-                <img
-                  style={{ maxHeight: "387px", maxWidth: "100%" }}
-                  src={ImagePath.Iot}
-                  alt="IotImage"
-                />
+                <div className="content">
+                  <div className="flip-card">
+                    <div className="front">
+                      <img
+                        style={{ maxHeight: "387px", maxWidth: "100%" }}
+                        src={ImagePath.Iot}
+                        alt="IotImage"
+                        className="front"
+                      />
+                    </div>
+                    <div className="back">
+                      {/* Content for the back side can be added here */}
+                    </div>
+                  </div>
+                </div>
                 <h6 className="headingMine fs-6 mt-3 fw-normal">
                   Internet of Things
                 </h6>
                 <button className="learnMore mt-3 ">Learn More</button>
               </div>
             </section>
-
           </div>
         </div>
         {/* 2nd page*/}
@@ -238,7 +261,11 @@ export default function Home({
           id="mes"
         >
           <div className="col-md-6 p-0">
-            <div id="mes1" style={{ backgroundColor: "white" }} className="RightSection">
+            <div
+              id="mes1"
+              style={{ backgroundColor: "white" }}
+              className="RightSection"
+            >
               <h3 style={{ color: "black" }} className="headingMine">
                 Manufacturing Execution System
               </h3>
@@ -255,7 +282,12 @@ export default function Home({
               </p>
               <div
                 className="container"
-                style={{ display: "flex", flexWrap: "wrap", width: "32vw" , justifyContent : "center" }}
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  width: "32vw",
+                  justifyContent: "center",
+                }}
               >
                 <button className="btnDark">After Market</button>
                 <button className="btnDark">After Market</button>
@@ -263,7 +295,11 @@ export default function Home({
             </div>
           </div>
           <div className="col-md-6 p-0">
-            <div id="mes2" style={{ backgroundColor: "white" }} className="RightSection">
+            <div
+              id="mes2"
+              style={{ backgroundColor: "white" }}
+              className="RightSection"
+            >
               <div className="d-flex flex-column align-items-center p-3 lightCardBorder">
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
                   MES

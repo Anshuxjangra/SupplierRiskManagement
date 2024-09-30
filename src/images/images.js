@@ -3,9 +3,9 @@ import LeftImageGif from "./hero-section.gif"
 import Iot from './IOT.png'
 import Mes from './MES.png'
 import WMS from './wms.png'
-import RPA from './rpa.png'
-import APS from './aps.png'
-import EMS from './EMS.png'
+import RPA from './RPA_New.png'
+import APS from './APS_New.png'
+import EMS from './EMS_New.png'
 // import FireflyLightAcousticSystems from "./Firefly_Light_AcousticSystems.png"
 import AM_big from "./AM_big.png";
 import ECS from "./ECS.png"

@@ -251,7 +251,7 @@ export default function Domains() {
           <ReviewSlide />
           <>
 
-          <Faq></Faq>
+          {/* <Faq></Faq> */}
 
           </>
         </>
