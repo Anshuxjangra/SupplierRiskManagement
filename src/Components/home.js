@@ -26,7 +26,7 @@ export default function Home({
     APS: false,
   });
   const toggleFlip = (item) => {
-    debugger
+    // debugger
     setFlipStates((prev) => ({
       ...prev,
       [item]: !prev[item],
@@ -248,8 +248,8 @@ export default function Home({
                 <h4 className="headingMine fs-2">IOT</h4>
                 <div className="content">
                   <div
-                    onMouseEnter={() => toggleFlip('IOT')}
-                    onMouseLeave={() => toggleFlip('IOT')}
+                    onMouseEnter={!flipStates.IOT ? () => toggleFlip('IOT') : undefined}
+                    onMouseLeave={flipStates.IOT ? () => toggleFlip('IOT') : undefined}
                     className={`flip-card ${flipStates.IOT ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -260,11 +260,11 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back d-flex justify-content-center align-items-center">
-                      <button type="button" class="btn btn-warning">
+                    <div className="back d-flex justify-content-center align-items-center backWhite">
+                      <button type="button" className="inProgressButton btn">
                         UML - Manesar
                       </button>
-                      <button type="button" class="btn btn-success">
+                      <button type="button" className="completeButton btn">
                         UML - Pune
                       </button>
                     </div>
@@ -333,8 +333,8 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    onMouseEnter={() => toggleFlip('MES')}
-                    onMouseLeave={() => toggleFlip('MES')}
+                    onMouseEnter={!flipStates.MES ? () => toggleFlip('MES') : undefined}
+                    onMouseLeave={flipStates.MES ? () => toggleFlip('MES') : undefined}
                     className={`flip-card ${flipStates.MES ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -346,10 +346,10 @@ export default function Home({
                       />
                     </div>
                     <div className="back d-flex justify-content-center align-items-center">
-                      <button type="button" class="btn btn-warning">
+                    <button type="button" className="inProgressButton btn">
                         UML - Manesar
                       </button>
-                      <button type="button" class="btn btn-success">
+                      <button type="button" className="completeButton btn">
                         UML - Pune
                       </button>
                     </div>
@@ -389,8 +389,8 @@ export default function Home({
                 <h4 className="headingMine fs-2">WMS</h4>
                 <div className="content">
                   <div
-                    onMouseEnter={() => toggleFlip('WMS')}
-                    onMouseLeave={() => toggleFlip('WMS')}
+                    onMouseEnter={!flipStates.WMS ? () => toggleFlip('WMS') : undefined}
+                    onMouseLeave={flipStates.WMS ? () => toggleFlip('WMS') : undefined}
                     className={`flip-card ${flipStates.WMS ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -402,10 +402,10 @@ export default function Home({
                       />
                     </div>
                     <div className="back d-flex justify-content-center align-items-center">
-                      <button type="button" class="btn btn-warning">
+                      <button type="button" className="btn btn-warning">
                         UML - Manesar
                       </button>
-                      <button type="button" class="btn btn-success">
+                      <button type="button" className="btn btn-success">
                         UML - Pune
                       </button>
                     </div>
@@ -453,8 +453,8 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    onMouseEnter={() => toggleFlip('EMS')}
-                    onMouseLeave={() => toggleFlip('EMS')}
+                    onMouseEnter={!flipStates.EMS ? () => toggleFlip('EMS') : undefined}
+                    onMouseLeave={flipStates.EMS ? () => toggleFlip('EMS') : undefined}
                     className={`flip-card ${flipStates.EMS ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -466,10 +466,10 @@ export default function Home({
                       />
                     </div>
                     <div className="back d-flex justify-content-center align-items-center">
-                      <button type="button" class="btn btn-warning">
+                      <button type="button" className="btn btn-warning">
                         UML - Manesar
                       </button>
-                      <button type="button" class="btn btn-success">
+                      <button type="button" className="btn btn-success">
                         UML - Pune
                       </button>
                     </div>
@@ -509,8 +509,8 @@ export default function Home({
                 <h4 className="headingMine fs-2">RPA</h4>
                 <div className="content">
                   <div
-                    onMouseEnter={() => toggleFlip('RPA')}
-                    onMouseLeave={() => toggleFlip('RPA')}
+                    onMouseEnter={!flipStates.RPA ? () => toggleFlip('RPA') : undefined}
+                    onMouseLeave={flipStates.RPA ? () => toggleFlip('RPA') : undefined}
                     className={`flip-card ${flipStates.RPA ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -522,10 +522,10 @@ export default function Home({
                       />
                     </div>
                     <div className="back d-flex justify-content-center align-items-center">
-                      <button type="button" class="btn btn-warning">
+                      <button type="button" className="btn btn-warning">
                         UML - Manesar
                       </button>
-                      <button type="button" class="btn btn-success">
+                      <button type="button" className="btn btn-success">
                         UML - Pune
                       </button>
                     </div>
@@ -573,8 +573,8 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    onMouseEnter={() => toggleFlip('APS')}
-                    onMouseLeave={() => toggleFlip('APS')}
+                    onMouseEnter={!flipStates.APS ? () => toggleFlip('APS') : undefined}
+                    onMouseLeave={flipStates.APS ? () => toggleFlip('APS') : undefined}
                     className={`flip-card ${flipStates.APS ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -586,10 +586,10 @@ export default function Home({
                       />
                     </div>
                     <div className="back d-flex justify-content-center align-items-center">
-                      <button type="button" class="btn btn-warning">
+                      <button type="button" className="btn btn-warning">
                         UML - Manesar
                       </button>
-                      <button type="button" class="btn btn-success">
+                      <button type="button" className="btn btn-success">
                         UML - Pune
                       </button>
                     </div>
