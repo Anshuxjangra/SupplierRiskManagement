@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import ImagePath from "../images/images";
 import "../Style/Global.css";
 import Domain from "./Domains";
@@ -16,6 +16,21 @@ export default function Home({
   plantRef,
   businessRef,
 }) {
+  //flip animation onClick work
+  const [flipStates, setFlipStates] = useState({
+    IOT: false,
+    MES: false,
+    WMS: false,
+    EMS: false,
+    RPA: false,
+    APS: false,
+  });
+  const toggleFlip = (item) => {
+    setFlipStates((prev) => ({
+      ...prev,
+      [item]: !prev[item],
+    }));
+  };
   //animation GSAP work starts
   useGSAP(() => {
     gsap.from("#iot > *", {
@@ -231,7 +246,11 @@ export default function Home({
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">IOT</h4>
                 <div className="content">
-                  <div className="flip-card">
+                  <div
+                    onMouseEnter={() => toggleFlip('IOT')}
+                    onMouseLeave={() => toggleFlip('IOT')}
+                    className={`flip-card ${flipStates.IOT ? "flipped" : ""}`}
+                  >
                     <div className="front">
                       <img
                         style={{ maxHeight: "387px", maxWidth: "100%" }}
@@ -253,7 +272,9 @@ export default function Home({
                 <h6 className="headingMine fs-6 mt-3 fw-normal">
                   Internet of Things
                 </h6>
-                <button className="learnMore mt-3 ">Learn More</button>
+                <button onClick={()=>{toggleFlip('IOT')}} className="learnMore mt-3 ">
+                  Learn More
+                </button>
               </div>
             </section>
           </div>
@@ -310,7 +331,11 @@ export default function Home({
                   MES
                 </h4>
                 <div className="content">
-                  <div className="flip-card">
+                  <div
+                    onMouseEnter={() => toggleFlip('MES')}
+                    onMouseLeave={() => toggleFlip('MES')}
+                    className={`flip-card ${flipStates.MES ? "flipped" : ""}`}
+                  >
                     <div className="front">
                       <img
                         style={{ maxHeight: "387px", maxWidth: "100%" }}
@@ -333,7 +358,7 @@ export default function Home({
                   style={{ color: "black" }}
                   className="headingMine fs-6 mt-3 fw-normal"
                 ></h6> */}
-                <button className="lightLearnMore mt-3">Learn More</button>
+                <button onClick={()=>{toggleFlip('MES')}} className="lightLearnMore mt-3">Learn More</button>
               </div>
             </div>
           </div>
@@ -362,7 +387,11 @@ export default function Home({
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">WMS</h4>
                 <div className="content">
-                  <div className="flip-card">
+                  <div
+                    onMouseEnter={() => toggleFlip('WMS')}
+                    onMouseLeave={() => toggleFlip('WMS')}
+                    className={`flip-card ${flipStates.WMS ? "flipped" : ""}`}
+                  >
                     <div className="front">
                       <img
                         style={{ maxHeight: "387px", maxWidth: "100%" }}
@@ -384,7 +413,7 @@ export default function Home({
                 <h6 className="headingMine fs-6 mt-3 fw-normal">
                   Warehouse Management{" "}
                 </h6>
-                <button className="learnMore mt-3 ">Learn More</button>
+                <button onClick={()=>{toggleFlip('WMS')}} className="learnMore mt-3 ">Learn More</button>
               </div>
             </div>
           </div>
@@ -422,7 +451,11 @@ export default function Home({
                   EMS
                 </h4>
                 <div className="content">
-                  <div className="flip-card">
+                  <div
+                    onMouseEnter={() => toggleFlip('EMS')}
+                    onMouseLeave={() => toggleFlip('EMS')}
+                    className={`flip-card ${flipStates.EMS ? "flipped" : ""}`}
+                  >
                     <div className="front">
                       <img
                         style={{ maxHeight: "387px", maxWidth: "100%" }}
@@ -445,7 +478,7 @@ export default function Home({
                   style={{ color: "black" }}
                   className="headingMine fs-6 mt-3 fw-normal"
                 ></h6> */}
-                <button className="lightLearnMore mt-3">Learn More</button>
+                <button onClick={()=>{toggleFlip('EMS')}} className="lightLearnMore mt-3">Learn More</button>
               </div>
             </div>
           </div>
@@ -474,7 +507,11 @@ export default function Home({
               <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
                 <h4 className="headingMine fs-2">RPA</h4>
                 <div className="content">
-                  <div className="flip-card">
+                  <div
+                    onMouseEnter={() => toggleFlip('RPA')}
+                    onMouseLeave={() => toggleFlip('RPA')}
+                    className={`flip-card ${flipStates.RPA ? "flipped" : ""}`}
+                  >
                     <div className="front">
                       <img
                         style={{ maxHeight: "387px", maxWidth: "100%" }}
@@ -494,9 +531,9 @@ export default function Home({
                   </div>
                 </div>
                 <h6 className="headingMine fs-6 mt-3 fw-normal">
-                Robotic Process Automation
+                  Robotic Process Automation
                 </h6>
-                <button className="learnMore mt-3 ">Learn More</button>
+                <button onClick={()=>{toggleFlip('RPA')}} className="learnMore mt-3 ">Learn More</button>
               </div>
             </div>
           </div>
@@ -534,7 +571,11 @@ export default function Home({
                   APS
                 </h4>
                 <div className="content">
-                  <div className="flip-card">
+                  <div
+                    onMouseEnter={() => toggleFlip('APS')}
+                    onMouseLeave={() => toggleFlip('APS')}
+                    className={`flip-card ${flipStates.APS ? "flipped" : ""}`}
+                  >
                     <div className="front">
                       <img
                         style={{ maxHeight: "387px", maxWidth: "100%" }}
@@ -557,7 +598,7 @@ export default function Home({
                   style={{ color: "black" }}
                   className="headingMine fs-6 mt-3 fw-normal"
                 ></h6> */}
-                <button className="lightLearnMore mt-3">Learn More</button>
+                <button onClick={()=>{toggleFlip('APS')}} className="lightLearnMore mt-3">Learn More</button>
               </div>
             </div>
           </div>
