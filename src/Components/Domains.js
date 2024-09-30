@@ -218,20 +218,20 @@ export default function Domains() {
             </div>
             <div className="col-md-6 p-0 bg-white">
               <div id="imgSection" className="NewRightDesign">
-                <div className="d-flex flex-column align-items-center p-3 ">
+                <div className="d-flex flex-column align-items-end p-3 ">
                   <div
                     style={{
-                      position: "relative",
-                      minHeight: "436px",
-                      width: "100%",
+                      // position: "relative",
+                      // minHeight: "436px",
+                      // width: "100%",
                     }}
                   >
                     <img
                       style={{
-                        height: "500px",
-                        maxWidth: "100%",
-                        display: "flex",
-                        alignItems: "center",
+                        height: "400px",
+                        // maxWidth: "100%",
+                        // display: "flex",
+                        // alignItems: "center",
                         // position: "absolute",
                         // top: "-12%",
                         // left: "15%",

@@ -122,9 +122,9 @@
   pointer-events: none;
 }
 .domainRightImage {
-  position: absolute;
+  /* position: absolute;
   top: -12%;
-  left: 15%;
+  left: 15%; */
 }
 
 @media (max-width: 768px) {
