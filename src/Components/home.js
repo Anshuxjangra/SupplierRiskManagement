@@ -26,6 +26,7 @@ export default function Home({
     APS: false,
   });
   const toggleFlip = (item) => {
+    debugger
     setFlipStates((prev) => ({
       ...prev,
       [item]: !prev[item],
@@ -88,7 +89,7 @@ export default function Home({
       duration: 0.8,
       stagger: 0.2,
     });
-    gsap.from("#rpa1", {
+    gsap.from("#rpa2", {
       scrollTrigger: {
         trigger: "#rpa",
         start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
@@ -99,7 +100,7 @@ export default function Home({
       duration: 0.8,
       stagger: 0.2,
     });
-    gsap.from("#rpa2> *", {
+    gsap.from("#rpa1> *", {
       scrollTrigger: {
         trigger: "#rpa",
         start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
@@ -598,7 +599,7 @@ export default function Home({
                   style={{ color: "black" }}
                   className="headingMine fs-6 mt-3 fw-normal"
                 ></h6> */}
-                <button onClick={()=>{toggleFlip('APS')}} className="lightLearnMore mt-3">Learn More</button>
+                <button style={{zIndex : 101}} onClick={()=>{toggleFlip('APS')}} className="lightLearnMore mt-3">Learn More</button>
               </div>
             </div>
           </div>

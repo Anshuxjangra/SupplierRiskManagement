@@ -20,7 +20,7 @@ export default function Domains() {
           toggleActions: "play none none reverse", // Play on enter, reverse on exit
         },
         opacity: 0,
-        y: -200,
+        y: -230,
         duration: 0.8,
         stagger : 0.2,
       });
