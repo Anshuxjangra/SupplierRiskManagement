@@ -201,14 +201,14 @@ export default function Home({
             <section className="RightSection">
               <h3 className="headingMine">Internet Of Things</h3>
               <h5 className="subHeading">
-                Where Vision{" "}
-                <span style={{ color: "#BCDAFF" }}> meets innovation</span>
+                Where Connectivity{" "}
+                <span style={{ color: "#BCDAFF" }}> Meets Ingenuity</span>
               </h5>
               <p className="subText">
-                Uno Minda's smart factories are a testament to their commitment
-                to innovation and quality, incorporating cutting-edge
-                technologies to enhance efficiency, productivity, and
-                sustainability.
+                Uno Minda's smart factories exemplify our dedication to
+                innovation and excellence, seamlessly integrating IoT
+                technologies to boost efficiency, enhance productivity, and
+                promote sustainability.
               </p>
               <div
                 className="container"
@@ -271,13 +271,13 @@ export default function Home({
               </h3>
               <h5 style={{ color: "black" }} className="subHeading">
                 {" "}
-                Where Vision{" "}
-                <span style={{ color: "#7899CE" }}> meets innovation</span>
+                Where Precision{" "}
+                <span style={{ color: "#7899CE" }}>Meets Progress</span>
               </h5>
               <p style={{ color: "black" }} className="subText">
-                Uno Minda's smart factories are a testament to their commitment
-                to innovation and quality, incorporating cutting-edge
-                technologies to enhance efficiency, productivity, and
+                Uno Minda's smart factories reflect our commitment to innovation
+                and quality, leveraging advanced Manufacturing Execution Systems
+                to optimize efficiency, elevate productivity, and drive
                 sustainability.
               </p>
               <div
@@ -326,14 +326,14 @@ export default function Home({
               <h3 className="headingMine">Warehouse Management</h3>
               <h5 className="subHeading">
                 {" "}
-                Where Vision{" "}
-                <span style={{ color: "#BCDAFF" }}> meets innovation</span>
+                Where Innovation{" "}
+                <span style={{ color: "#BCDAFF" }}>Drives Efficiency</span>
               </h5>
               <p className="subText">
-                Uno Minda's smart factories are a testament to their commitment
-                to innovation and quality, incorporating cutting-edge
-                technologies to enhance efficiency, productivity, and
-                sustainability.
+                Uno Minda's smart factories stand as a testament to our
+                commitment to innovation and quality, integrating cutting-edge
+                technologies in warehouse management to enhance efficiency,
+                boost productivity, and promote sustainability.
               </p>
             </div>
           </div>
@@ -368,14 +368,15 @@ export default function Home({
               </h3>
               <h5 style={{ color: "black" }} className="subHeading">
                 {" "}
-                Where Vision{" "}
-                <span style={{ color: "#7899CE" }}> meets innovation</span>
+                Where Insight{" "}
+                <span style={{ color: "#7899CE" }}> Meets innovation</span>
               </h5>
               <p style={{ color: "black" }} className="subText">
-                Uno Minda's smart factories are a testament to their commitment
-                to innovation and quality, incorporating cutting-edge
-                technologies to enhance efficiency, productivity, and
-                sustainability.
+                At Uno Minda, our smart factories showcase our commitment to
+                excellence by leveraging advanced energy monitoring systems.
+                These technologies enable us to optimize energy usage, enhance
+                performance, and promote responsible practices throughout our
+                operations.
               </p>
             </div>
           </div>
@@ -407,14 +408,14 @@ export default function Home({
               <h3 className="headingMine">Robotic Process Automation</h3>
               <h5 className="subHeading">
                 {" "}
-                Where Vision{" "}
-                <span style={{ color: "#BCDAFF" }}> meets innovation</span>
+                Where Innovation{" "}
+                <span style={{ color: "#BCDAFF" }}>Transforms Efficiency</span>
               </h5>
               <p className="subText">
-                Uno Minda's smart factories are a testament to their commitment
-                to innovation and quality, incorporating cutting-edge
-                technologies to enhance efficiency, productivity, and
-                sustainability.
+                At Uno Minda, our smart factories highlight our commitment to
+                excellence through Robotic Process Automation. By integrating
+                advanced robotics, we streamline workflows, boost productivity,
+                and elevate our manufacturing processes to new heights.
               </p>
             </div>
           </div>
@@ -449,14 +450,15 @@ export default function Home({
               </h3>
               <h5 style={{ color: "black" }} className="subHeading">
                 {" "}
-                Where Vision{" "}
-                <span style={{ color: "#7899CE" }}> meets innovation</span>
+                Where Strategy{" "}
+                <span style={{ color: "#7899CE" }}>Meets Precision</span>
               </h5>
               <p style={{ color: "black" }} className="subText">
-                Uno Minda's smart factories are a testament to their commitment
-                to innovation and quality, incorporating cutting-edge
-                technologies to enhance efficiency, productivity, and
-                sustainability.
+                At Uno Minda, our smart factories demonstrate our commitment to
+                excellence with an Advanced Planning System. This innovative
+                technology enhances decision-making, optimizes resource
+                allocation, and drives efficiency throughout our manufacturing
+                processes.
               </p>
             </div>
           </div>

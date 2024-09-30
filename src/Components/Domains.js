@@ -126,7 +126,7 @@ export default function Domains() {
                   style={{ cursor: "pointer" }}
                   className="col"
                 >
-                  <div className="Box">
+                  <div className="Box" style={{ opacity: domainSelected === index ? 1 : "" }}>
                     <div className="imageparent">
                       <img
                         style={{ height: "139px" }}

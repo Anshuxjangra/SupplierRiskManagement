@@ -1,8 +1,14 @@
 /* Domain Design changes */
 .Box {
   max-width: 129px;
+  transition: transform 0.5s ease;
+  opacity: 0.6;
   /* margin: 1em 1em; */
   /* margin: 1rem 2rem; */
+}
+.Box:hover{
+  transform: scale(1.05);
+  opacity: 1;
 }
 .imageparent {
   background-color: #cfdddd;
