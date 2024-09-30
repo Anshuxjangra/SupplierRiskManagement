@@ -3,11 +3,9 @@ import "../Style/Domains.css";
 import ImagePath from "../images/images";
 import DomainData from "../rawData/DomainsData.json";
 import ReviewSlide from "./Reviewslider";
+import Faq from "./Faq"
 import { useDispatch, useSelector } from "react-redux";
-import {
-  setBusinessSelected,
-  setDomainSelected,
-} from "../Store/slices/domainSlice";
+import { setBusinessSelected,  setDomainSelected, } from "../Store/slices/domainSlice";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -251,6 +249,11 @@ export default function Domains() {
         <>
           {/* Render the review slide */}
           <ReviewSlide />
+          <>
+
+          <Faq></Faq>
+
+          </>
         </>
       </>
     </div>
