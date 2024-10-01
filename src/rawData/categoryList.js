@@ -1,19 +1,24 @@
 const plantNames = [
   "UML SWITCH Manesar",
-  "UML SWITCH Pune",
-  "UML SWITCH Gujarat",
+  "UML SWITCH Hosur",
+  "MRPL-Gujrat",
   "MRPL - Manesar",
   "MRPL - Chennai",
-  "UML - Sensor Pune",
+  "MRPL-Pune",
+  "SUPA - IOT",
+  "WAD",
+  "Minda Rinder Hosur",
+  "Minda Rinder Sonipat",
+  "Minda Rinder Bahadurgarh",
 ];
+
 const businessNames = [
-  "2W Switch",
-  "MRPL",
+  "UML- Switch Division",
+  "Mindarika (MRPL)",
   "Sensors",
-  "Minda Katolec",
-  "TNMI-MTNI",
-  "TRMN",
+  "UML- Lighting 2W",
 ];
+
 const domainNames = [
   "Electronics & Control Systems",
   "Light Metal & Powertrain Systems",
@@ -26,5 +31,6 @@ const categoryList = {
     plantNames,
     businessNames,
     domainNames
-}
+};
+
 export default categoryList;

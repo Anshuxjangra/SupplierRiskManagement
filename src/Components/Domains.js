@@ -3,50 +3,53 @@ import "../Style/Domains.css";
 import ImagePath from "../images/images";
 import DomainData from "../rawData/DomainsData.json";
 import ReviewSlide from "./Reviewslider";
-import Faq from "./Faq"
+import Faq from "./Faq";
 import { useDispatch, useSelector } from "react-redux";
-import { setBusinessSelected,  setDomainSelected, } from "../Store/slices/domainSlice";
+import {
+  setBusinessSelected,
+  setDomainSelected,
+} from "../Store/slices/domainSlice";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger);
 export default function Domains() {
   // gsap animation work starts
-  useGSAP(()=>{
-    gsap.from('#domains > *', {
-        scrollTrigger: {
-          trigger: '#domains',
-          start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
-          toggleActions: "play none none reverse", // Play on enter, reverse on exit
-        },
-        opacity: 0,
-        y: -230,
-        duration: 0.8,
-        stagger : 0.2,
-      });
-    gsap.from('#btnSection', {
-        scrollTrigger: {
-          trigger: '#detailsSection',
-          start: "top 70%", // Start when the top of the iotRef hits the center of the viewport
-          toggleActions: "play none none reverse", // Play on enter, reverse on exit
-        },
-        opacity: 0,
-        x: -200,
-        duration: 0.8,
-        stagger : 0.2,
-      });
-    gsap.from('#imgSection', {
-        scrollTrigger: {
-          trigger: '#detailsSection',
-          start: "top 70%", // Start when the top of the iotRef hits the center of the viewport
-          toggleActions: "play none none reverse", // Play on enter, reverse on exit
-        },
-        opacity: 0,
-        x: 200,
-        duration: 0.8,
-        stagger : 0.2,
-      });
-  })
+  useGSAP(() => {
+    gsap.from("#domains > *", {
+      scrollTrigger: {
+        trigger: "#domains",
+        start: "top 50%", // Start when the top of the iotRef hits the center of the viewport
+        toggleActions: "play none none reverse", // Play on enter, reverse on exit
+      },
+      opacity: 0,
+      y: -230,
+      duration: 0.8,
+      stagger: 0.2,
+    });
+    gsap.from("#btnSection", {
+      scrollTrigger: {
+        trigger: "#detailsSection",
+        start: "top 70%", // Start when the top of the iotRef hits the center of the viewport
+        toggleActions: "play none none reverse", // Play on enter, reverse on exit
+      },
+      opacity: 0,
+      x: -200,
+      duration: 0.8,
+      stagger: 0.2,
+    });
+    gsap.from("#imgSection", {
+      scrollTrigger: {
+        trigger: "#detailsSection",
+        start: "top 70%", // Start when the top of the iotRef hits the center of the viewport
+        toggleActions: "play none none reverse", // Play on enter, reverse on exit
+      },
+      opacity: 0,
+      x: 200,
+      duration: 0.8,
+      stagger: 0.2,
+    });
+  });
   // gsap animation work ends
   // set the state of domain selected
   const dispatch = useDispatch();
@@ -105,7 +108,7 @@ export default function Domains() {
         // inline: "nearest",
       });
     }
-  }, [businessSelected , plantSelected]);
+  }, [businessSelected, plantSelected]);
   return (
     <div>
       <>
@@ -117,7 +120,7 @@ export default function Domains() {
             {DomainData.map((item, index) => {
               return (
                 <div
-                id={`domain${index}`}
+                  id={`domain${index}`}
                   key={index}
                   onClick={() => {
                     dispatch(setDomainSelected(index));
@@ -126,7 +129,10 @@ export default function Domains() {
                   style={{ cursor: "pointer" }}
                   className="col"
                 >
-                  <div className="Box" style={{ opacity: domainSelected === index ? 1 : "" }}>
+                  <div
+                    className="Box"
+                    style={{ opacity: domainSelected === index ? 1 : "" }}
+                  >
                     <div className="imageparent">
                       <img
                         style={{ height: "139px" }}
@@ -148,70 +154,77 @@ export default function Domains() {
         {
           <div id="detailsSection" className="row mt-5 pt-5 ">
             <div className="col-md-6 p-0">
-              <div  className="LeftBtnSection">
+              <div className="LeftBtnSection">
                 <div id="btnSection">
+                  <h3 className="headingMineDomain">
+                    {DomainData[domainSelected].DomainName}
+                  </h3>
+                  <h5 className="subHeadingDomain">Businesses</h5>
+                  {/* showing business work starts */}
+                  <div ref={domainSelectedRef} className="ButtonGroupControl">
+                    {DomainData[domainSelected].Businesses.length > 0 &&
+                      DomainData[domainSelected].Businesses.some(
+                        (item) => item.BusinessName && item.Plants.length > 0
+                      ) &&
+                      DomainData[domainSelected].Businesses.map(
+                        (item, index) => {
+                          const isBusinessValid =
+                            item.BusinessName && item.Plants.length > 0;
 
-                <h3 className="headingMineDomain">
-                  {DomainData[domainSelected].DomainName}
-                </h3>
-                <h5 className="subHeadingDomain">Businesses</h5>
-                {/* showing business work starts */}
-                <div ref={domainSelectedRef} className="ButtonGroupControl">
-                  {DomainData[domainSelected].Businesses.length > 0 &&
-                    DomainData[domainSelected].Businesses?.map(
-                      (item, index) => {
-                        return (
-                          <button
-                          onClick={() => {
-                            dispatch(setBusinessSelected(index));
-                          }}
-                          key={index}
-                          className={`${
-                            businessSelected === index
-                            ? "btnDark"
-                            : "btnDesignMine"
-                          } ${item.Plants.length > 0 ? "" : "disabled"}`}
-                          >
-                            {item.BusinessName}
-                          </button>
-                        );
-                      }
-                    )}
-                </div>
-                {/* showing business work ends */}
-                {/* showing plants work starts */}
-                {businessSelected != null && (
-                  <div ref={businessSelectedRef}>
-                    <h5 className="subHeadingDomain">Plants</h5>
-                    <div className="ButtonGroupControl">
-                      {DomainData[domainSelected].Businesses[businessSelected]
-                        .Plants.length > 0 &&
-                        DomainData[domainSelected].Businesses[
-                          businessSelected
-                        ].Plants?.map((item, index) => {
                           return (
-                            <a
-                            className={`${
-                              item.LinkName !== "" ? "" : "disabledAnchor"
-                              }`}
-                              href={item.LinkName}
-                              rel="noreferrer"
-                              target="_blank"
-                              >
+                            isBusinessValid && (
                               <button
+                                onClick={() => {
+                                  dispatch(setBusinessSelected(index));
+                                }}
                                 key={index}
-                                className={`btnDesignMine ${
-                                  item.LinkName !== "" ? "" : "disabled"
+                                className={`${
+                                  businessSelected === index
+                                    ? "btnDark"
+                                    : "btnDesignMine"
                                 }`}
-                                >
-                                {item.PlantName}
+                              >
+                                {item.BusinessName}
                               </button>
-                            </a>
+                            )
                           );
-                        })}
-                    </div>
+                        }
+                      )}
                   </div>
-                )}
+                  {/* showing business work ends */}
+                  {/* showing plants work starts */}
+                  {businessSelected != null && (
+                    <div ref={businessSelectedRef}>
+                      <h5 className="subHeadingDomain">Plants</h5>
+                      <div className="ButtonGroupControl">
+                        {DomainData[domainSelected].Businesses[businessSelected]
+                          .Plants.length > 0 &&
+                          DomainData[domainSelected].Businesses[
+                            businessSelected
+                          ].Plants?.map((item, index) => {
+                            return (
+                              <a
+                                className={`${
+                                  item.LinkName !== "" ? "" : "disabledAnchor"
+                                }`}
+                                href={item.LinkName}
+                                rel="noreferrer"
+                                target="_blank"
+                              >
+                                <button
+                                  key={index}
+                                  className={`btnDesignMine ${
+                                    item.LinkName !== "" ? "" : "disabled"
+                                  }`}
+                                >
+                                  {item.PlantName}
+                                </button>
+                              </a>
+                            );
+                          })}
+                      </div>
+                    </div>
+                  )}
                 </div>
                 {/* showing plants work ends */}
               </div>
@@ -220,11 +233,13 @@ export default function Domains() {
               <div id="imgSection" className="NewRightDesign">
                 <div className="d-flex flex-column align-items-end p-3 ">
                   <div
-                    style={{
-                      // position: "relative",
-                      // minHeight: "436px",
-                      // width: "100%",
-                    }}
+                    style={
+                      {
+                        // position: "relative",
+                        // minHeight: "436px",
+                        // width: "100%",
+                      }
+                    }
                   >
                     <img
                       style={{
@@ -249,11 +264,7 @@ export default function Domains() {
         <>
           {/* Render the review slide */}
           <ReviewSlide />
-          <>
-
-          {/* <Faq></Faq> */}
-
-          </>
+          <>{/* <Faq></Faq> */}</>
         </>
       </>
     </div>
