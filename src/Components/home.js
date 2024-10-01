@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import ImagePath from "../images/images";
 import "../Style/Global.css";
 import Domain from "./Domains";
@@ -32,6 +32,7 @@ export default function Home({
       [item]: !prev[item],
     }));
   };
+  const iconsRef = useRef(null);
   //animation GSAP work starts
   useGSAP(() => {
     gsap.from("#iot > *", {
@@ -123,67 +124,63 @@ export default function Home({
       duration: 0.8,
       // stagger : 0.2,
     });
+    //mini slider animation starts
+    const icons = iconsRef.current.children;
+    const continuousAnimation = gsap.to(icons, {
+      x: `-2500%`, // Adjust based on your layout
+      duration: 20,
+      ease: "none",
+      repeat: -1,
+    });
+
+    // ScrollTrigger for icons
+    ScrollTrigger.create({
+      trigger: iconsRef.current,
+      start: "top 100%",
+      end: "bottom top",
+      onUpdate(self) {
+        const velocity = self.getVelocity();
+        if (velocity < 0) return; // Only respond to downward scrolling
+
+        const timeScale = 3 + velocity / 400;
+
+        gsap
+          .timeline()
+          .to(continuousAnimation, { duration: 0.1, timeScale })
+          .to(continuousAnimation, { duration: 1.5, timeScale: 1 });
+      },
+    });
+    //mini slider animation ends
   });
   //animation GSAP work ends
-  // Slider settings
-  const settings = {
-    dots: false,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 2000,
-    // vertical : true,
-    // verticalSwiping: true,
-    // centerMode : true,
-  };
-  const slides = [
+
+  //icons on the miniSlider video
+  const contentImgs = [
     {
-      id: 1,
-      title: "SMART FACTORY",
-      subtitle: "Where Vision",
-      subtitle2: "meets innovation",
-      description:
-        "Uno Minda's smart factories are a testament to their commitment to innovation and quality, incorporating cutting-edge technologies to enhance efficiency, productivity, and sustainability.",
+      imgSrc: ImagePath.bannerIcon_1,
+      // text: 'Electronics & Control Systems Domain',
     },
     {
-      id: 2,
-      title: "What is Smart Manufacturing?",
-      subtitle: "Empowering the Next Generation",
-      subtitle2: "Integrating Advanced Technologies.",
-      description:
-        "Smart manufacturing integrates advanced technologies and data analytics into manufacturing processes.",
+      imgSrc: ImagePath.bannerIcon_2,
+      // text: 'Light Metal & Powertrain Systems Domain',
     },
     {
-      id: 3,
-      title: "The Future of Smart Manufacturing",
-      subtitle: "Revolutionizing Production",
-      subtitle2: "Where Efficiency Drives Innovation.",
-      description:
-        "The Future of Smart Manufacturing envisions a landscape where advanced technologies drive efficiency and innovation. By integrating IoT, AI, and automation, manufacturers enhance productivity, reduce costs, and ensure high-quality output.",
+      imgSrc: ImagePath.bannerIcon_3,
+      // text: 'Light & Acoustic Systems Domain',
     },
     {
-      id: 4,
-      title: "Cybersecurity in Smart Manufacturing",
-      subtitle: "Securing Innovation",
-      subtitle2: "Protecting Against Threats.",
-      description:
-        "Cybersecurity in Smart Manufacturing safeguards critical systems against evolving threats. As manufacturers embrace digital transformation, robust cybersecurity measures ensure data integrity and operational continuity.",
+      imgSrc: ImagePath.bannerIcon_4,
+      // text: 'Safety & Comfort Systems Domain',
     },
     {
-      id: 5,
-      title: "Collaborative Robots in Manufacturing",
-      subtitle: "Empowering Productivity",
-      subtitle2: "The Rise of Cobots.",
-      description:
-        "Collaborative robots, or cobots, work alongside human operators to enhance efficiency, safety, and flexibility in manufacturing processes.",
+      imgSrc: ImagePath.bannerIcon_5,
+      // text: 'Aftermarket Systems Domain',
     },
   ];
 
   return (
     <div>
-      <div className="container-fluid text-center">
+      <div className="text-center">
         <div className="row">
           <div className="col-md-6 p-0">
             <div className="leftSection">
@@ -670,7 +667,55 @@ export default function Home({
           </div>
         </div>
         {/* 7th screen ends */}
-
+        {/* video starts */}
+        <div
+          className="d-flex justify-content-center align-items-center"
+          style={{ position: "relative" }}
+        >
+          <video
+            style={{
+              width: "100%",
+              height: "232px",
+              objectFit: "inherit",
+              // objectFit: "cover",
+              // position: "absolute",
+              // left: 0,
+              // right: 0,
+              borderRadius: "4px",
+            }}
+            autoPlay
+            muted
+            loop
+            playsInline
+          >
+            <source
+              src={ImagePath.bgVedio}
+              style={{ width: "100%", height: "232px" }}
+              type="video/mp4"
+            />
+            Your browser does not support the video tag.
+          </video>
+          <div
+            ref={iconsRef}
+            className="d-flex justify-content-around"
+            style={{ position: "absolute", gap: "1em", width: "500%" }}
+          >
+            {contentImgs
+              .concat(contentImgs, contentImgs,contentImgs,contentImgs,contentImgs)
+              .map((content, index) => (
+                <div key={index} className="miniSliderBox">
+                  <img
+                    src={content.imgSrc}
+                    alt={`Banner icon ${index}`}
+                    style={{ objectFit: "contain" }}
+                  />
+                </div>
+              ))}
+          </div>
+        </div>
+        {/* white space div starts */}
+        {/* <div style={{backgroundColor :"white", height : "5em", width : "100%"}}></div> */}
+        {/* white space div ends */}
         {/* domains add start */}
         <div ref={domainRef}>
           <Domain />
