@@ -153,7 +153,7 @@ export default function Domains() {
 
         {
           <div id="detailsSection" className="row mt-5 pt-5 ">
-            <div className="col-md-6 p-0">
+            <div className="col-md-8 p-0">
               <div className="LeftBtnSection">
                 <div id="btnSection">
                   <h3 className="headingMineDomain">
@@ -229,7 +229,7 @@ export default function Domains() {
                 {/* showing plants work ends */}
               </div>
             </div>
-            <div className="col-md-6 p-0 bg-white">
+            <div className="col-md-4 p-0 bg-white">
               <div id="imgSection" className="NewRightDesign">
                 <div className="d-flex flex-column align-items-end p-3 ">
                   <div
