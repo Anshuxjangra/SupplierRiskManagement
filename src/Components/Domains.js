@@ -12,8 +12,32 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { fetchAllDomains } from "../Store/actions/restApiActions";
 gsap.registerPlugin(ScrollTrigger);
 export default function Domains() {
+  const dispatch = useDispatch();
+  const d = useSelector((state)=> state.restApiState.DomainData);
+  console.log(d , "domainsData")
+  //fetching all the domains starts
+  useEffect(()=>{
+    dispatch(
+      fetchAllDomains((res) => {
+        if (res && !res.isErrorOccure) {
+          console.log("data store success", res);
+        } else {
+          console.error("data failed", res);
+          // dispatch(
+          //   isPOPOpen({
+          //     isOpen: true,
+          //     msg: "Either Username or Password Invalid",
+          //     btntxt: "OK",
+          //   })
+          // );
+        }
+      })
+    );
+  },[dispatch])
+  //fetching all the domains ends
   // gsap animation work starts
   useGSAP(() => {
     gsap.from("#domains > *", {
@@ -52,7 +76,6 @@ export default function Domains() {
   });
   // gsap animation work ends
   // set the state of domain selected
-  const dispatch = useDispatch();
   const domainSelected = useSelector((state) => state.domain.domainIndex);
   const businessSelected = useSelector((state) => state.domain.businessIndex);
   const plantSelected = useSelector((state) => state.domain.plantIndex);
