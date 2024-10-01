@@ -226,7 +226,7 @@ export default function Home({
                 technologies to boost efficiency, enhance productivity, and
                 promote sustainability.
               </p>
-              <div
+              {/* <div
                 className="container"
                 style={{
                   display: "flex",
@@ -239,7 +239,7 @@ export default function Home({
                 <button className="btnBright">After Market</button>
                 <button className="btnBright">After Market</button>
                 <button className="btnBright">After Market</button>
-              </div>
+              </div> */}
             </section>
           </div>
           <div className="col-md-6 p-0">
@@ -248,8 +248,12 @@ export default function Home({
                 <h4 className="headingMine fs-2">IOT</h4>
                 <div className="content">
                   <div
-                    onMouseEnter={!flipStates.IOT ? () => toggleFlip('IOT') : undefined}
-                    onMouseLeave={flipStates.IOT ? () => toggleFlip('IOT') : undefined}
+                    onMouseEnter={
+                      !flipStates.IOT ? () => toggleFlip("IOT") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.IOT ? () => toggleFlip("IOT") : undefined
+                    }
                     className={`flip-card ${flipStates.IOT ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -260,7 +264,7 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back d-flex justify-content-center align-items-center backWhite">
+                    <div className="back backDark d-flex justify-content-start align-items-start">
                       <button type="button" className="inProgressButton btn">
                         UML - Manesar
                       </button>
@@ -273,7 +277,12 @@ export default function Home({
                 <h6 className="headingMine fs-6 mt-3 fw-normal">
                   Internet of Things
                 </h6>
-                <button onClick={()=>{toggleFlip('IOT')}} className="learnMore mt-3 ">
+                <button
+                  onClick={() => {
+                    toggleFlip("IOT");
+                  }}
+                  className="learnMore mt-3 "
+                >
                   Learn More
                 </button>
               </div>
@@ -307,7 +316,7 @@ export default function Home({
                 to optimize efficiency, elevate productivity, and drive
                 sustainability.
               </p>
-              <div
+              {/* <div
                 className="container"
                 style={{
                   display: "flex",
@@ -318,7 +327,7 @@ export default function Home({
               >
                 <button className="btnDark">After Market</button>
                 <button className="btnDark">After Market</button>
-              </div>
+              </div> */}
             </div>
           </div>
           <div className="col-md-6 p-0">
@@ -333,8 +342,12 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    onMouseEnter={!flipStates.MES ? () => toggleFlip('MES') : undefined}
-                    onMouseLeave={flipStates.MES ? () => toggleFlip('MES') : undefined}
+                    onMouseEnter={
+                      !flipStates.MES ? () => toggleFlip("MES") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.MES ? () => toggleFlip("MES") : undefined
+                    }
                     className={`flip-card ${flipStates.MES ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -345,8 +358,8 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back d-flex justify-content-center align-items-center">
-                    <button type="button" className="inProgressButton btn">
+                    <div className="back d-flex justify-content-start align-items-start">
+                      <button type="button" className="inProgressButton btn">
                         UML - Manesar
                       </button>
                       <button type="button" className="completeButton btn">
@@ -359,7 +372,14 @@ export default function Home({
                   style={{ color: "black" }}
                   className="headingMine fs-6 mt-3 fw-normal"
                 ></h6> */}
-                <button onClick={()=>{toggleFlip('MES')}} className="lightLearnMore mt-3">Learn More</button>
+                <button
+                  onClick={() => {
+                    toggleFlip("MES");
+                  }}
+                  className="lightLearnMore mt-3"
+                >
+                  Learn More
+                </button>
               </div>
             </div>
           </div>
@@ -389,8 +409,12 @@ export default function Home({
                 <h4 className="headingMine fs-2">WMS</h4>
                 <div className="content">
                   <div
-                    onMouseEnter={!flipStates.WMS ? () => toggleFlip('WMS') : undefined}
-                    onMouseLeave={flipStates.WMS ? () => toggleFlip('WMS') : undefined}
+                    onMouseEnter={
+                      !flipStates.WMS ? () => toggleFlip("WMS") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.WMS ? () => toggleFlip("WMS") : undefined
+                    }
                     className={`flip-card ${flipStates.WMS ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -401,11 +425,11 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back d-flex justify-content-center align-items-center">
-                      <button type="button" className="btn btn-warning">
+                    <div className="back backDark d-flex justify-content-start align-items-start">
+                      <button type="button" className="inProgressButton btn">
                         UML - Manesar
                       </button>
-                      <button type="button" className="btn btn-success">
+                      <button type="button" className="completeButton btn">
                         UML - Pune
                       </button>
                     </div>
@@ -414,7 +438,14 @@ export default function Home({
                 <h6 className="headingMine fs-6 mt-3 fw-normal">
                   Warehouse Management{" "}
                 </h6>
-                <button onClick={()=>{toggleFlip('WMS')}} className="learnMore mt-3 ">Learn More</button>
+                <button
+                  onClick={() => {
+                    toggleFlip("WMS");
+                  }}
+                  className="learnMore mt-3 "
+                >
+                  Learn More
+                </button>
               </div>
             </div>
           </div>
@@ -453,8 +484,12 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    onMouseEnter={!flipStates.EMS ? () => toggleFlip('EMS') : undefined}
-                    onMouseLeave={flipStates.EMS ? () => toggleFlip('EMS') : undefined}
+                    onMouseEnter={
+                      !flipStates.EMS ? () => toggleFlip("EMS") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.EMS ? () => toggleFlip("EMS") : undefined
+                    }
                     className={`flip-card ${flipStates.EMS ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -465,11 +500,11 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back d-flex justify-content-center align-items-center">
-                      <button type="button" className="btn btn-warning">
+                    <div className="back d-flex justify-content-start align-items-start">
+                      <button type="button" className="inProgressButton btn">
                         UML - Manesar
                       </button>
-                      <button type="button" className="btn btn-success">
+                      <button type="button" className="completeButton btn">
                         UML - Pune
                       </button>
                     </div>
@@ -479,7 +514,14 @@ export default function Home({
                   style={{ color: "black" }}
                   className="headingMine fs-6 mt-3 fw-normal"
                 ></h6> */}
-                <button onClick={()=>{toggleFlip('EMS')}} className="lightLearnMore mt-3">Learn More</button>
+                <button
+                  onClick={() => {
+                    toggleFlip("EMS");
+                  }}
+                  className="lightLearnMore mt-3"
+                >
+                  Learn More
+                </button>
               </div>
             </div>
           </div>
@@ -509,8 +551,12 @@ export default function Home({
                 <h4 className="headingMine fs-2">RPA</h4>
                 <div className="content">
                   <div
-                    onMouseEnter={!flipStates.RPA ? () => toggleFlip('RPA') : undefined}
-                    onMouseLeave={flipStates.RPA ? () => toggleFlip('RPA') : undefined}
+                    onMouseEnter={
+                      !flipStates.RPA ? () => toggleFlip("RPA") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.RPA ? () => toggleFlip("RPA") : undefined
+                    }
                     className={`flip-card ${flipStates.RPA ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -521,11 +567,11 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back d-flex justify-content-center align-items-center">
-                      <button type="button" className="btn btn-warning">
+                    <div className="back backDark d-flex justify-content-start align-items-start">
+                      <button type="button" className="inProgressButton btn">
                         UML - Manesar
                       </button>
-                      <button type="button" className="btn btn-success">
+                      <button type="button" className="completeButton btn">
                         UML - Pune
                       </button>
                     </div>
@@ -534,7 +580,14 @@ export default function Home({
                 <h6 className="headingMine fs-6 mt-3 fw-normal">
                   Robotic Process Automation
                 </h6>
-                <button onClick={()=>{toggleFlip('RPA')}} className="learnMore mt-3 ">Learn More</button>
+                <button
+                  onClick={() => {
+                    toggleFlip("RPA");
+                  }}
+                  className="learnMore mt-3 "
+                >
+                  Learn More
+                </button>
               </div>
             </div>
           </div>
@@ -573,8 +626,12 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    onMouseEnter={!flipStates.APS ? () => toggleFlip('APS') : undefined}
-                    onMouseLeave={flipStates.APS ? () => toggleFlip('APS') : undefined}
+                    onMouseEnter={
+                      !flipStates.APS ? () => toggleFlip("APS") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.APS ? () => toggleFlip("APS") : undefined
+                    }
                     className={`flip-card ${flipStates.APS ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -585,11 +642,11 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back d-flex justify-content-center align-items-center">
-                      <button type="button" className="btn btn-warning">
+                    <div className="back d-flex justify-content-start align-items-start">
+                      <button type="button" className="inProgressButton btn">
                         UML - Manesar
                       </button>
-                      <button type="button" className="btn btn-success">
+                      <button type="button" className="completeButton btn">
                         UML - Pune
                       </button>
                     </div>
@@ -599,7 +656,15 @@ export default function Home({
                   style={{ color: "black" }}
                   className="headingMine fs-6 mt-3 fw-normal"
                 ></h6> */}
-                <button style={{zIndex : 101}} onClick={()=>{toggleFlip('APS')}} className="lightLearnMore mt-3">Learn More</button>
+                <button
+                  style={{ zIndex: 101 }}
+                  onClick={() => {
+                    toggleFlip("APS");
+                  }}
+                  className="lightLearnMore mt-3"
+                >
+                  Learn More
+                </button>
               </div>
             </div>
           </div>
