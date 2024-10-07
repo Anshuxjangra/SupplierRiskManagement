@@ -97,8 +97,8 @@ export default function Header({ onScroll }) {
                     position: "absolute",
                     top: "1.9em",
                     right: "0em",
-                    backgroundColor: "white",
-                    border: "1px solid #ccc",
+                    backgroundColor: " #464C757D",
+                    border: "1px solid #464C757D",
                     padding: "1em 0.5em",
                     zIndex: 2,
                     minWidth: "12em",
@@ -112,7 +112,7 @@ export default function Header({ onScroll }) {
                       className="navDropdown"
                       key={index}
                       style={{
-                        color: "#0f2634",
+                        color: " #A9B0D7",
                         border: "none",
                         fontSize: "0.9em",
                         whiteSpace: "nowrap",

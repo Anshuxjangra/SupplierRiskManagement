@@ -152,42 +152,75 @@ body {
   transform: rotateY(180deg);
 }
 
-/* button designs */
+/* button css starts */
 .inProgressButton {
   color: #ffffff;
-  background: linear-gradient(90deg, #35ab81 0%, #154534 100%);
-  border: 1px solid #0f2634;
-  border-radius: 12px;
+  background: transparent; /* No background color */
+  border: none; /* Remove border */
+  border-radius: 12px; /* Border radius for the button */
   padding: 8px 24px;
   font-weight: 600;
   font-size: 13px;
-  transition: background-color 0.3s, transform 0.3s;
+  position: relative; /* For positioning */
+  transition: transform 0.3s;
   font-family: "Manrope", sans-serif !important;
-  box-shadow: 0 4px 20px rgba(135, 206, 235, 0.5);
+  box-shadow: 0 0 0 4px transparent; /* Initial shadow to create space for the gradient border */
+  margin: 2px 12px;
 }
+
+.inProgressButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px; /* Same as button */
+  background: linear-gradient(210deg, #08FFB8 13.4%, #5799F7 86.6%); /* Gradient */
+  z-index: -1; /* Behind the button */
+  padding: 4px; /* Adjust for the visual border thickness */
+  margin: -4px; /* Pull the gradient out */
+}
+
 .inProgressButton:hover {
-  color: white;
   transform: scale(1.05);
-  border: 1px solid #0f2634;
 }
+
 .completeButton {
   color: white;
-  background: linear-gradient(90deg, #f9f871 0%, #bfaf1b 100%);
-  border: 1px solid #bcdaff;
-  border-radius: 12px;
+  background: transparent; /* No background color */
+  border: none; /* Remove border */
+  border-radius: 12px; /* Border radius for the button */
   padding: 8px 24px;
   font-weight: 600;
   font-size: 13px;
-  transition: background-color 0.3s, transform 0.3s;
+  position: relative; /* For positioning */
+  transition: transform 0.3s;
   font-family: "Manrope", sans-serif !important;
-  box-shadow: 0 4px 20px rgba(135, 206, 235, 0.5);
+  box-shadow: 0 0 0 4px transparent; /* Initial shadow to create space for the gradient border */
+  margin: 2px 12px;
+}
+
+.completeButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px; /* Same as button */
+  background: linear-gradient(45deg, #F5ED47 14.64%, #80F5E8 85.36%); /* Gradient */
+  z-index: -1; /* Behind the button */
+  padding: 4px; /* Adjust for the visual border thickness */
+  margin: -4px; /* Pull the gradient out */
 }
 
 .completeButton:hover {
-  color: white;
   transform: scale(1.05);
-  border: 1px solid #bcdaff;
 }
+
+
+
 /* mini slider css starts here */
 .miniSliderBox {
   height: 5em;
