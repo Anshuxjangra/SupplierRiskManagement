@@ -14,6 +14,7 @@ import globalFunctions from "../functions/globalFunctions";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import { IconButton } from "@mui/material";
+import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 
 export default function Header({ onScroll }) {
   const dispatch = useDispatch();
@@ -85,17 +86,20 @@ export default function Header({ onScroll }) {
               onMouseLeave={() => setExpandedItem(null)} // Use for hover
             >
               <p
-                style={{ marginBottom: "0px" }}
+                style={{ marginBottom: "0px" ,}}
                 onClick={() => handleMenuClick(item.title)}
               >
                 {item.title}
               </p>
+              
+<>
 
-              {expandedItem === item.title && item.list.length > 0 ? (
+{expandedItem === item.title && item.list.length > 0 ? (
+  
                 <div
                   style={{
                     position: "absolute",
-                    top: "1.9em",
+                    top: "32px",
                     right: "0em",
                     backgroundColor: " #464c75fc",
                     border: "1px solid #464c75fc",
@@ -106,6 +110,7 @@ export default function Header({ onScroll }) {
                   }}
                   className="d-flex flex-column"
                 >
+                  <div style={{position:"absolute",top:"-21px",right:"2px",fontSize:"22px"}}><ArrowDropUpIcon  style={{color:"#464c75fc",fontSize:"22px"}}></ArrowDropUpIcon> </div>
                   {item.list.map((subItem, index) => (
                     <button
                       onClick={() => handleNavButtonClick(subItem, i)}
@@ -117,13 +122,17 @@ export default function Header({ onScroll }) {
                         fontSize: "0.9em",
                         whiteSpace: "nowrap",
                         padding: "0.5em 0em",
+                        paddingTop:"0.6rem",
                       }}
                     >
+                     
                       {subItem}
                     </button>
                   ))}
                 </div>
               ) : null}
+</>
+           
             </li>
           ))}
           <li className="filter-icon">
