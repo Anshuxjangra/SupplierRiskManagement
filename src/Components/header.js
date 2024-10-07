@@ -110,7 +110,9 @@ export default function Header({ onScroll }) {
                   }}
                   className="d-flex flex-column"
                 >
-                  <div style={{position:"absolute",top:"-21px",right:"2px",fontSize:"22px"}}><ArrowDropUpIcon  style={{color:"#464c75fc",fontSize:"22px"}}></ArrowDropUpIcon> </div>
+                  <div style={{position:"absolute",top:"-23px",right:"2px",fontSize:"22px"}}>
+                    <ArrowDropUpIcon style={{ color: "#464c75fc", fontSize: "40px" }} />
+                    </div>
                   {item.list.map((subItem, index) => (
                     <button
                       onClick={() => handleNavButtonClick(subItem, i)}
