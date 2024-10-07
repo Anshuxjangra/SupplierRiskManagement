@@ -9,6 +9,7 @@ import gsap from "gsap";
 import SwiperSlider from "./SwiperSlider";
 import { useDispatch } from "react-redux";
 import { fetchPlants } from "../Store/actions/restApiActions";
+import { Link } from "react-router-dom";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,22 +55,22 @@ export default function Home({
           if (res && !res.isErrorOccure) {
             switch (category) {
               case "IOT":
-                setIotPlants(res.data);
+                setIotPlants(res);
                 break;
               case "EMS":
-                setEmsPlants(res.data);
+                setEmsPlants(res);
                 break;
               case "WMS":
-                setWmsPlants(res.data);
+                setWmsPlants(res);
                 break;
               case "MES":
-                setMesPlants(res.data);
+                setMesPlants(res);
                 break;
               case "APS":
-                setApsPlants(res.data);
+                setApsPlants(res);
                 break;
               case "RPA":
-                setRpaPlants(res.data);
+                setRpaPlants(res);
                 break;
               default:
                 break;
@@ -85,7 +86,7 @@ export default function Home({
     categories.forEach((category) => {
       fetchCategoryPlants(category);
     });
-  }, [dispatch, categories]);
+  }, [dispatch]);
   //fetching all the domains ends
 
   //api data fetching work ends
@@ -318,12 +319,23 @@ export default function Home({
                       />
                     </div>
                     <div className="back backDark d-flex justify-content-start align-items-start">
-                      <button type="button" className="inProgressButton btn">
-                        UML - Manesar
-                      </button>
-                      <button type="button" className="completeButton btn">
-                        UML - Pune
-                      </button>
+                      {iotPlants?.map((item, index) => {
+                        return (
+                          <a
+                            href={item.isActive ? item.LinkName : ""}
+                            target="_blank"
+                            style={{ fontFamily: "Manrope, sans-serif" }}
+                            rel="noopener noreferrer"
+                            className={`${
+                              item.isActive
+                                ? "inProgressButton"
+                                : "completeButton"
+                            } btn`}
+                          >
+                            {item.PlantName}
+                          </a>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -412,12 +424,23 @@ export default function Home({
                       />
                     </div>
                     <div className="back d-flex justify-content-start align-items-start">
-                      <button type="button" className="inProgressButton btn">
-                        UML - Manesar
-                      </button>
-                      <button type="button" className="completeButton btn">
-                        UML - Pune
-                      </button>
+                      {mesPlants?.map((item, index) => {
+                        return (
+                          <a
+                            href={item.isActive ? item.LinkName : ""}
+                            target="_blank"
+                            style={{ fontFamily: "Manrope, sans-serif" }}
+                            rel="noopener noreferrer"
+                            className={`${
+                              item.isActive
+                                ? "inProgressButton"
+                                : "completeButton"
+                            } btn`}
+                          >
+                            {item.PlantName}
+                          </a>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -479,12 +502,23 @@ export default function Home({
                       />
                     </div>
                     <div className="back backDark d-flex justify-content-start align-items-start">
-                      <button type="button" className="inProgressButton btn">
-                        UML - Manesar
-                      </button>
-                      <button type="button" className="completeButton btn">
-                        UML - Pune
-                      </button>
+                      {wmsPlants?.map((item, index) => {
+                        return (
+                          <a
+                            href={item.isActive ? item.LinkName : ""}
+                            target="_blank"
+                            style={{ fontFamily: "Manrope, sans-serif" }}
+                            rel="noopener noreferrer"
+                            className={`${
+                              item.isActive
+                                ? "inProgressButton"
+                                : "completeButton"
+                            } btn`}
+                          >
+                            {item.PlantName}
+                          </a>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -554,12 +588,23 @@ export default function Home({
                       />
                     </div>
                     <div className="back d-flex justify-content-start align-items-start">
-                      <button type="button" className="inProgressButton btn">
-                        UML - Manesar
-                      </button>
-                      <button type="button" className="completeButton btn">
-                        UML - Pune
-                      </button>
+                      {emsPlants?.map((item, index) => {
+                        return (
+                          <a
+                            href={item.isActive ? item.LinkName : ""}
+                            target="_blank"
+                            style={{ fontFamily: "Manrope, sans-serif" }}
+                            rel="noopener noreferrer"
+                            className={`${
+                              item.isActive
+                                ? "inProgressButton"
+                                : "completeButton"
+                            } btn`}
+                          >
+                            {item.PlantName}
+                          </a>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -621,12 +666,23 @@ export default function Home({
                       />
                     </div>
                     <div className="back backDark d-flex justify-content-start align-items-start">
-                      <button type="button" className="inProgressButton btn">
-                        UML - Manesar
-                      </button>
-                      <button type="button" className="completeButton btn">
-                        UML - Pune
-                      </button>
+                      {rpaPlants?.map((item, index) => {
+                        return (
+                          <a
+                            href={item.isActive ? item.LinkName : ""}
+                            target="_blank"
+                            style={{ fontFamily: "Manrope, sans-serif" }}
+                            rel="noopener noreferrer"
+                            className={`${
+                              item.isActive
+                                ? "inProgressButton"
+                                : "completeButton"
+                            } btn`}
+                          >
+                            {item.PlantName}
+                          </a>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -696,12 +752,23 @@ export default function Home({
                       />
                     </div>
                     <div className="back d-flex justify-content-start align-items-start">
-                      <button type="button" className="inProgressButton btn">
-                        UML - Manesar
-                      </button>
-                      <button type="button" className="completeButton btn">
-                        UML - Pune
-                      </button>
+                      {apsPlants?.map((item, index) => {
+                        return (
+                          <a
+                            href={item.isActive ? item.LinkName : ""}
+                            target="_blank"
+                            style={{ fontFamily: "Manrope, sans-serif" }}
+                            rel="noopener noreferrer"
+                            className={`${
+                              item.isActive
+                                ? "inProgressButton"
+                                : "completeButton"
+                            } btn`}
+                          >
+                            {item.PlantName}
+                          </a>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
