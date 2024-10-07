@@ -333,7 +333,7 @@ export default function Home({
                               key={index}
                               href={item.isActive ? item.LinkName : ""}
                               target="_blank"
-                              style={{ fontFamily: "Manrope, sans-serif" }}
+                              style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
                               rel="noopener noreferrer"
                               className={`${
                                 item.isActive
@@ -546,7 +546,7 @@ export default function Home({
                               key={index}
                               href={item.isActive ? item.LinkName : ""}
                               target="_blank"
-                              style={{ fontFamily: "Manrope, sans-serif" }}
+                              style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
                               rel="noopener noreferrer"
                               className={`${
                                 item.isActive
@@ -562,7 +562,7 @@ export default function Home({
                         <div
                           className=".h1 comingSoon"
                           style={{
-                            color: "rgb(15 10 217 / 12%) 98.91%",
+                            color: "white",
                             fontSize : "0.8em",
                             textAlign : "center",
                             width : "100%"
@@ -740,7 +740,7 @@ export default function Home({
                               key={index}
                               href={item.isActive ? item.LinkName : ""}
                               target="_blank"
-                              style={{ fontFamily: "Manrope, sans-serif" }}
+                              style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
                               rel="noopener noreferrer"
                               className={`${
                                 item.isActive
@@ -756,7 +756,7 @@ export default function Home({
                         <div
                           className=".h1 comingSoon"
                           style={{
-                            color: "rgb(15 10 217 / 12%) 98.91%",
+                            color: "white",
                             fontSize : "0.8em",
                             textAlign : "center",
                             width : "100%"

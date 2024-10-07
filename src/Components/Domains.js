@@ -119,7 +119,7 @@ export default function Domains() {
         y: -50, // Start slightly below
         duration: 1.2,
         ease: "power1.out",
-        rotateX : "360deg"
+        rotateX : "180deg"
       });
     }
   }, [businessSelected, plantSelected]);
