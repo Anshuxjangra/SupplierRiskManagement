@@ -324,7 +324,7 @@ export default function Home({
                           <a
                             href={item.isActive ? item.LinkName : ""}
                             target="_blank"
-                            style={{ fontFamily: "Manrope, sans-serif" }}
+                            style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
                             rel="noopener noreferrer"
                             className={`${
                               item.isActive
@@ -507,7 +507,7 @@ export default function Home({
                           <a
                             href={item.isActive ? item.LinkName : ""}
                             target="_blank"
-                            style={{ fontFamily: "Manrope, sans-serif" }}
+                            style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
                             rel="noopener noreferrer"
                             className={`${
                               item.isActive
@@ -671,7 +671,7 @@ export default function Home({
                           <a
                             href={item.isActive ? item.LinkName : ""}
                             target="_blank"
-                            style={{ fontFamily: "Manrope, sans-serif" }}
+                            style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
                             rel="noopener noreferrer"
                             className={`${
                               item.isActive

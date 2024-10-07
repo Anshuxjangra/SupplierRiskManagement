@@ -113,23 +113,16 @@ export default function Domains() {
         block: "end",
         // inline: "nearest",
       });
-    }
-  }, [businessSelected, plantSelected]);
-  //flip animation for showing plants
-  useEffect(() => {
-    if (businessSelectedRef.current && businessSelected !== null) {
-      const state = Flip.getState(businessSelectedRef.current);
-      
-      // You can set the new state here if you are updating content, etc.
-      // Example: Update some content based on the selection.
-      
-      Flip.from(state, {
-        delay : 1,
-        duration: 2,
-        ease: "power1.inOut",
+      gsap.from(businessSelectedRef.current, {
+        opacity: 0,
+        delay : 0.5,
+        y: -50, // Start slightly below
+        duration: 1.2,
+        ease: "power1.out",
+        rotateX : "360deg"
       });
     }
-  }, [businessSelected]);
+  }, [businessSelected, plantSelected]);
   return (
     <div>
       <>

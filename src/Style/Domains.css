@@ -88,7 +88,7 @@
   color: white;
   background-color: #0f2634;
   border: 1px solid #0f2634;
-  border-radius: 8px;
+  border-radius: 8px !important;
   padding: 8px 36px;
   margin: 1rem 1rem;
 }
