@@ -66,15 +66,15 @@
   }
 
   .navDropdown {
-    background-color: #464C757D;
-    ; /* Default background */
+    /* background-color: #464C757D; */
+     /* Default background */
     padding: 4px 12px !important;
   }
   
   .navDropdown:hover {
     /* background-color: rgb(230, 229, 229); Background on hover */
     background-color: #0F2634;
-    color: #F5F5F5 !important;
+    /* color: #F5F5F5 !important; */
     border-radius: 8px;
   }
 
