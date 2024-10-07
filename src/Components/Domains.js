@@ -13,33 +13,16 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { fetchAllDomains } from "../Store/actions/restApiActions";
+import { Flip } from "gsap/all";
 gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(Flip) 
 export default function Domains() {
   const dispatch = useDispatch();
-  const d = useSelector((state)=> state.restApiState.DomainData);
-  console.log(d , "domainsData")
-  //fetching all the domains starts
-  useEffect(()=>{
-    dispatch(
-      fetchAllDomains((res) => {
-        if (res && !res.isErrorOccure) {
-          console.log("data store success", res);
-        } else {
-          console.error("data failed", res);
-          // dispatch(
-          //   isPOPOpen({
-          //     isOpen: true,
-          //     msg: "Either Username or Password Invalid",
-          //     btntxt: "OK",
-          //   })
-          // );
-        }
-      })
-    );
-  },[dispatch])
-  //fetching all the domains ends
   // gsap animation work starts
   useGSAP(() => {
+    // const state = Flip.getState(businessSelectedRef.current);
+    // Flip.from(state, {delay : 0.5,duration: 2, ease: "power1.inOut"});
+
     gsap.from("#domains > *", {
       scrollTrigger: {
         trigger: "#domains",
@@ -132,6 +115,21 @@ export default function Domains() {
       });
     }
   }, [businessSelected, plantSelected]);
+  //flip animation for showing plants
+  useEffect(() => {
+    if (businessSelectedRef.current && businessSelected !== null) {
+      const state = Flip.getState(businessSelectedRef.current);
+      
+      // You can set the new state here if you are updating content, etc.
+      // Example: Update some content based on the selection.
+      
+      Flip.from(state, {
+        delay : 1,
+        duration: 2,
+        ease: "power1.inOut",
+      });
+    }
+  }, [businessSelected]);
   return (
     <div>
       <>

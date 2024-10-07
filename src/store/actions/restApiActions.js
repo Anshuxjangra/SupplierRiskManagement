@@ -811,3 +811,55 @@ export const fetchAllDomains = (request, callback) => {
     }
   };
 };
+export const fetchPlants = (request, callback) => {
+  return async (dispatch) => {
+    try {
+      const res = await FetchData({
+        methodType: APIMethod.POST,
+        url: ApiConstant.mindaApi,
+        isReqToken: false,
+        isNotMINDaURL: false,
+        dispatch: dispatch,
+        isEncypted: false,
+        request: request,
+      });
+
+      if (res) {
+        // dispatch({
+        //   type: ReduxValues.RestApiActions.SET_ALL_DOMAINS,
+        //   payload: res,
+        // });
+
+        // Store the accessToken in localStorage
+        // localStorage.setItem("token", res.accessToken); 
+        
+        // Call the callback with the successful response
+        if (callback) {
+          callback(res);
+        }
+      } else {
+        // dispatch(setIsLoading(false));
+        const errorResponse = {
+          isErrorOccure: true,
+          errorUrl: ApiConstant.login,
+          errorText: "Something went wrong!",
+          ...res,
+        };
+        
+        // Call the callback with the error response
+        if (callback) {
+          callback(errorResponse);
+        }
+      }
+    } catch (error) {
+        // dispatch(setIsLoading(false));      
+      // Call the callback with an error object
+      if (callback) {
+        callback({
+          isErrorOccure: true,
+          errorText: "Network error occurred",
+        });
+      }
+    }
+  };
+};

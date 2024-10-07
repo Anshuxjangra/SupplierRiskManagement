@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import ImagePath from "../images/images";
 import "../Style/Global.css";
 import Domain from "./Domains";
@@ -7,6 +7,8 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
 import SwiperSlider from "./SwiperSlider";
+import { useDispatch } from "react-redux";
+import { fetchPlants } from "../Store/actions/restApiActions";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +18,7 @@ export default function Home({
   plantRef,
   businessRef,
 }) {
+  const dispatch = useDispatch();
   //flip animation onClick work
   const [flipStates, setFlipStates] = useState({
     IOT: false,
@@ -26,13 +29,66 @@ export default function Home({
     APS: false,
   });
   const toggleFlip = (item) => {
-    // debugger
     setFlipStates((prev) => ({
       ...prev,
       [item]: !prev[item],
     }));
   };
   const iconsRef = useRef(null);
+
+  //api data fetching work starts
+  const [iotPlants, setIotPlants] = useState([]);
+  const [emsPlants, setEmsPlants] = useState([]);
+  const [wmsPlants, setWmsPlants] = useState([]);
+  const [mesPlants, setMesPlants] = useState([]);
+  const [apsPlants, setApsPlants] = useState([]);
+  const [rpaPlants, setRpaPlants] = useState([]);
+
+  // Categories to fetch
+  const categories = ["IOT", "EMS", "WMS", "MES", "APS", "RPA"];
+  useEffect(() => {
+    const fetchCategoryPlants = (category) => {
+      const reqBody = { categoryname: category };
+      dispatch(
+        fetchPlants(reqBody, (res) => {
+          if (res && !res.isErrorOccure) {
+            switch (category) {
+              case "IOT":
+                setIotPlants(res.data);
+                break;
+              case "EMS":
+                setEmsPlants(res.data);
+                break;
+              case "WMS":
+                setWmsPlants(res.data);
+                break;
+              case "MES":
+                setMesPlants(res.data);
+                break;
+              case "APS":
+                setApsPlants(res.data);
+                break;
+              case "RPA":
+                setRpaPlants(res.data);
+                break;
+              default:
+                break;
+            }
+          } else {
+            console.error(`Data fetch failed for ${category}`, res);
+          }
+        })
+      );
+    };
+
+    // Fetch data for each category
+    categories.forEach((category) => {
+      fetchCategoryPlants(category);
+    });
+  }, [dispatch, categories]);
+  //fetching all the domains ends
+
+  //api data fetching work ends
   //animation GSAP work starts
   useGSAP(() => {
     gsap.from("#iot > *", {
@@ -701,7 +757,13 @@ export default function Home({
             style={{ position: "absolute", gap: "1em", width: "500%" }}
           >
             {contentImgs
-              .concat(contentImgs, contentImgs,contentImgs,contentImgs,contentImgs)
+              .concat(
+                contentImgs,
+                contentImgs,
+                contentImgs,
+                contentImgs,
+                contentImgs
+              )
               .map((content, index) => (
                 <div key={index} className="miniSliderBox">
                   <img
