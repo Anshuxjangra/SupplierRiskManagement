@@ -80,7 +80,7 @@ export default function Header({ onScroll }) {
             <li
               style={{ position: "relative" }}
               key={i}
-              className={activeItem === item.title ? "active" : ""}
+              // className={activeItem === item.title ? "active" : ""}
               onMouseEnter={() => setExpandedItem(item.title)} // Use for hover
               onMouseLeave={() => setExpandedItem(null)} // Use for hover
             >
@@ -97,7 +97,7 @@ export default function Header({ onScroll }) {
                     position: "absolute",
                     top: "1.9em",
                     right: "0em",
-                    backgroundColor: " #464C757D",
+                    backgroundColor: " #464C75",
                     border: "1px solid #464C757D",
                     padding: "1em 0.5em",
                     zIndex: 2,
