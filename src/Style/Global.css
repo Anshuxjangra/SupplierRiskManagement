@@ -125,12 +125,12 @@ body {
 
 .back {
   /* From https://css.glass */
-  background: linear-gradient(135deg, #2794ec 0%, #3df7de 100%);
+  background: linear-gradient(135deg, #f1f8e9, #e1f5fe);
   border-radius: 16px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(8.1px);
   -webkit-backdrop-filter: blur(8.1px);
-  border: 1px solid rgba(151, 151, 186, 0.6);
+  /* border: 1px solid rgba(151, 151, 186, 0.6); */
   position: absolute;
   top: 0;
   gap: 0.2em;
@@ -172,7 +172,7 @@ button {
 
 /* Gradient border styles for in-progress button */
 .inProgressButton {
-  border-image: linear-gradient(210deg, #08FFB8 13.4%, #5799F7 86.6%) 1; /* Gradient border */
+  border-image: linear-gradient(210deg, #08ffb8 13.4%, #5799f7 86.6%) 1; /* Gradient border */
   border-width: 5px; /* Set the desired border width */
   font-weight: 600;
   border-radius: 2px;
@@ -185,7 +185,7 @@ button {
 
 /* Gradient border styles for complete button */
 .completeButton {
-  border-image: linear-gradient(45deg, #F5ED47 14.64%, #80F5E8 85.36%) 1; /* Gradient border */
+  border-image: linear-gradient(45deg, #f5ed47 14.64%, #80f5e8 85.36%) 1; /* Gradient border */
   border-width: 5px; /* Set the desired border width */
   font-weight: 600;
   border-radius: 2px;
@@ -200,9 +200,6 @@ button {
   transform: scale(1.05);
   box-shadow: 0 0 0 3px transparent, 0 0 0 6px rgba(245, 237, 71, 0.5); /* Adjust for hover effect */
 }
-
-
-
 
 /* mini slider css starts here */
 .miniSliderBox {

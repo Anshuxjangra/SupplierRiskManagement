@@ -92,6 +92,13 @@ export default function Home({
   //api data fetching work ends
   //animation GSAP work starts
   useGSAP(() => {
+    gsap.from(".comingSoon", {
+      y: -40, 
+      repeat: -1, 
+      yoyo: true, 
+      duration: 1.5, 
+      ease: "bounce.out", 
+    });
     gsap.from("#iot > *", {
       scrollTrigger: {
         trigger: "#iot",
@@ -319,23 +326,38 @@ export default function Home({
                       />
                     </div>
                     <div className="back backDark d-flex justify-content-start align-items-start">
-                      {iotPlants?.map((item, index) => {
-                        return (
-                          <a
-                            href={item.isActive ? item.LinkName : ""}
-                            target="_blank"
-                            style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
-                            rel="noopener noreferrer"
-                            className={`${
-                              item.isActive
-                                ? "inProgressButton"
-                                : "completeButton"
-                            } btn`}
-                          >
-                            {item.PlantName}
-                          </a>
-                        );
-                      })}
+                    {iotPlants.length>0 ? (
+                        iotPlants?.map((item, index) => {
+                          return (
+                            <a
+                              key={index}
+                              href={item.isActive ? item.LinkName : ""}
+                              target="_blank"
+                              style={{ fontFamily: "Manrope, sans-serif" }}
+                              rel="noopener noreferrer"
+                              className={`${
+                                item.isActive
+                                  ? "inProgressButton"
+                                  : "completeButton"
+                              } btn`}
+                            >
+                              {item.PlantName}
+                            </a>
+                          );
+                        })
+                      ) : (
+                        <div
+                          className=".h1 comingSoon"
+                          style={{
+                            color: "rgb(15 10 217 / 12%) 98.91%",
+                            fontSize : "0.8em",
+                            textAlign : "center",
+                            width : "100%"
+                          }}
+                        >
+                          Coming Soon
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -424,23 +446,38 @@ export default function Home({
                       />
                     </div>
                     <div className="back d-flex justify-content-start align-items-start">
-                      {mesPlants?.map((item, index) => {
-                        return (
-                          <a
-                            href={item.isActive ? item.LinkName : ""}
-                            target="_blank"
-                            style={{ fontFamily: "Manrope, sans-serif" }}
-                            rel="noopener noreferrer"
-                            className={`${
-                              item.isActive
-                                ? "inProgressButton"
-                                : "completeButton"
-                            } btn`}
-                          >
-                            {item.PlantName}
-                          </a>
-                        );
-                      })}
+                      {mesPlants.length>0 ? (
+                        mesPlants?.map((item, index) => {
+                          return (
+                            <a
+                              key={index}
+                              href={item.isActive ? item.LinkName : ""}
+                              target="_blank"
+                              style={{ fontFamily: "Manrope, sans-serif" }}
+                              rel="noopener noreferrer"
+                              className={`${
+                                item.isActive
+                                  ? "inProgressButton"
+                                  : "completeButton"
+                              } btn`}
+                            >
+                              {item.PlantName}
+                            </a>
+                          );
+                        })
+                      ) : (
+                        <div
+                          className=".h1 comingSoon"
+                          style={{
+                            color: "rgb(15 10 217 / 12%) 98.91%",
+                            fontSize : "0.8em",
+                            textAlign : "center",
+                            width : "100%"
+                          }}
+                        >
+                          Coming Soon
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -502,23 +539,38 @@ export default function Home({
                       />
                     </div>
                     <div className="back backDark d-flex justify-content-start align-items-start">
-                      {wmsPlants?.map((item, index) => {
-                        return (
-                          <a
-                            href={item.isActive ? item.LinkName : ""}
-                            target="_blank"
-                            style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
-                            rel="noopener noreferrer"
-                            className={`${
-                              item.isActive
-                                ? "inProgressButton"
-                                : "completeButton"
-                            } btn`}
-                          >
-                            {item.PlantName}
-                          </a>
-                        );
-                      })}
+                    {wmsPlants.length>0 ? (
+                        wmsPlants?.map((item, index) => {
+                          return (
+                            <a
+                              key={index}
+                              href={item.isActive ? item.LinkName : ""}
+                              target="_blank"
+                              style={{ fontFamily: "Manrope, sans-serif" }}
+                              rel="noopener noreferrer"
+                              className={`${
+                                item.isActive
+                                  ? "inProgressButton"
+                                  : "completeButton"
+                              } btn`}
+                            >
+                              {item.PlantName}
+                            </a>
+                          );
+                        })
+                      ) : (
+                        <div
+                          className=".h1 comingSoon"
+                          style={{
+                            color: "rgb(15 10 217 / 12%) 98.91%",
+                            fontSize : "0.8em",
+                            textAlign : "center",
+                            width : "100%"
+                          }}
+                        >
+                          Coming Soon
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -588,23 +640,38 @@ export default function Home({
                       />
                     </div>
                     <div className="back d-flex justify-content-start align-items-start">
-                      {emsPlants?.map((item, index) => {
-                        return (
-                          <a
-                            href={item.isActive ? item.LinkName : ""}
-                            target="_blank"
-                            style={{ fontFamily: "Manrope, sans-serif" }}
-                            rel="noopener noreferrer"
-                            className={`${
-                              item.isActive
-                                ? "inProgressButton"
-                                : "completeButton"
-                            } btn`}
-                          >
-                            {item.PlantName}
-                          </a>
-                        );
-                      })}
+                    {emsPlants.length >0 ? (
+                        emsPlants?.map((item, index) => {
+                          return (
+                            <a
+                              key={index}
+                              href={item.isActive ? item.LinkName : ""}
+                              target="_blank"
+                              style={{ fontFamily: "Manrope, sans-serif" }}
+                              rel="noopener noreferrer"
+                              className={`${
+                                item.isActive
+                                  ? "inProgressButton"
+                                  : "completeButton"
+                              } btn`}
+                            >
+                              {item.PlantName}
+                            </a>
+                          );
+                        })
+                      ) : (
+                        <div
+                          className=".h1 comingSoon"
+                          style={{
+                            color: "rgb(15 10 217 / 12%) 98.91%",
+                            fontSize : "0.8em",
+                            textAlign : "center",
+                            width : "100%"
+                          }}
+                        >
+                          Coming Soon
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -666,23 +733,38 @@ export default function Home({
                       />
                     </div>
                     <div className="back backDark d-flex justify-content-start align-items-start">
-                      {rpaPlants?.map((item, index) => {
-                        return (
-                          <a
-                            href={item.isActive ? item.LinkName : ""}
-                            target="_blank"
-                            style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
-                            rel="noopener noreferrer"
-                            className={`${
-                              item.isActive
-                                ? "inProgressButton"
-                                : "completeButton"
-                            } btn`}
-                          >
-                            {item.PlantName}
-                          </a>
-                        );
-                      })}
+                    {rpaPlants.length >0 ? (
+                        rpaPlants?.map((item, index) => {
+                          return (
+                            <a
+                              key={index}
+                              href={item.isActive ? item.LinkName : ""}
+                              target="_blank"
+                              style={{ fontFamily: "Manrope, sans-serif" }}
+                              rel="noopener noreferrer"
+                              className={`${
+                                item.isActive
+                                  ? "inProgressButton"
+                                  : "completeButton"
+                              } btn`}
+                            >
+                              {item.PlantName}
+                            </a>
+                          );
+                        })
+                      ) : (
+                        <div
+                          className=".h1 comingSoon"
+                          style={{
+                            color: "rgb(15 10 217 / 12%) 98.91%",
+                            fontSize : "0.8em",
+                            textAlign : "center",
+                            width : "100%"
+                          }}
+                        >
+                          Coming Soon
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -752,23 +834,38 @@ export default function Home({
                       />
                     </div>
                     <div className="back d-flex justify-content-start align-items-start">
-                      {apsPlants?.map((item, index) => {
-                        return (
-                          <a
-                            href={item.isActive ? item.LinkName : ""}
-                            target="_blank"
-                            style={{ fontFamily: "Manrope, sans-serif" }}
-                            rel="noopener noreferrer"
-                            className={`${
-                              item.isActive
-                                ? "inProgressButton"
-                                : "completeButton"
-                            } btn`}
-                          >
-                            {item.PlantName}
-                          </a>
-                        );
-                      })}
+                    {apsPlants.length >0 ? (
+                        apsPlants?.map((item, index) => {
+                          return (
+                            <a
+                              key={index}
+                              href={item.isActive ? item.LinkName : ""}
+                              target="_blank"
+                              style={{ fontFamily: "Manrope, sans-serif" }}
+                              rel="noopener noreferrer"
+                              className={`${
+                                item.isActive
+                                  ? "inProgressButton"
+                                  : "completeButton"
+                              } btn`}
+                            >
+                              {item.PlantName}
+                            </a>
+                          );
+                        })
+                      ) : (
+                        <div
+                          className=".h1 comingSoon"
+                          style={{
+                            color: "rgb(15 10 217 / 12%) 98.91%",
+                            fontSize : "0.8em",
+                            textAlign : "center",
+                            width : "100%"
+                          }}
+                        >
+                          Coming Soon
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
