@@ -14,7 +14,7 @@ import globalFunctions from "../functions/globalFunctions";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import { IconButton } from "@mui/material";
-import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
+import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 
 export default function Header({ onScroll }) {
   const dispatch = useDispatch();
@@ -42,7 +42,8 @@ export default function Header({ onScroll }) {
       let index = globalFunctions.findDomainIndex(item);
       dispatch(setDomainSelected(index));
     } else if (i === 3) {
-      let { businessIndex: bi, domainIndex: di } = globalFunctions.findDomainAndBusinessIndices(item);
+      let { businessIndex: bi, domainIndex: di } =
+        globalFunctions.findDomainAndBusinessIndices(item);
       dispatch(setDomainSelected(di));
       dispatch(setBusinessSelected(bi));
     } else if (i === 4) {
@@ -68,7 +69,7 @@ export default function Header({ onScroll }) {
     <div className="header-container">
       <div className="lefthead">
         <img
-          style={{ maxWidth: "112px", minHeight: "60px" , height : "88px" }}
+          style={{ maxWidth: "112px", minHeight: "60px", height: "88px" }}
           src={ImagePath.MindaLogo}
           alt="logo"
         />
@@ -86,55 +87,60 @@ export default function Header({ onScroll }) {
               onMouseLeave={() => setExpandedItem(null)} // Use for hover
             >
               <p
-                style={{ marginBottom: "0px" ,}}
+                style={{ marginBottom: "0px" }}
                 onClick={() => handleMenuClick(item.title)}
               >
                 {item.title}
               </p>
-              
-<>
 
-{expandedItem === item.title && item.list.length > 0 ? (
-  
-                <div
-                  style={{
-                    position: "absolute",
-                    top: "32px",
-                    right: "0em",
-                    backgroundColor: " #464c75fc",
-                    border: "1px solid #464c75fc",
-                    padding: "1em 0.5em",
-                    zIndex: 2,
-                    minWidth: "12em",
-                    borderRadius: "1em",
-                  }}
-                  className="d-flex flex-column"
-                >
-                  <div style={{position:"absolute",top:"-23px",right:"2px",fontSize:"22px"}}>
-                    <ArrowDropUpIcon style={{ color: "#464c75fc", fontSize: "40px" }} />
-                    </div>
-                  {item.list.map((subItem, index) => (
-                    <button
-                      onClick={() => handleNavButtonClick(subItem, i)}
-                      className="navDropdown"
-                      key={index}
+              <>
+                {expandedItem === item.title && item.list.length > 0 ? (
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: "32px",
+                      right: "0em",
+                      backgroundColor: " #464c75fc",
+                      border: "1px solid #464c75fc",
+                      padding: "1em 0.5em",
+                      zIndex: 2,
+                      minWidth: "12em",
+                      borderRadius: "1em",
+                    }}
+                    className="d-flex flex-column"
+                  >
+                    <div
                       style={{
-                        color: " #A9B0D7",
-                        border: "none",
-                        fontSize: "0.9em",
-                        whiteSpace: "nowrap",
-                        padding: "0.5em 0em",
-                        paddingTop:"0.6rem",
+                        position: "absolute",
+                        top: "-23px",
+                        right: "2px",
+                        fontSize: "22px",
                       }}
                     >
-                     
-                      {subItem}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-</>
-           
+                      <ArrowDropUpIcon
+                        style={{ color: "#464c75fc", fontSize: "40px" }}
+                      />
+                    </div>
+                    {item.list.map((subItem, index) => (
+                      <button
+                        onClick={() => handleNavButtonClick(subItem, i)}
+                        className="navDropdown"
+                        key={index}
+                        style={{
+                          color: " #A9B0D7",
+                          border: "none",
+                          fontSize: "0.9em",
+                          whiteSpace: "nowrap",
+                          padding: "0.5em 0em",
+                          paddingTop: "0.6rem",
+                        }}
+                      >
+                        {subItem}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </>
             </li>
           ))}
           <li className="filter-icon">

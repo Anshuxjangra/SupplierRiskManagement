@@ -76,6 +76,7 @@
     background-color: #0F2634;
     /* color: #F5F5F5 !important; */
     border-radius: 8px;
+    color: white !important;
   }
 
   /* media queries to hide the desktop menu */
