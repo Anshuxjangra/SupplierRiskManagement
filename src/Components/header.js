@@ -18,19 +18,44 @@ import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 
 export default function Header({ onScroll }) {
   const dispatch = useDispatch();
+  const domainData = useSelector((state)=>state.restApiState.DomainData)
   const domain = useSelector((state) => state.domain.domainIndex);
   const business = useSelector((state) => state.domain.businessIndex);
   const [activeItem, setActiveItem] = useState("Home");
   const [expandedItem, setExpandedItem] = useState(null); // State for expanded mobile menu item
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const navItems = [
-    { title: "Home", list: [] },
-    { title: "Solution", list: [] },
-    { title: "Domain", list: categoryList.domainNames },
-    { title: "Bussiness", list: categoryList.businessNames },
-    { title: "Plant", list: categoryList.plantNames },
-  ];
+//storing the sperate list in the navItems start
+const categoryList = {
+  domainNames: [],
+  businessNames: [],
+  plantNames: []
+};
+
+// Extract domain names, business names, and plant names
+domainData.forEach(domain => {
+  categoryList.domainNames.push(domain.DomainName);
+  domain.Businesses.forEach(business => {
+    if (business.BusinessName) {
+      categoryList.businessNames.push(business.BusinessName.trim());
+      business.Plants.forEach(plant => {
+        if (plant.PlantName) {
+          categoryList.plantNames.push(plant.PlantName.trim());
+        }
+      });
+    }
+  });
+});
+
+// Create the navItems structure
+const navItems = [
+  { title: "Home", list: [] },
+  { title: "Solution", list: [] },
+  { title: "Domain", list: categoryList.domainNames },
+  { title: "Business", list: categoryList.businessNames },
+  { title: "Plant", list: categoryList.plantNames },
+];
+//storing the sperate list in the navItems end
 
   const handleMenuClick = (item) => {
     setActiveItem(item);
@@ -39,15 +64,15 @@ export default function Header({ onScroll }) {
 
   const handleNavButtonClick = (item, i) => {
     if (i === 2) {
-      let index = globalFunctions.findDomainIndex(item);
+      let index = globalFunctions.findDomainIndex(item,domainData);
       dispatch(setDomainSelected(index));
     } else if (i === 3) {
       let { businessIndex: bi, domainIndex: di } =
-        globalFunctions.findDomainAndBusinessIndices(item);
+        globalFunctions.findDomainAndBusinessIndices(item,domainData);
       dispatch(setDomainSelected(di));
       dispatch(setBusinessSelected(bi));
     } else if (i === 4) {
-      dispatch(setPlantIndices({ plantName: item }));
+      dispatch(setPlantIndices({ plantName: item , domainData : domainData }));
       dispatch(setPlantSelected(item));
     }
   };
@@ -106,6 +131,8 @@ export default function Header({ onScroll }) {
                       zIndex: 2,
                       minWidth: "12em",
                       borderRadius: "1em",
+                      maxHeight : "400px",
+                      overflowY : "auto"
                     }}
                     className="d-flex flex-column"
                   >
@@ -194,6 +221,7 @@ export default function Header({ onScroll }) {
                     style={{
                       paddingLeft: "1em", // Indentation for sub-items
                       backgroundColor: "#f9f9f9", // Optional background color for sub-items
+                      
                     }}
                   >
                     {item.list.map((subItem, index) => (

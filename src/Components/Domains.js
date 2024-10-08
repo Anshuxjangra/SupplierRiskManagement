@@ -18,6 +18,13 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(Flip) 
 export default function Domains() {
   const dispatch = useDispatch();
+
+  //fetching the domainsData starts
+  useEffect(()=>{
+    dispatch(fetchAllDomains())
+  },[dispatch])
+  //fetching the domainsData ends
+  const DomainData = useSelector((state)=> state.restApiState.DomainData)
   // gsap animation work starts
   useGSAP(() => {
     // const state = Flip.getState(businessSelectedRef.current);
@@ -67,6 +74,10 @@ export default function Domains() {
   //imageLinks arranged in the order of domains in data
   const ImagesLink = [
     {
+      small: ImagePath.AM,
+      big: ImagePath.AM_big,
+    },
+    {
       small: ImagePath.ECS,
       big: ImagePath.ECS_big,
     },
@@ -75,16 +86,12 @@ export default function Domains() {
       big: ImagePath.LPS_big,
     },
     {
-      small: ImagePath.SCS,
-      big: ImagePath.SCS_big,
-    },
-    {
-      small: ImagePath.AM,
-      big: ImagePath.AM_big,
-    },
-    {
       small: ImagePath.LAS,
       big: ImagePath.LAS_big,
+    },
+    {
+      small: ImagePath.SCS,
+      big: ImagePath.SCS_big,
     },
   ];
   //to check if component mounted or not
@@ -151,12 +158,12 @@ export default function Domains() {
                       <img
                         style={{ height: "139px" }}
                         src={ImagesLink[index].small}
-                        alt={item.DomainName}
+                        alt={item?.DomainName}
                         className="imgTag"
                       />
                     </div>
                     <div className="parentContent">
-                      <h2>{item.DomainName}</h2>
+                      <h2>{item?.DomainName}</h2>
                     </div>
                   </div>
                 </div>
@@ -171,16 +178,16 @@ export default function Domains() {
               <div className="LeftBtnSection">
                 <div id="btnSection">
                   <h3 className="headingMineDomain">
-                    {DomainData[domainSelected].DomainName}
+                    {DomainData[domainSelected]?.DomainName}
                   </h3>
                   <h5 className="subHeadingDomain">Businesses</h5>
                   {/* showing business work starts */}
                   <div ref={domainSelectedRef} className="ButtonGroupControl">
-                    {DomainData[domainSelected].Businesses.length > 0 &&
-                      DomainData[domainSelected].Businesses.some(
+                    {DomainData[domainSelected]?.Businesses.length > 0 &&
+                      DomainData[domainSelected]?.Businesses.some(
                         (item) => item.BusinessName && item.Plants.length > 0
                       ) &&
-                      DomainData[domainSelected].Businesses.map(
+                      DomainData[domainSelected]?.Businesses.map(
                         (item, index) => {
                           const isBusinessValid =
                             item.BusinessName && item.Plants.length > 0;
@@ -211,9 +218,9 @@ export default function Domains() {
                     <div ref={businessSelectedRef}>
                       <h5 className="subHeadingDomain">Plants</h5>
                       <div className="ButtonGroupControl">
-                        {DomainData[domainSelected].Businesses[businessSelected]
+                        {DomainData[domainSelected]?.Businesses[businessSelected]
                           .Plants.length > 0 &&
-                          DomainData[domainSelected].Businesses[
+                          DomainData[domainSelected]?.Businesses[
                             businessSelected
                           ].Plants?.map((item, index) => {
                             return (

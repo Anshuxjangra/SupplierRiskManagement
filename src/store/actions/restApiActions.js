@@ -763,7 +763,7 @@ export const fetchAllDomains = (request, callback) => {
     try {
       const res = await FetchData({
         methodType: APIMethod.GET,
-        url: "https://ems.unominda.com/api/v1/getdomainbusinessplant",
+        url: ApiConstant.domainsData,
         isReqToken: false,
         isNotMINDaURL: false,
         dispatch: dispatch,

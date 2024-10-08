@@ -10,8 +10,8 @@ const domainSlice = createSlice({
   },
   reducers: {
     setPlantIndices: (state, action) => {
-      const { plantName } = action.payload;
-      const indices = globalFunctions.findPlantIndices(plantName);
+      const { plantName ,domainData } = action.payload;
+      const indices = globalFunctions.findPlantIndices(plantName , domainData);
       if (indices) {
         state.domainIndex = indices.domainIndex;
         state.businessIndex = indices.businessIndex;
