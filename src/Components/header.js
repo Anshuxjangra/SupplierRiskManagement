@@ -167,9 +167,9 @@ const navItems = [
               </>
             </li>
           ))}
-          <li className="filter-icon">
+          {/* <li className="filter-icon">
             <FilterAltIcon />
-          </li>
+          </li> */}
         </ul>
       </div>
 
