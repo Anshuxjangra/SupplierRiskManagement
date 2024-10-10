@@ -9,8 +9,6 @@ import gsap from "gsap";
 import SwiperSlider from "./SwiperSlider";
 import { useDispatch } from "react-redux";
 import { fetchPlants } from "../Store/actions/restApiActions";
-import { Link } from "react-router-dom";
-
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home({
@@ -29,11 +27,25 @@ export default function Home({
     RPA: false,
     APS: false,
   });
+  const [disabled, setDisabled] = useState(false);
   const toggleFlip = (item) => {
+    if (disabled) return;
+    setDisabled(true);
     setFlipStates((prev) => ({
       ...prev,
       [item]: !prev[item],
     }));
+    const targetDiv = `plantCards${item} > *`
+    gsap.from(targetDiv, {
+      opacity: 0,
+      x: -100,
+      delay: 0.5,
+      duration: 0.2,
+      stagger: 0.1,
+    });
+    setTimeout(() => {
+      setDisabled(false);
+    }, 2500);
   };
   const iconsRef = useRef(null);
 
@@ -91,13 +103,21 @@ export default function Home({
 
   //api data fetching work ends
   //animation GSAP work starts
+  // useEffect(() => {
+  //   const animation = gsap.from("#plantCards > *", {
+  //     opacity: 0,
+  //     duration: 0.8,
+  //     stagger: 0.2,
+  //   });
+  //   return () => animation.kill();
+  // }, [flipStates.IOT]);
   useGSAP(() => {
     gsap.from(".comingSoon", {
-      y: -40, 
-      repeat: -1, 
-      yoyo: true, 
-      duration: 1.5, 
-      ease: "bounce.out", 
+      y: -40,
+      repeat: -1,
+      yoyo: true,
+      duration: 1.5,
+      ease: "bounce.out",
     });
     gsap.from("#iot > *", {
       scrollTrigger: {
@@ -309,12 +329,12 @@ export default function Home({
                 <h4 className="headingMine fs-2">IOT</h4>
                 <div className="content">
                   <div
-                    onMouseEnter={
-                      !flipStates.IOT ? () => toggleFlip("IOT") : undefined
-                    }
-                    onMouseLeave={
-                      flipStates.IOT ? () => toggleFlip("IOT") : undefined
-                    }
+                    // onMouseEnter={
+                    //   !flipStates.IOT ? () => toggleFlip("IOT") : undefined
+                    // }
+                    // onMouseLeave={
+                    //   flipStates.IOT ? () => toggleFlip("IOT") : undefined
+                    // }
                     className={`flip-card ${flipStates.IOT ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -325,15 +345,21 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back backDark d-flex justify-content-start align-items-start">
-                    {iotPlants.length>0 ? (
+                    <div
+                      id="plantCards"
+                      className="back backDark d-flex justify-content-start align-items-start"
+                    >
+                      {iotPlants.length > 0 ? (
                         iotPlants?.map((item, index) => {
                           return (
                             <a
                               key={index}
                               href={item.isActive ? item.LinkName : ""}
                               target="_blank"
-                              style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
+                              style={{
+                                fontFamily: "Manrope, sans-serif",
+                                color: "white",
+                              }}
                               rel="noopener noreferrer"
                               className={`${
                                 item.isActive
@@ -350,9 +376,9 @@ export default function Home({
                           className=".h1 comingSoon"
                           style={{
                             color: "rgb(15 10 217 / 12%) 98.91%",
-                            fontSize : "0.8em",
-                            textAlign : "center",
-                            width : "100%"
+                            fontSize: "0.8em",
+                            textAlign: "center",
+                            width: "100%",
                           }}
                         >
                           Coming Soon
@@ -429,12 +455,12 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    onMouseEnter={
-                      !flipStates.MES ? () => toggleFlip("MES") : undefined
-                    }
-                    onMouseLeave={
-                      flipStates.MES ? () => toggleFlip("MES") : undefined
-                    }
+                    // onMouseEnter={
+                    //   !flipStates.MES ? () => toggleFlip("MES") : undefined
+                    // }
+                    // onMouseLeave={
+                    //   flipStates.MES ? () => toggleFlip("MES") : undefined
+                    // }
                     className={`flip-card ${flipStates.MES ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -445,8 +471,11 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back d-flex justify-content-start align-items-start">
-                      {mesPlants.length>0 ? (
+                    <div
+                      id="plantCards"
+                      className="back d-flex justify-content-start align-items-start"
+                    >
+                      {mesPlants.length > 0 ? (
                         mesPlants?.map((item, index) => {
                           return (
                             <a
@@ -470,9 +499,9 @@ export default function Home({
                           className=".h1 comingSoon"
                           style={{
                             color: "rgb(15 10 217 / 12%) 98.91%",
-                            fontSize : "0.8em",
-                            textAlign : "center",
-                            width : "100%"
+                            fontSize: "0.8em",
+                            textAlign: "center",
+                            width: "100%",
                           }}
                         >
                           Coming Soon
@@ -522,12 +551,12 @@ export default function Home({
                 <h4 className="headingMine fs-2">WMS</h4>
                 <div className="content">
                   <div
-                    onMouseEnter={
-                      !flipStates.WMS ? () => toggleFlip("WMS") : undefined
-                    }
-                    onMouseLeave={
-                      flipStates.WMS ? () => toggleFlip("WMS") : undefined
-                    }
+                    // onMouseEnter={
+                    //   !flipStates.WMS ? () => toggleFlip("WMS") : undefined
+                    // }
+                    // onMouseLeave={
+                    //   flipStates.WMS ? () => toggleFlip("WMS") : undefined
+                    // }
                     className={`flip-card ${flipStates.WMS ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -538,15 +567,21 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back backDark d-flex justify-content-start align-items-start">
-                    {wmsPlants.length>0 ? (
+                    <div
+                      id="plantCards"
+                      className="back backDark d-flex justify-content-start align-items-start"
+                    >
+                      {wmsPlants.length > 0 ? (
                         wmsPlants?.map((item, index) => {
                           return (
                             <a
                               key={index}
                               href={item.isActive ? item.LinkName : ""}
                               target="_blank"
-                              style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
+                              style={{
+                                fontFamily: "Manrope, sans-serif",
+                                color: "white",
+                              }}
                               rel="noopener noreferrer"
                               className={`${
                                 item.isActive
@@ -563,9 +598,9 @@ export default function Home({
                           className=".h1 comingSoon"
                           style={{
                             color: "white",
-                            fontSize : "0.8em",
-                            textAlign : "center",
-                            width : "100%"
+                            fontSize: "0.8em",
+                            textAlign: "center",
+                            width: "100%",
                           }}
                         >
                           Coming Soon
@@ -623,12 +658,12 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    onMouseEnter={
-                      !flipStates.EMS ? () => toggleFlip("EMS") : undefined
-                    }
-                    onMouseLeave={
-                      flipStates.EMS ? () => toggleFlip("EMS") : undefined
-                    }
+                    // onMouseEnter={
+                    //   !flipStates.EMS ? () => toggleFlip("EMS") : undefined
+                    // }
+                    // onMouseLeave={
+                    //   flipStates.EMS ? () => toggleFlip("EMS") : undefined
+                    // }
                     className={`flip-card ${flipStates.EMS ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -639,8 +674,8 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back d-flex justify-content-start align-items-start">
-                    {emsPlants.length >0 ? (
+                    <div id="plantCards" className="back d-flex justify-content-start align-items-start">
+                      {emsPlants.length > 0 ? (
                         emsPlants?.map((item, index) => {
                           return (
                             <a
@@ -664,9 +699,9 @@ export default function Home({
                           className=".h1 comingSoon"
                           style={{
                             color: "rgb(15 10 217 / 12%) 98.91%",
-                            fontSize : "0.8em",
-                            textAlign : "center",
-                            width : "100%"
+                            fontSize: "0.8em",
+                            textAlign: "center",
+                            width: "100%",
                           }}
                         >
                           Coming Soon
@@ -716,12 +751,12 @@ export default function Home({
                 <h4 className="headingMine fs-2">RPA</h4>
                 <div className="content">
                   <div
-                    onMouseEnter={
-                      !flipStates.RPA ? () => toggleFlip("RPA") : undefined
-                    }
-                    onMouseLeave={
-                      flipStates.RPA ? () => toggleFlip("RPA") : undefined
-                    }
+                    // onMouseEnter={
+                    //   !flipStates.RPA ? () => toggleFlip("RPA") : undefined
+                    // }
+                    // onMouseLeave={
+                    //   flipStates.RPA ? () => toggleFlip("RPA") : undefined
+                    // }
                     className={`flip-card ${flipStates.RPA ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -732,15 +767,18 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back backDark d-flex justify-content-start align-items-start">
-                    {rpaPlants.length >0 ? (
+                    <div id="plantCards" className="back backDark d-flex justify-content-start align-items-start">
+                      {rpaPlants.length > 0 ? (
                         rpaPlants?.map((item, index) => {
                           return (
                             <a
                               key={index}
                               href={item.isActive ? item.LinkName : ""}
                               target="_blank"
-                              style={{ fontFamily: "Manrope, sans-serif" , color : "white" }}
+                              style={{
+                                fontFamily: "Manrope, sans-serif",
+                                color: "white",
+                              }}
                               rel="noopener noreferrer"
                               className={`${
                                 item.isActive
@@ -757,9 +795,9 @@ export default function Home({
                           className=".h1 comingSoon"
                           style={{
                             color: "white",
-                            fontSize : "0.8em",
-                            textAlign : "center",
-                            width : "100%"
+                            fontSize: "0.8em",
+                            textAlign: "center",
+                            width: "100%",
                           }}
                         >
                           Coming Soon
@@ -817,12 +855,12 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    onMouseEnter={
-                      !flipStates.APS ? () => toggleFlip("APS") : undefined
-                    }
-                    onMouseLeave={
-                      flipStates.APS ? () => toggleFlip("APS") : undefined
-                    }
+                    // onMouseEnter={
+                    //   !flipStates.APS ? () => toggleFlip("APS") : undefined
+                    // }
+                    // onMouseLeave={
+                    //   flipStates.APS ? () => toggleFlip("APS") : undefined
+                    // }
                     className={`flip-card ${flipStates.APS ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -833,8 +871,8 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div className="back d-flex justify-content-start align-items-start">
-                    {apsPlants.length >0 ? (
+                    <div id="plantCards" className="back d-flex justify-content-start align-items-start">
+                      {apsPlants.length > 0 ? (
                         apsPlants?.map((item, index) => {
                           return (
                             <a
@@ -858,9 +896,9 @@ export default function Home({
                           className=".h1 comingSoon"
                           style={{
                             color: "rgb(15 10 217 / 12%) 98.91%",
-                            fontSize : "0.8em",
-                            textAlign : "center",
-                            width : "100%"
+                            fontSize: "0.8em",
+                            textAlign: "center",
+                            width: "100%",
                           }}
                         >
                           Coming Soon
