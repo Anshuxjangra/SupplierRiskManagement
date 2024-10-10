@@ -157,7 +157,7 @@ export default function Domains() {
                     <div className="imageparent">
                       <img
                         style={{ height: "139px" }}
-                        src={ImagesLink[index].small}
+                        src={ImagesLink[index]?.small}
                         alt={item?.DomainName}
                         className="imgTag"
                       />
