@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import ImagePath from "../images/images";
 import "../Style/header.css";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
-import categoryList from "../rawData/categoryList";
 import { useDispatch, useSelector } from "react-redux";
 import {
   setBusinessSelected,
@@ -19,9 +18,7 @@ import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 export default function Header({ onScroll }) {
   const dispatch = useDispatch();
   const domainData = useSelector((state)=>state.restApiState.DomainData)
-  const domain = useSelector((state) => state.domain.domainIndex);
-  const business = useSelector((state) => state.domain.businessIndex);
-  const [activeItem, setActiveItem] = useState("Home");
+  // const [activeItem, setActiveItem] = useState("Home");
   const [expandedItem, setExpandedItem] = useState(null); // State for expanded mobile menu item
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -58,7 +55,7 @@ const navItems = [
 //storing the sperate list in the navItems end
 
   const handleMenuClick = (item) => {
-    setActiveItem(item);
+    // setActiveItem(item);
     onScroll(item);
   };
 

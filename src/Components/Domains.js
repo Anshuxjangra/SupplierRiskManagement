@@ -1,9 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "../Style/Domains.css";
 import ImagePath from "../images/images";
-import DomainData from "../rawData/DomainsData.json";
 import ReviewSlide from "./Reviewslider";
-import Faq from "./Faq";
 import { useDispatch, useSelector } from "react-redux";
 import {
   setBusinessSelected,
