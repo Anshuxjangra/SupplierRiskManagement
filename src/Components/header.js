@@ -45,9 +45,26 @@ domainData.forEach(domain => {
 });
 
 // Create the navItems structure
+const solutionsList = [
+  "Internet Of Things",
+  "Manufacturing Execution System",
+  "Warehouse Management",
+  "Energy Monitoring System",
+  "Robotic Process Automation",
+  "Advanced Planning System",
+
+]
+const idMapping = {
+  "Internet Of Things": "iot",
+  "Manufacturing Execution System": "mes",
+  "Warehouse Management": "wms",
+  "Energy Monitoring System": "ems",
+  "Robotic Process Automation": "rpa",
+  "Advanced Planning System": "aps",
+};
 const navItems = [
   { title: "Home", list: [] },
-  { title: "Solution", list: [] },
+  { title: "Solution", list: solutionsList },
   { title: "Domain", list: categoryList.domainNames },
   { title: "Business", list: categoryList.businessNames },
   { title: "Plant", list: categoryList.plantNames },
@@ -60,6 +77,16 @@ const navItems = [
   };
 
   const handleNavButtonClick = (item, i) => {
+    if (i===1){
+      const id = idMapping[item];
+    const targetElement = document.getElementById(id);
+    if (targetElement) {
+      targetElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start', // Adjusts the position in the viewport
+      });
+    }
+    }
     if (i === 2) {
       let index = globalFunctions.findDomainIndex(item,domainData);
       dispatch(setDomainSelected(index));
