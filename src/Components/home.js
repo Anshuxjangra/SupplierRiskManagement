@@ -35,7 +35,7 @@ export default function Home({
       ...prev,
       [item]: !prev[item],
     }));
-    const targetDiv = `plantCards${item} > *`
+    const targetDiv = `#plantCards${item} > *`
     gsap.from(targetDiv, {
       opacity: 0,
       x: -100,
@@ -346,7 +346,7 @@ export default function Home({
                       />
                     </div>
                     <div
-                      id="plantCards"
+                      id="plantCardsIOT"
                       className="back backDark d-flex justify-content-start align-items-start"
                     >
                       {iotPlants.length > 0 ? (
@@ -472,7 +472,7 @@ export default function Home({
                       />
                     </div>
                     <div
-                      id="plantCards"
+                      id="plantCardsMES"
                       className="back d-flex justify-content-start align-items-start"
                     >
                       {mesPlants.length > 0 ? (
@@ -568,7 +568,7 @@ export default function Home({
                       />
                     </div>
                     <div
-                      id="plantCards"
+                      id="plantCardsWMS"
                       className="back backDark d-flex justify-content-start align-items-start"
                     >
                       {wmsPlants.length > 0 ? (
@@ -674,7 +674,7 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div id="plantCards" className="back d-flex justify-content-start align-items-start">
+                    <div id="plantCardsEMS" className="back d-flex justify-content-start align-items-start">
                       {emsPlants.length > 0 ? (
                         emsPlants?.map((item, index) => {
                           return (
@@ -767,7 +767,7 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div id="plantCards" className="back backDark d-flex justify-content-start align-items-start">
+                    <div id="plantCardsRPA" className="back backDark d-flex justify-content-start align-items-start">
                       {rpaPlants.length > 0 ? (
                         rpaPlants?.map((item, index) => {
                           return (
@@ -871,7 +871,7 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div id="plantCards" className="back d-flex justify-content-start align-items-start">
+                    <div id="plantCardsAPS" className="back d-flex justify-content-start align-items-start">
                       {apsPlants.length > 0 ? (
                         apsPlants?.map((item, index) => {
                           return (
