@@ -211,3 +211,10 @@ button {
   border-radius: 100%;
   padding: 0.8em;
 }
+
+/* button zoom effect on hover of the card */
+.buttonScale {
+  transform: scale(1.2);
+  transition: transform 0.3s ease;
+}
+

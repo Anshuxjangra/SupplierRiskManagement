@@ -35,7 +35,7 @@ export default function Home({
       ...prev,
       [item]: !prev[item],
     }));
-    const targetDiv = `#plantCards${item} > *`
+    const targetDiv = `#plantCards${item} > *`;
     gsap.from(targetDiv, {
       opacity: 0,
       x: -100,
@@ -261,7 +261,7 @@ export default function Home({
       // text: 'Aftermarket Systems Domain',
     },
   ];
-
+  console.log("url", document.querySelectorAll(".learnMore")[0]);
   return (
     <div>
       <div className="text-center">
@@ -325,7 +325,19 @@ export default function Home({
           </div>
           <div className="col-md-6 p-0">
             <section className="RightSection">
-              <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
+              <div
+                onMouseEnter={() =>
+                  document
+                    .querySelectorAll(".learnMore")[0]
+                    .classList.add("buttonScale")
+                }
+                onMouseLeave={() =>
+                  document
+                    .querySelectorAll(".learnMore")[0]
+                    .classList.remove("buttonScale")
+                }
+                className="d-flex flex-column align-items-center p-3 darkCardBorder"
+              >
                 <h4 className="headingMine fs-2">IOT</h4>
                 <div className="content">
                   <div
@@ -449,7 +461,19 @@ export default function Home({
               style={{ backgroundColor: "white" }}
               className="RightSection"
             >
-              <div className="d-flex flex-column align-items-center p-3 lightCardBorder">
+              <div
+                onMouseEnter={() =>
+                  document
+                    .querySelectorAll(".lightLearnMore")[0]
+                    .classList.add("buttonScale")
+                }
+                onMouseLeave={() =>
+                  document
+                    .querySelectorAll(".lightLearnMore")[0]
+                    .classList.remove("buttonScale")
+                }
+                className="d-flex flex-column align-items-center p-3 lightCardBorder"
+              >
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
                   MES
                 </h4>
@@ -547,7 +571,19 @@ export default function Home({
           </div>
           <div className="col-md-6 p-0">
             <div className="RightSection">
-              <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
+              <div
+                onMouseEnter={() =>
+                  document
+                    .querySelectorAll(".learnMore")[1]
+                    .classList.add("buttonScale")
+                }
+                onMouseLeave={() =>
+                  document
+                    .querySelectorAll(".learnMore")[1]
+                    .classList.remove("buttonScale")
+                }
+                className="d-flex flex-column align-items-center p-3 darkCardBorder"
+              >
                 <h4 className="headingMine fs-2">WMS</h4>
                 <div className="content">
                   <div
@@ -652,7 +688,20 @@ export default function Home({
           </div>
           <div className="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
-              <div className="d-flex flex-column align-items-center p-3 lightCardBorder">
+              <div
+                onMouseEnter={() =>
+                  document
+                    .querySelectorAll(".lightLearnMore")[1]
+                    .classList.add("buttonScale")
+                }
+                onMouseLeave={() =>
+                  document
+                    .querySelectorAll(".lightLearnMore")[1]
+                    .classList.remove("buttonScale")
+                }
+                classNa
+                className="d-flex flex-column align-items-center p-3 lightCardBorder"
+              >
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
                   EMS
                 </h4>
@@ -674,7 +723,10 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div id="plantCardsEMS" className="back d-flex justify-content-start align-items-start">
+                    <div
+                      id="plantCardsEMS"
+                      className="back d-flex justify-content-start align-items-start"
+                    >
                       {emsPlants.length > 0 ? (
                         emsPlants?.map((item, index) => {
                           return (
@@ -747,7 +799,19 @@ export default function Home({
           </div>
           <div className="col-md-6 p-0">
             <div id="rpa2" className="RightSection">
-              <div className="d-flex flex-column align-items-center p-3 darkCardBorder">
+              <div
+                onMouseEnter={() =>
+                  document
+                    .querySelectorAll(".learnMore")[2]
+                    .classList.add("buttonScale")
+                }
+                onMouseLeave={() =>
+                  document
+                    .querySelectorAll(".learnMore")[2]
+                    .classList.remove("buttonScale")
+                }
+                className="d-flex flex-column align-items-center p-3 darkCardBorder"
+              >
                 <h4 className="headingMine fs-2">RPA</h4>
                 <div className="content">
                   <div
@@ -767,7 +831,10 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div id="plantCardsRPA" className="back backDark d-flex justify-content-start align-items-start">
+                    <div
+                      id="plantCardsRPA"
+                      className="back backDark d-flex justify-content-start align-items-start"
+                    >
                       {rpaPlants.length > 0 ? (
                         rpaPlants?.map((item, index) => {
                           return (
@@ -849,7 +916,20 @@ export default function Home({
           </div>
           <div className="col-md-6 p-0">
             <div style={{ backgroundColor: "white" }} className="RightSection">
-              <div className="d-flex flex-column align-items-center p-3 lightCardBorder">
+              <div
+                onMouseEnter={() =>
+                  document
+                    .querySelectorAll(".lightLearnMore")[2]
+                    .classList.add("buttonScale")
+                }
+                onMouseLeave={() =>
+                  document
+                    .querySelectorAll(".lightLearnMore")[2]
+                    .classList.remove("buttonScale")
+                }
+                classNa
+                className="d-flex flex-column align-items-center p-3 lightCardBorder"
+              >
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
                   APS
                 </h4>
@@ -871,7 +951,10 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div id="plantCardsAPS" className="back d-flex justify-content-start align-items-start">
+                    <div
+                      id="plantCardsAPS"
+                      className="back d-flex justify-content-start align-items-start"
+                    >
                       {apsPlants.length > 0 ? (
                         apsPlants?.map((item, index) => {
                           return (
