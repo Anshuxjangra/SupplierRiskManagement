@@ -187,6 +187,9 @@ button {
   z-index: 999;
   border-radius: 14px;
   width: 70%;
+  min-height: 2.5em;
+  background-clip: padding-box;
+
 }
 
 .inProgressButton::before {
@@ -204,24 +207,27 @@ button {
   position: relative; /* For positioning */
   background: linear-gradient(
     210deg,
-    #08ffb8 20.72%,
+    #02c58e 20.72%,
     #30f47e 51.46%,
     #77bc08 86.6%
   );
   z-index: 999;
   border-radius: 14px;
   width: 70%;
+  background-clip: padding-box;
+  min-height: 2.5em;
 }
 
 .inProgressButtonLight::before {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
-  right: 2px;
-  bottom: 2px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 2px;
   background: linear-gradient(135deg, #f1f8e9, #e1f5fe);
-  border-radius: 14px; /* Match button's border radius */
+  border-radius: inherit; /* Match button's border radius */
   z-index: -1; /* Send behind the button text */
 }
 
