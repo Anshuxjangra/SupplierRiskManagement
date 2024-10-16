@@ -30,7 +30,7 @@ function App() {
       case "Plant":
         domainRef.current.scrollIntoView({ behavior: "smooth" });
         break;
-      case "Bussiness":
+      case "Business":
         domainRef.current.scrollIntoView({ behavior: "smooth" });
         break;
       default:
