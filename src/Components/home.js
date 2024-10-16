@@ -28,6 +28,12 @@ export default function Home({
     APS: false,
   });
   const [disabled, setDisabled] = useState(false);
+  const hoverToggleFlip = (item) =>{
+    setFlipStates((prev) => ({
+      ...prev,
+      [item]: !prev[item],
+    }));
+  }
   const toggleFlip = (item) => {
     if (disabled) return;
     setDisabled(true);
@@ -341,12 +347,12 @@ export default function Home({
                 <h4 className="headingMine fs-2">IOT</h4>
                 <div className="content">
                   <div
-                    // onMouseEnter={
-                    //   !flipStates.IOT ? () => toggleFlip("IOT") : undefined
-                    // }
-                    // onMouseLeave={
-                    //   flipStates.IOT ? () => toggleFlip("IOT") : undefined
-                    // }
+                    onMouseEnter={
+                      !flipStates.IOT ? () => hoverToggleFlip("IOT") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.IOT ? () => hoverToggleFlip("IOT") : undefined
+                    }
                     className={`flip-card ${flipStates.IOT ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -476,12 +482,12 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    // onMouseEnter={
-                    //   !flipStates.MES ? () => toggleFlip("MES") : undefined
-                    // }
-                    // onMouseLeave={
-                    //   flipStates.MES ? () => toggleFlip("MES") : undefined
-                    // }
+                    onMouseEnter={
+                      !flipStates.MES ? () => hoverToggleFlip("MES") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.MES ? () => hoverToggleFlip("MES") : undefined
+                    }
                     className={`flip-card ${flipStates.MES ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -581,12 +587,12 @@ export default function Home({
                 <h4 className="headingMine fs-2">WMS</h4>
                 <div className="content">
                   <div
-                    // onMouseEnter={
-                    //   !flipStates.WMS ? () => toggleFlip("WMS") : undefined
-                    // }
-                    // onMouseLeave={
-                    //   flipStates.WMS ? () => toggleFlip("WMS") : undefined
-                    // }
+                    onMouseEnter={
+                      !flipStates.WMS ? () => hoverToggleFlip("WMS") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.WMS ? () => hoverToggleFlip("WMS") : undefined
+                    }
                     className={`flip-card ${flipStates.WMS ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -698,12 +704,12 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    // onMouseEnter={
-                    //   !flipStates.EMS ? () => toggleFlip("EMS") : undefined
-                    // }
-                    // onMouseLeave={
-                    //   flipStates.EMS ? () => toggleFlip("EMS") : undefined
-                    // }
+                    onMouseEnter={
+                      !flipStates.EMS ? () =>hoverToggleFlip("EMS") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.EMS ? () =>hoverToggleFlip("EMS") : undefined
+                    }
                     className={`flip-card ${flipStates.EMS ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -803,12 +809,12 @@ export default function Home({
                 <h4 className="headingMine fs-2">RPA</h4>
                 <div className="content">
                   <div
-                    // onMouseEnter={
-                    //   !flipStates.RPA ? () => toggleFlip("RPA") : undefined
-                    // }
-                    // onMouseLeave={
-                    //   flipStates.RPA ? () => toggleFlip("RPA") : undefined
-                    // }
+                    onMouseEnter={
+                      !flipStates.RPA ? () => hoverToggleFlip("RPA") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.RPA ? () => hoverToggleFlip("RPA") : undefined
+                    }
                     className={`flip-card ${flipStates.RPA ? "flipped" : ""}`}
                   >
                     <div className="front">
@@ -920,12 +926,12 @@ export default function Home({
                 </h4>
                 <div className="content">
                   <div
-                    // onMouseEnter={
-                    //   !flipStates.APS ? () => toggleFlip("APS") : undefined
-                    // }
-                    // onMouseLeave={
-                    //   flipStates.APS ? () => toggleFlip("APS") : undefined
-                    // }
+                    onMouseEnter={
+                      !flipStates.APS ? () => hoverToggleFlip("APS") : undefined
+                    }
+                    onMouseLeave={
+                      flipStates.APS ? () => hoverToggleFlip("APS") : undefined
+                    }
                     className={`flip-card ${flipStates.APS ? "flipped" : ""}`}
                   >
                     <div className="front">
