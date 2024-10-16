@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import ImagePath from "../images/images";
 import "../Style/header.css";
-import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import { useDispatch, useSelector } from "react-redux";
 import {
   setBusinessSelected,
@@ -194,9 +193,7 @@ const navItems = [
               </>
             </li>
           ))}
-          {/* <li className="filter-icon">
-            <FilterAltIcon />
-          </li> */}
+     
         </ul>
       </div>
 
