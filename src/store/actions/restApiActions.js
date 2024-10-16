@@ -1,6 +1,6 @@
 import axios from "axios";
 // import BuildProperties from "../../BuildProperties";
-import ApiConstant from "../../constants/ApiConstant"
+import ApiConstant from "../../constants/ApiConstant";
 
 import Strings from "../../constants/Strings";
 import CASHeUtils from "../../utilities/CASHeUtils";
@@ -693,10 +693,10 @@ const FetchData = async ({
 //api calling
 export const setIsLoading = (flag) => {
   return {
-    type: 'SET_IS_LOADING',
-    isLoading: flag
-  }
-}
+    type: "SET_IS_LOADING",
+    isLoading: flag,
+  };
+};
 //get call
 // export const fetchAllDomains = () => {
 //   return async (dispatch) => {
@@ -773,14 +773,20 @@ export const fetchAllDomains = (request, callback) => {
 
       if (res) {
         dispatch(setIsLoading(false));
+        //swapping the first two objects in the res work starts
+        let res1 = res;
+        let temp = res1[1];
+        res1[1] = res1[0];
+        res1[0] = temp;
+        //swapping the first two objects in the res work ends
         dispatch({
           type: ReduxValues.RestApiActions.SET_ALL_DOMAINS,
-          payload: res,
+          payload: res1,
         });
 
         // Store the accessToken in localStorage
-        // localStorage.setItem("token", res.accessToken); 
-        
+        // localStorage.setItem("token", res.accessToken);
+
         // Call the callback with the successful response
         if (callback) {
           callback(res);
@@ -793,14 +799,14 @@ export const fetchAllDomains = (request, callback) => {
           errorText: "Something went wrong!",
           ...res,
         };
-        
+
         // Call the callback with the error response
         if (callback) {
           callback(errorResponse);
         }
       }
     } catch (error) {
-        // dispatch(setIsLoading(false));      
+      // dispatch(setIsLoading(false));
       // Call the callback with an error object
       if (callback) {
         callback({
@@ -831,8 +837,8 @@ export const fetchPlants = (request, callback) => {
         // });
 
         // Store the accessToken in localStorage
-        // localStorage.setItem("token", res.accessToken); 
-        
+        // localStorage.setItem("token", res.accessToken);
+
         // Call the callback with the successful response
         if (callback) {
           callback(res);
@@ -845,14 +851,14 @@ export const fetchPlants = (request, callback) => {
           errorText: "Something went wrong!",
           ...res,
         };
-        
+
         // Call the callback with the error response
         if (callback) {
           callback(errorResponse);
         }
       }
     } catch (error) {
-        // dispatch(setIsLoading(false));      
+      // dispatch(setIsLoading(false));
       // Call the callback with an error object
       if (callback) {
         callback({
