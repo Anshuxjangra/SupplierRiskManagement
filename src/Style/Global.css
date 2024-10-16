@@ -145,7 +145,11 @@ body {
   padding: 0.2em;
 }
 .backDark {
-  background: linear-gradient(181.35deg, rgb(3 18 42 / 94%) 1.15%, rgb(36 36 34 / 0%) 98.91%);
+  background: linear-gradient(
+    181.35deg,
+    rgb(3 18 42 / 94%) 1.15%,
+    rgb(36 36 34 / 0%) 98.91%
+  );
 }
 
 /* Flipping effects */
@@ -173,24 +177,77 @@ button {
 
 /* Gradient border styles for in-progress button */
 .inProgressButton {
-  border: 2px solid transparent;
-  border-image:  linear-gradient(210deg, #08FFB8 20.72%, #30F47E 51.46%, #77BC08 86.6%)1; /* Gradient border */
-  font-weight: 600;
-  border-radius: 200px;
+  position: relative; /* For positioning */
+  background: linear-gradient(
+    210deg,
+    #08ffb8 20.72%,
+    #30f47e 51.46%,
+    #77bc08 86.6%
+  );
+  z-index: 999;
+  border-radius: 14px;
   width: 70%;
 }
 
-/* .inProgressButton:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 0 3px transparent, 0 0 0 6px rgba(8, 255, 184, 0.5);
-} */
+.inProgressButton::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background-color: rgba(3, 18, 42, 0.94);
+  border-radius: 14px; /* Match button's border radius */
+  z-index: -1; /* Send behind the button text */
+}
+.inProgressButtonLight {
+  position: relative; /* For positioning */
+  background: linear-gradient(
+    210deg,
+    #08ffb8 20.72%,
+    #30f47e 51.46%,
+    #77bc08 86.6%
+  );
+  z-index: 999;
+  border-radius: 14px;
+  width: 70%;
+}
 
-/* Gradient border styles for complete button */
+.inProgressButtonLight::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: linear-gradient(135deg, #f1f8e9, #e1f5fe);
+  border-radius: 14px; /* Match button's border radius */
+  z-index: -1; /* Send behind the button text */
+}
+
 .completeButton {
-  border-image: linear-gradient(45deg, #f5ed47 14.64%, #80f5e8 85.36%) 1; /* Gradient border */
-  border-width: 5px; /* Set the desired border width */
-  font-weight: 600;
-  border-radius: 2px;
+  position: relative; /* For positioning */
+  overflow: hidden; /* Hide overflow for rounded corners */
+  background: linear-gradient(
+    210deg,
+    #08ffb8 20.72%,
+    #30f47e 51.46%,
+    #77bc08 86.6%
+  );
+  z-index: 999;
+  border-radius: 14px;
+}
+
+.completeButton::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: blue;
+  border-radius: 12px; /* Match button's border radius */
+  z-index: -1; /* Send behind the button text */
 }
 
 .completeButton:hover {
@@ -221,9 +278,9 @@ button {
 }
 @keyframes scaleAnimation {
   0% {
-      transform: scale(1); /* Original size */
+    transform: scale(1); /* Original size */
   }
   100% {
-      transform: scale(1.2); /* Scaled up */
+    transform: scale(1.2); /* Scaled up */
   }
 }

@@ -510,7 +510,7 @@ export default function Home({
                               rel="noopener noreferrer"
                               className={`${
                                 item.isActive
-                                  ? "inProgressButton"
+                                  ? "inProgressButtonLight"
                                   : "completeButton"
                               } btn`}
                             >
@@ -732,7 +732,7 @@ export default function Home({
                               rel="noopener noreferrer"
                               className={`${
                                 item.isActive
-                                  ? "inProgressButton"
+                                  ? "inProgressButtonLight"
                                   : "completeButton"
                               } btn`}
                             >
@@ -954,7 +954,7 @@ export default function Home({
                               rel="noopener noreferrer"
                               className={`${
                                 item.isActive
-                                  ? "inProgressButton"
+                                  ? "inProgressButtonLight"
                                   : "completeButton"
                               } btn`}
                             >
