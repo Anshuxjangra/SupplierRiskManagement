@@ -1,9 +1,18 @@
-import React, { useRef } from "react"; // Import React (if you're using older versions of React or not using JSX transforms)
+import React, { useEffect, useRef } from "react"; // Import React (if you're using older versions of React or not using JSX transforms)
 import "./App.css";
 import Header from "./Components/header"; // Ensure the component file is named Header.js
 import Home from "./Components/home"; // Ensure the component file is named Home.js
 
 function App() {
+  //check for authentication
+  useEffect(()=>{
+    const auth = localStorage.getItem('token');
+    if (auth){
+      //login
+    }else{
+      // log out page
+    }
+  })
   //scrolling to selected category work starts
   const solutionsRef = useRef(null);
   const domainRef = useRef(null);
