@@ -140,7 +140,7 @@ body {
   padding: 0.2em;
 }
 .backDark {
-  background:linear-gradient(181.35deg, rgb(5 29 66 / 94%) 1.15%, rgb(36 36 34 / 0%) 98.91%);
+  background: linear-gradient(181.35deg, rgb(3 18 42 / 94%) 1.15%, rgb(36 36 34 / 0%) 98.91%);
 }
 
 /* Flipping effects */
@@ -169,7 +169,7 @@ button {
 /* Gradient border styles for in-progress button */
 .inProgressButton {
   border-image: linear-gradient(210deg, #08ffb8 13.4%, #5799f7 86.6%) 1; /* Gradient border */
-  border-width: 5px; /* Set the desired border width */
+  border-width: 3.4px; /* Set the desired border width */
   font-weight: 600;
   border-radius: 2px;
 }
