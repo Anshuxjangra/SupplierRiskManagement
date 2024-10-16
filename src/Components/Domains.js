@@ -13,16 +13,16 @@ import { useGSAP } from "@gsap/react";
 import { fetchAllDomains } from "../Store/actions/restApiActions";
 import { Flip } from "gsap/all";
 gsap.registerPlugin(ScrollTrigger);
-gsap.registerPlugin(Flip) 
+gsap.registerPlugin(Flip);
 export default function Domains() {
   const dispatch = useDispatch();
 
   //fetching the domainsData starts
-  useEffect(()=>{
-    dispatch(fetchAllDomains())
-  },[dispatch])
+  useEffect(() => {
+    dispatch(fetchAllDomains());
+  }, [dispatch]);
   //fetching the domainsData ends
-  const DomainData = useSelector((state)=> state.restApiState.DomainData)
+  const DomainData = useSelector((state) => state.restApiState.DomainData);
   // gsap animation work starts
   useGSAP(() => {
     // const state = Flip.getState(businessSelectedRef.current);
@@ -120,11 +120,11 @@ export default function Domains() {
       });
       gsap.from(businessSelectedRef.current, {
         opacity: 0,
-        delay : 0.5,
+        delay: 0.5,
         y: -50, // Start slightly below
         duration: 1.2,
         ease: "power1.out",
-        rotateX : "180deg"
+        rotateX: "180deg",
       });
     }
   }, [businessSelected, plantSelected]);
@@ -182,9 +182,9 @@ export default function Domains() {
                   {/* showing business work starts */}
                   <div ref={domainSelectedRef} className="ButtonGroupControl">
                     {DomainData[domainSelected]?.Businesses.length > 0 &&
-                      DomainData[domainSelected]?.Businesses.some(
-                        (item) => item.BusinessName && item.Plants.length > 0
-                      ) &&
+                    DomainData[domainSelected]?.Businesses.some(
+                      (item) => item.BusinessName && item.Plants.length > 0
+                    ) ? (
                       DomainData[domainSelected]?.Businesses.map(
                         (item, index) => {
                           const isBusinessValid =
@@ -208,7 +208,10 @@ export default function Domains() {
                             )
                           );
                         }
-                      )}
+                      )
+                    ) : (
+                      <button className="ps-4 comingSoon disabled">Coming Soon</button>
+                    )}
                   </div>
                   {/* showing business work ends */}
                   {/* showing plants work starts */}
@@ -216,8 +219,9 @@ export default function Domains() {
                     <div ref={businessSelectedRef}>
                       <h5 className="subHeadingDomain">Plants</h5>
                       <div className="ButtonGroupControl">
-                        {DomainData[domainSelected]?.Businesses[businessSelected]
-                          .Plants.length > 0 &&
+                        {DomainData[domainSelected]?.Businesses[
+                          businessSelected
+                        ].Plants.length > 0 &&
                           DomainData[domainSelected]?.Businesses[
                             businessSelected
                           ].Plants?.map((item, index) => {

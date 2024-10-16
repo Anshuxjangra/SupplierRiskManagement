@@ -3,7 +3,7 @@ import globalFunctions from '../../functions/globalFunctions';
 const domainSlice = createSlice({
   name: 'domain',
   initialState: {
-    domainIndex: 0,
+    domainIndex: 1,
     businessIndex: null,
     // plant index is used to trigger useEffect scroll when businesInd and domainInd remains same
     plantIndex : null

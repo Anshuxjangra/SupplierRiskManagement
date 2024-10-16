@@ -108,7 +108,7 @@
 }
 .disabled {
   cursor: not-allowed; /* Change cursor to indicate it's not clickable */
-  color: #a0a0a0; /* Change text color to a lighter shade */
+  color: #706f6f; /* Change text color to a lighter shade */
   background-color: #f5f5f5; /* Light background color for disabled state */
   border: 1px solid #a0a0a0; /* Border matches the text color */
   border-radius: 8px; /* Same border radius */
@@ -142,5 +142,18 @@
   .Box {
     margin: 1rem 2rem;
     /* gap: 5rem; */
+  }
+}
+/* coming soon text animation */
+.comingSoon {
+  display: inline-block; /* Ensure the element can be scaled properly */
+  animation: scaleAnimation 0.6s infinite alternate; /* Use animation */
+}
+@keyframes scaleAnimation {
+  0% {
+      transform: scale(1); 
+  }
+  100% {
+      transform: scale(1.2); /* Scaled up */
   }
 }
