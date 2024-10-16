@@ -28,12 +28,12 @@ export default function Home({
     APS: false,
   });
   const [disabled, setDisabled] = useState(false);
-  const hoverToggleFlip = (item) =>{
+  const hoverToggleFlip = (item) => {
     setFlipStates((prev) => ({
       ...prev,
       [item]: !prev[item],
     }));
-  }
+  };
   const toggleFlip = (item) => {
     if (disabled) return;
     setDisabled(true);
@@ -696,7 +696,6 @@ export default function Home({
                     .querySelectorAll(".lightLearnMore")[1]
                     .classList.remove("buttonScale")
                 }
-                classNa
                 className="d-flex flex-column align-items-center p-3 lightCardBorder"
               >
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
@@ -705,10 +704,10 @@ export default function Home({
                 <div className="content">
                   <div
                     onMouseEnter={
-                      !flipStates.EMS ? () =>hoverToggleFlip("EMS") : undefined
+                      !flipStates.EMS ? () => hoverToggleFlip("EMS") : undefined
                     }
                     onMouseLeave={
-                      flipStates.EMS ? () =>hoverToggleFlip("EMS") : undefined
+                      flipStates.EMS ? () => hoverToggleFlip("EMS") : undefined
                     }
                     className={`flip-card ${flipStates.EMS ? "flipped" : ""}`}
                   >
@@ -918,7 +917,6 @@ export default function Home({
                     .querySelectorAll(".lightLearnMore")[2]
                     .classList.remove("buttonScale")
                 }
-                classNa
                 className="d-flex flex-column align-items-center p-3 lightCardBorder"
               >
                 <h4 style={{ color: "black" }} className="headingMine fs-2">
