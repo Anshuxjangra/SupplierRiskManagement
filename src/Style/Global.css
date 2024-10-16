@@ -118,9 +118,10 @@ body {
   font-size: 60px;
   border-radius: 5px;
   backface-visibility: hidden;
-  flex-wrap: wrap;
+  /* flex-wrap: wrap; */
   max-height: 385px;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .back {
@@ -168,16 +169,16 @@ button {
 
 /* Gradient border styles for in-progress button */
 .inProgressButton {
-  border-image: linear-gradient(210deg, #08ffb8 13.4%, #5799f7 86.6%) 1; /* Gradient border */
-  border-width: 3.4px; /* Set the desired border width */
+  border: 2px solid transparent;
+  border-image:  linear-gradient(210deg, #08FFB8 20.72%, #30F47E 51.46%, #77BC08 86.6%)1; /* Gradient border */
   font-weight: 600;
-  border-radius: 2px;
+  border-radius: 200px;
 }
 
-.inProgressButton:hover {
+/* .inProgressButton:hover {
   transform: scale(1.05);
-  box-shadow: 0 0 0 3px transparent, 0 0 0 6px rgba(8, 255, 184, 0.5); /* Adjust shadow for hover effect */
-}
+  box-shadow: 0 0 0 3px transparent, 0 0 0 6px rgba(8, 255, 184, 0.5);
+} */
 
 /* Gradient border styles for complete button */
 .completeButton {

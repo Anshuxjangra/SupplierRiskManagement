@@ -359,7 +359,7 @@ export default function Home({
                     </div>
                     <div
                       id="plantCardsIOT"
-                      className="back backDark d-flex justify-content-start align-items-start"
+                      className="back backDark d-flex flex-column pt-5 px-5 justify-content-center"
                     >
                       {iotPlants.length > 0 ? (
                         iotPlants?.map((item, index) => {
