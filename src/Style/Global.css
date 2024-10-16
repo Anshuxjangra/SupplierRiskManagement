@@ -122,6 +122,10 @@ body {
   max-height: 385px;
   overflow-y: auto;
   overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
 }
 
 .back {
@@ -173,6 +177,7 @@ button {
   border-image:  linear-gradient(210deg, #08FFB8 20.72%, #30F47E 51.46%, #77BC08 86.6%)1; /* Gradient border */
   font-weight: 600;
   border-radius: 200px;
+  width: 70%;
 }
 
 /* .inProgressButton:hover {

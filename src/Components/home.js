@@ -357,10 +357,7 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div
-                      id="plantCardsIOT"
-                      className="back backDark d-flex flex-column pt-5 px-5 justify-content-center"
-                    >
+                    <div id="plantCardsIOT" className="back backDark">
                       {iotPlants.length > 0 ? (
                         iotPlants?.map((item, index) => {
                           return (
@@ -495,10 +492,7 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div
-                      id="plantCardsMES"
-                      className="back d-flex justify-content-start align-items-start"
-                    >
+                    <div id="plantCardsMES" className="back">
                       {mesPlants.length > 0 ? (
                         mesPlants?.map((item, index) => {
                           return (
@@ -519,7 +513,7 @@ export default function Home({
                           );
                         })
                       ) : (
-                        <div
+                        <p
                           className=".h1 comingSoon"
                           style={{
                             color: "rgb(15 10 217 / 12%) 98.91%",
@@ -529,7 +523,7 @@ export default function Home({
                           }}
                         >
                           Coming Soon
-                        </div>
+                        </p>
                       )}
                     </div>
                   </div>
@@ -603,10 +597,7 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div
-                      id="plantCardsWMS"
-                      className="back backDark d-flex justify-content-start align-items-start"
-                    >
+                    <div id="plantCardsWMS" className="back backDark">
                       {wmsPlants.length > 0 ? (
                         wmsPlants?.map((item, index) => {
                           return (
@@ -723,10 +714,7 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div
-                      id="plantCardsEMS"
-                      className="back d-flex justify-content-start align-items-start"
-                    >
+                    <div id="plantCardsEMS" className="back">
                       {emsPlants.length > 0 ? (
                         emsPlants?.map((item, index) => {
                           return (
@@ -831,10 +819,7 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div
-                      id="plantCardsRPA"
-                      className="back backDark d-flex justify-content-start align-items-start"
-                    >
+                    <div id="plantCardsRPA" className="back backDark">
                       {rpaPlants.length > 0 ? (
                         rpaPlants?.map((item, index) => {
                           return (
@@ -951,10 +936,7 @@ export default function Home({
                         className="front"
                       />
                     </div>
-                    <div
-                      id="plantCardsAPS"
-                      className="back d-flex justify-content-start align-items-start"
-                    >
+                    <div id="plantCardsAPS" className="back">
                       {apsPlants.length > 0 ? (
                         apsPlants?.map((item, index) => {
                           return (
