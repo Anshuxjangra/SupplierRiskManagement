@@ -2,17 +2,17 @@ import React, { useEffect, useRef } from "react"; // Import React (if you're usi
 import "./App.css";
 import Header from "./Components/header"; // Ensure the component file is named Header.js
 import Home from "./Components/home"; // Ensure the component file is named Home.js
-
+import { BrowserRouter as Router, Routes, Route} from "react-router-dom";
 function App() {
   //check for authentication
-  useEffect(()=>{
-    const auth = localStorage.getItem('token');
-    if (auth){
+  useEffect(() => {
+    const auth = localStorage.getItem("token");
+    if (auth) {
       //login
-    }else{
+    } else {
       // log out page
     }
-  })
+  });
   //scrolling to selected category work starts
   const solutionsRef = useRef(null);
   const domainRef = useRef(null);
@@ -41,13 +41,22 @@ function App() {
 
   return (
     <div>
-      <Header onScroll={scrollToSection} />
-      <Home
-        solutionsRef={solutionsRef}
-        domainRef={domainRef}
-        plantRef={plantRef}
-        businessRef={businessRef}
-      />
+      <Router>
+        <Header onScroll={scrollToSection} />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                solutionsRef={solutionsRef}
+                domainRef={domainRef}
+                plantRef={plantRef}
+                businessRef={businessRef}
+              />
+            }
+          />
+        </Routes>
+      </Router>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import gsap from "gsap";
 import SwiperSlider from "./SwiperSlider";
 import { useDispatch } from "react-redux";
 import { fetchPlants } from "../Store/actions/restApiActions";
+import { useLocation } from "react-router-dom";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home({
@@ -17,6 +18,13 @@ export default function Home({
   plantRef,
   businessRef,
 }) {
+  //getting the query param for token and storing in local storay work starts
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const token = queryParams.get("token");
+  console.log("token", token);
+  localStorage.setItem('token',token);
+  //getting the query param for token and storing in local storay work ends
   const dispatch = useDispatch();
   //flip animation onClick work
   const [flipStates, setFlipStates] = useState({
