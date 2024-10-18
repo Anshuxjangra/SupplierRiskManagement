@@ -119,6 +119,7 @@
 }
 .disabledAnchor {
   cursor: not-allowed;
+  pointer-events: none;
 }
 .domainRightImage {
   /* position: absolute;

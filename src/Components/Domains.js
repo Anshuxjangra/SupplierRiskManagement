@@ -230,21 +230,17 @@ export default function Domains() {
                             return (
                               <a
                                 key={index}
-                                href={item.IsActive? item.LinkName : ""}
+                                href={item.IsActive ? item.LinkName : ""}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={`${
-                                  item.IsActive
-                                    ? ""
-                                    : "disabledAnchor"
+                                  item.IsActive ? "" : "disabledAnchor"
                                 }`}
                               >
                                 <button
                                   key={index}
                                   className={`btnDesignMine ${
-                                    item.IsActive
-                                      ? ""
-                                      : "disabled"
+                                    item.IsActive ? "" : "disabled"
                                   }`}
                                 >
                                   {item.PlantName}

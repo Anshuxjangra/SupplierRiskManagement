@@ -242,7 +242,7 @@ button {
   );
   z-index: 999;
   border-radius: 14px;
-  /* pointer-events: none; */
+  pointer-events: none;
   cursor: not-allowed;
 }
 
