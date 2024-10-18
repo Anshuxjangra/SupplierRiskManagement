@@ -1,6 +1,7 @@
 import React from 'react';
 import Slider from 'react-slick';
 import ImagePath from "../images/images"; // Ensure this path correctly points to your images
+import Footer from './Footer';
 
 // Sample review data with corresponding images
 const slides = [
@@ -56,6 +57,9 @@ const ReviewSlide = () => {
         ))}
       </Slider>
       </div>
+      <>
+      <Footer/>
+      </>
     </div>
   );
 };

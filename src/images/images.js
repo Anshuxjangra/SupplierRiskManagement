@@ -1,4 +1,5 @@
 import MindaLogo from './mindaLogo.png';
+import MindaLogo2 from './mindaLogo2.png';
 import LeftImageGif from "./hero-section.gif"
 import Iot from './IOT.png'
 import Mes from './MES.png'
@@ -29,6 +30,7 @@ import bannerIcon_2 from "./Icon_2.png"
 import bannerIcon_3 from "./Icon_3.png"
 import bannerIcon_4 from "./Icon_4.png"
 import bannerIcon_5 from "./Icon_5.png"
+import copyrightIcon from "./copyrightIcon.png"
 
 
 import bgVedio from "./waterDropEffect.mp4";
@@ -38,6 +40,7 @@ import bgVedio from "./waterDropEffect.mp4";
 
 const Images = {
     MindaLogo,
+    MindaLogo2,
     LeftImageGif,
     Iot,
     Mes,
@@ -65,7 +68,6 @@ const Images = {
     bannerIcon_3,
     bannerIcon_4,
     bannerIcon_5,
-
-    
+    copyrightIcon    
 };
 export default Images;

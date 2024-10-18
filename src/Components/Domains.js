@@ -210,7 +210,9 @@ export default function Domains() {
                         }
                       )
                     ) : (
-                      <button className="ps-4 comingSoon disabled">Coming Soon</button>
+                      <button className="ps-4 comingSoon disabled">
+                        Coming Soon
+                      </button>
                     )}
                   </div>
                   {/* showing business work ends */}
@@ -227,17 +229,17 @@ export default function Domains() {
                           ].Plants?.map((item, index) => {
                             return (
                               <a
-                                className={`${
-                                  item.LinkName !== "" ? "" : "disabledAnchor"
-                                }`}
-                                href={item.LinkName}
-                                rel="noreferrer"
+                                key={index}
+                                href={item.IsActive? item.LinkName : ""}
                                 target="_blank"
+                                rel="noopener noreferrer"
                               >
                                 <button
                                   key={index}
                                   className={`btnDesignMine ${
-                                    item.LinkName !== "" ? "" : "disabled"
+                                    item.IsActive
+                                      ? ""
+                                      : "disabled"
                                   }`}
                                 >
                                   {item.PlantName}

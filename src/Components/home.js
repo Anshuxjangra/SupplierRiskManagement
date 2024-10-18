@@ -18,13 +18,13 @@ export default function Home({
   plantRef,
   businessRef,
 }) {
-  //getting the query param for token and storing in local storay work starts
+  //getting the query param for token and storing in local storage work starts
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const token = queryParams.get("token");
   console.log("token", token);
   localStorage.setItem('token',token);
-  //getting the query param for token and storing in local storay work ends
+  //getting the query param for token and storing in local storage work ends
   const dispatch = useDispatch();
   //flip animation onClick work
   const [flipStates, setFlipStates] = useState({

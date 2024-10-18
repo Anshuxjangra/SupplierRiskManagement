@@ -1,0 +1,78 @@
+import React from "react";
+import Images from "../images/images";
+
+const Footer = () => {
+  return (
+    <div>
+      {/* white space starts */}
+      <div
+        style={{
+          backgroundColor: "white",
+          height: "5em",
+          width: "100vw",
+        }}
+      ></div>
+      {/* white space ends */}
+      <div
+        style={{  padding: "40px 0px" }}
+        className="container-fluid row"
+      >
+        <div className="col-md-6 d-flex justify-content-center align-items-center">
+          <img
+            style={{ maxWidth: "170px", minHeight: "60px", height: "100px" }}
+            src={Images.MindaLogo2}
+            alt="logo"
+          />{" "}
+        </div>
+        <div className="col-md-6 d-flex justify-content-center align-items-center ">
+          <div
+            style={{ color: "white", width: "75%" }}
+            className="d-flex flex-column align-items-end"
+          >
+            <p style={{ fontSize: "24px", fontWeight: "800", margin: 0 }}>
+              SMART FACTORY
+            </p>
+            <p style={{ color: "#98D6FD", fontSize: "16px" }}>
+              Designed by Uno Minda IT
+            </p>
+            <p style={{ fontSize: "14px", margin: 0 }}>
+              Email: <span style={{textDecoration : "underline"}}>abcd@unominda.com</span>
+            </p>
+            <p style={{ fontSize: "14px", textAlign: "end" }}>
+              Address: Uno Minda Corporate IT office, Village Nawada Fatehpur,
+              P.O, Sikandarpur Badha, Manesar, Gurugram, Haryana 122004
+            </p>
+          </div>
+        </div>
+      </div>
+      <div
+        style={{
+          backgroundColor: "white",
+          width: "100vw",
+          padding: "15px",
+          paddingBottom: "200px",
+          gap: "0.5em",
+        }}
+        className="d-flex justify-content-center align-items-center"
+      >
+        <img
+          style={{ width: "20px", height: "20px" }}
+          src={Images.copyrightIcon}
+          alt="copyrightIcon"
+        />{" "}
+        <p
+          style={{
+            margin: 0,
+            color: "#1E1E1E",
+            fontSize: "16px",
+            fontWeight: "800",
+          }}
+        >
+          2024, SmartFactory. All rights are reserved.
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default Footer;
