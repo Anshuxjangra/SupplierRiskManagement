@@ -1,5 +1,6 @@
 import React from "react";
 import Images from "../images/images";
+import "../Style/Footer.css";
 
 const Footer = () => {
   return (
@@ -15,7 +16,7 @@ const Footer = () => {
       {/* white space ends */}
       <div
         style={{ padding: "20px 0px" }}
-        className="container justify-content-between d-flex  align-items-center"
+        className="container justify-content-between d-flex align-items-center footer"
       >
         {/* <div className="col-md-6 d-flex justify-content-center align-items-center"> */}
         <img
@@ -27,7 +28,7 @@ const Footer = () => {
         {/* <div className="col-md-6 d-flex justify-content-center align-items-center "> */}
         <div
           style={{ color: "white", width: "40%" }}
-          className="d-flex flex-column align-items-end"
+          className="d-flex flex-column align-items-end rightInfoBox"
         >
           <p style={{ fontSize: "24px", fontWeight: "800", margin: 0 }}>
             SMART FACTORY
@@ -49,7 +50,7 @@ const Footer = () => {
             </a>
           </p>
           <p
-            className="interFont"
+            className="interFont text-center-md"
             style={{ fontSize: "14px", textAlign: "end" }}
           >
             Address: Uno Minda Corporate IT office, Village Nawada Fatehpur,
