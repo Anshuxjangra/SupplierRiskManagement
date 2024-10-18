@@ -285,3 +285,6 @@ button {
   }
 }
 
+.interFont{
+  font-family: 'Inter', sans-serif !important;
+}

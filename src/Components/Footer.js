@@ -32,13 +32,13 @@ const Footer = () => {
             <p style={{ fontSize: "24px", fontWeight: "800", margin: 0 }}>
               SMART FACTORY
             </p>
-            <p style={{ color: "#98D6FD", fontSize: "16px" }}>
+            <p className="interFont" style={{ color: "#98D6FD", fontSize: "16px" }}>
               Designed by Uno Minda IT
             </p>
-            <p style={{ fontSize: "14px", margin: 0 }}>
-              Email: <span style={{textDecoration : "underline"}}>abcd@unominda.com</span>
+            <p className="interFont" style={{ fontSize: "14px", margin: 0 }}>
+              Email: <span className="interFont" style={{textDecoration : "underline"}}>abcd@unominda.com</span>
             </p>
-            <p style={{ fontSize: "14px", textAlign: "end" }}>
+            <p className="interFont" style={{ fontSize: "14px", textAlign: "end" }}>
               Address: Uno Minda Corporate IT office, Village Nawada Fatehpur,
               P.O, Sikandarpur Badha, Manesar, Gurugram, Haryana 122004
             </p>
