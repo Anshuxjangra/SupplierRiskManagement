@@ -13,10 +13,7 @@ const Footer = () => {
         }}
       ></div>
       {/* white space ends */}
-      <div
-        style={{  padding: "20px 0px" }}
-        className="container-fluid row"
-      >
+      <div style={{ padding: "20px 0px" }} className="container-fluid row">
         <div className="col-md-6 d-flex justify-content-center align-items-center">
           <img
             style={{ maxWidth: "170px", minHeight: "60px", height: "100px" }}
@@ -32,13 +29,27 @@ const Footer = () => {
             <p style={{ fontSize: "24px", fontWeight: "800", margin: 0 }}>
               SMART FACTORY
             </p>
-            <p className="interFont" style={{ color: "#98D6FD", fontSize: "16px" }}>
+            <p
+              className="interFont"
+              style={{ color: "#98D6FD", fontSize: "16px" }}
+            >
               Designed by Uno Minda IT
             </p>
             <p className="interFont" style={{ fontSize: "14px", margin: 0 }}>
-              Email: <span className="interFont" style={{textDecoration : "underline"}}>abcd@unominda.com</span>
+              Email:{" "}
+              
+                <a
+                  style={{ color: "white", margin: 0, padding: 0 }}
+                  className="interFont"
+                  href="mailto:communicationdesk@unominda.com"
+                >
+                  communicationdesk@unominda.com
+                </a>
             </p>
-            <p className="interFont" style={{ fontSize: "14px", textAlign: "end" }}>
+            <p
+              className="interFont"
+              style={{ fontSize: "14px", textAlign: "end" }}
+            >
               Address: Uno Minda Corporate IT office, Village Nawada Fatehpur,
               P.O, Sikandarpur Badha, Manesar, Gurugram, Haryana 122004
             </p>
