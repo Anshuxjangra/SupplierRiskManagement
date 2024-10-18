@@ -5,14 +5,14 @@ import Home from "./Components/home"; // Ensure the component file is named Home
 import { BrowserRouter as Router, Routes, Route} from "react-router-dom";
 function App() {
   //check for authentication
-  useEffect(() => {
-    const auth = localStorage.getItem("token");
-    if (auth) {
-      //login
-    } else {
-      // log out page
-    }
-  });
+  // useEffect(() => {
+  //   const auth = localStorage.getItem("token");
+  //   if (auth) {
+  //     //login
+  //   } else {
+  //     // log out page
+  //   }
+  // });
   //scrolling to selected category work starts
   const solutionsRef = useRef(null);
   const domainRef = useRef(null);

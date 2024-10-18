@@ -9,7 +9,7 @@ import gsap from "gsap";
 import SwiperSlider from "./SwiperSlider";
 import { useDispatch } from "react-redux";
 import { fetchPlants } from "../Store/actions/restApiActions";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home({
@@ -20,10 +20,22 @@ export default function Home({
 }) {
   //getting the query param for token and storing in local storage work starts
   const location = useLocation();
+  const navigate = useNavigate();
   const queryParams = new URLSearchParams(location.search);
   const token = queryParams.get("token");
-  console.log("token", token);
-  localStorage.setItem('token',token);
+  // console.log("token", token);
+  useEffect(() => {
+    if (token) {
+      localStorage.setItem("token", token);
+    }
+    const auth = localStorage.getItem("token");
+    console.log("auth", auth);
+    if (auth === null) {
+      window.location.href = "https://sparsh.unominda.com/index.aspx";
+    } else {
+      // login logic here
+    }
+  });
   //getting the query param for token and storing in local storage work ends
   const dispatch = useDispatch();
   //flip animation onClick work

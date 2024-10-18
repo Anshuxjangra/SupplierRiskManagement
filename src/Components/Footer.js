@@ -14,7 +14,7 @@ const Footer = () => {
       ></div>
       {/* white space ends */}
       <div
-        style={{  padding: "40px 0px" }}
+        style={{  padding: "20px 0px" }}
         className="container-fluid row"
       >
         <div className="col-md-6 d-flex justify-content-center align-items-center">
@@ -49,8 +49,7 @@ const Footer = () => {
         style={{
           backgroundColor: "white",
           width: "100vw",
-          padding: "15px",
-          paddingBottom: "200px",
+          padding: "15px 0px",
           gap: "0.5em",
         }}
         className="d-flex justify-content-center align-items-center"
