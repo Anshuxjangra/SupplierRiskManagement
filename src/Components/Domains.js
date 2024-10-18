@@ -233,6 +233,11 @@ export default function Domains() {
                                 href={item.IsActive? item.LinkName : ""}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={`${
+                                  item.IsActive
+                                    ? ""
+                                    : "disabledAnchor"
+                                }`}
                               >
                                 <button
                                   key={index}
