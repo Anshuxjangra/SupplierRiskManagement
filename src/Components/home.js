@@ -430,7 +430,7 @@ export default function Home({
                   }}
                   className="learnMore mt-3 "
                 >
-                  Learn More
+                  View Plants
                 </button>
               </div>
             </section>
@@ -563,7 +563,7 @@ export default function Home({
                   }}
                   className="lightLearnMore mt-3"
                 >
-                  Learn More
+                  View Plants
                 </button>
               </div>
             </div>
@@ -670,7 +670,7 @@ export default function Home({
                   }}
                   className="learnMore mt-3 "
                 >
-                  Learn More
+                  View Plants
                 </button>
               </div>
             </div>
@@ -784,7 +784,7 @@ export default function Home({
                   }}
                   className="lightLearnMore mt-3"
                 >
-                  Learn More
+                  View Plants
                 </button>
               </div>
             </div>
@@ -891,7 +891,7 @@ export default function Home({
                   }}
                   className="learnMore mt-3 "
                 >
-                  Learn More
+                  View Plants
                 </button>
               </div>
             </div>
@@ -1006,7 +1006,7 @@ export default function Home({
                   }}
                   className="lightLearnMore mt-3"
                 >
-                  Learn More
+                  View Plants
                 </button>
               </div>
             </div>
