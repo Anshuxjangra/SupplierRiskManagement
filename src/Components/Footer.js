@@ -81,7 +81,7 @@ const Footer = () => {
             fontWeight: "800",
           }}
         >
-          2024, SmartFactory. All rights are reserved.
+          22.10.2024, SmartFactory. All rights are reserved.
         </p>
       </div>
     </div>
