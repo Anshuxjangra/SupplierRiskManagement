@@ -55,13 +55,19 @@ export default function Grandopening({ onClick }) {
         </div>
       )}
       {isPlaying && (
+        <div style={{ width: "100%", height: "100vh", overflow: "hidden" }}>
         <video
-          src={Images.openingVideo}
+          src={Images.openingNewVideo}
           autoPlay
-          loop
+          // loop
           muted
-          style={{ width: "auto", height: "100vh" }} // Adjust video size if needed
+          style={{
+            width: "100%",          // Full width
+            height: "100%",         // Full height of the container
+            objectFit: "fill",     // Cover the container, maintaining aspect ratio
+          }}
         />
+      </div>
       )}
     </div>
   );
