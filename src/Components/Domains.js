@@ -265,7 +265,11 @@ export default function Domains() {
                               <button
                                 onClick={() => {setPlantClicked(item.PlantName)}}
                                 key={index}
-                                className={`btnDesignMine ${
+                                className={`${
+                                  plantClicked === item.PlantName
+                                    ? "btnDark"
+                                    : "btnDesignMine"
+                                } ${
                                   item.IsActive ? "" : "disabled"
                                 }`}
                               >
