@@ -10,7 +10,10 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { fetchAllDomains } from "../Store/actions/restApiActions";
+import {
+  fetchAllDomains,
+  fetchCategories,
+} from "../Store/actions/restApiActions";
 import { Flip } from "gsap/all";
 gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(Flip);
@@ -67,7 +70,17 @@ export default function Domains() {
   const domainSelected = useSelector((state) => state.domain.domainIndex);
   const businessSelected = useSelector((state) => state.domain.businessIndex);
   const plantSelected = useSelector((state) => state.domain.plantIndex);
-  const [doma, setDomainSelected] = useState(null);
+  const [plantClicked, setPlantClicked] = useState(null);
+  const [applicationData, setApplicationData] = useState(null);
+  useEffect(() => {
+    const reqBody = {
+      plantname: plantClicked,
+    };
+    dispatch(fetchCategories(reqBody,(res)=>{
+      console.log(res , "debug")
+      setApplicationData(res);
+    }));
+  }, [plantClicked]);
   // const [businessSelected, setBusinessSelected] = useState(null);
   //imageLinks arranged in the order of domains in data
   const ImagesLink = [
@@ -128,6 +141,16 @@ export default function Domains() {
       });
     }
   }, [businessSelected, plantSelected]);
+  const plantSelectedRef = useRef(null);
+  useEffect(() => {
+    if (plantClicked !== null && plantSelectedRef.current) {
+      plantSelectedRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "end",
+        // inline: "nearest",
+      });
+    }
+  }, [plantClicked]);
   return (
     <div>
       <>
@@ -144,6 +167,7 @@ export default function Domains() {
                   onClick={() => {
                     dispatch(setDomainSelected(index));
                     dispatch(setBusinessSelected(null));
+                    setPlantClicked(null);
                   }}
                   style={{ cursor: "pointer" }}
                   className="col"
@@ -195,6 +219,7 @@ export default function Domains() {
                               <button
                                 onClick={() => {
                                   dispatch(setBusinessSelected(index));
+                                  setPlantClicked(null);
                                 }}
                                 key={index}
                                 className={`${
@@ -237,15 +262,15 @@ export default function Domains() {
                               //     item.IsActive ? "" : "disabledAnchor"
                               //   }`}
                               // >
-                                <button
-                                onClick={()=>{}}
-                                  key={index}
-                                  className={`btnDesignMine ${
-                                    item.IsActive ? "" : "disabled"
-                                  }`}
-                                >
-                                  {item.PlantName}
-                                </button>
+                              <button
+                                onClick={() => {setPlantClicked(item.PlantName)}}
+                                key={index}
+                                className={`btnDesignMine ${
+                                  item.IsActive ? "" : "disabled"
+                                }`}
+                              >
+                                {item.PlantName}
+                              </button>
                               // </a>
                             );
                           })}
@@ -255,29 +280,21 @@ export default function Domains() {
                   {/* showing plants work ends */}
                   {/* showing application work starts */}
                   <div>
-                    <div className="ButtonGroupControl">
-                      {DomainData[domainSelected]?.Businesses[businessSelected]
-                        .Plants.length > 0 &&
-                        DomainData[domainSelected]?.Businesses[
-                          businessSelected
-                        ].Plants?.map((item, index) => {
+                    <div ref={plantSelectedRef} className="ButtonGroupControl">
+                      {plantClicked &&
+                        applicationData?.map((item, index) => {
                           return (
                             <a
                               key={index}
-                              href={item.IsActive ? item.LinkName : ""}
+                              href={item.LinkName}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className={`${
-                                item.IsActive ? "" : "disabledAnchor"
-                              }`}
                             >
                               <button
                                 key={index}
-                                className={`btnDesignMine ${
-                                  item.IsActive ? "" : "disabled"
-                                }`}
+                                className={`btnDesignMine`}
                               >
-                                {item.PlantName}
+                                {item.CategoryName}
                               </button>
                             </a>
                           );

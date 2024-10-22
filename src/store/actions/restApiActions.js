@@ -883,11 +883,13 @@ export const fetchCategories = (request, callback) => {
       });
 
       if (res) {
+        dispatch(setIsLoading(false));
+
         if (callback) {
           callback(res);
         }
       } else {
-        // dispatch(setIsLoading(false));
+        dispatch(setIsLoading(false));
         const errorResponse = {
           isErrorOccure: true,
           errorUrl: ApiConstant.login,
@@ -901,6 +903,7 @@ export const fetchCategories = (request, callback) => {
         }
       }
     } catch (error) {
+      dispatch(setIsLoading(false));
       // dispatch(setIsLoading(false));
       // Call the callback with an error object
       if (callback) {
@@ -912,4 +915,3 @@ export const fetchCategories = (request, callback) => {
     }
   };
 };
-
