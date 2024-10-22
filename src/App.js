@@ -10,7 +10,7 @@ function App() {
   const startTimer = () => {
     setTimeout(() => {
       setShowGrandOpening(false);
-    }, 8000);
+    }, 7500);
   };
   //work for grand opening ends
 
