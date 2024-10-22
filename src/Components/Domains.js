@@ -76,10 +76,12 @@ export default function Domains() {
     const reqBody = {
       plantname: plantClicked,
     };
-    dispatch(fetchCategories(reqBody,(res)=>{
-      console.log(res , "debug")
-      setApplicationData(res);
-    }));
+    dispatch(
+      fetchCategories(reqBody, (res) => {
+        console.log(res, "debug");
+        setApplicationData(res);
+      })
+    );
   }, [plantClicked]);
   // const [businessSelected, setBusinessSelected] = useState(null);
   //imageLinks arranged in the order of domains in data
@@ -148,6 +150,14 @@ export default function Domains() {
         behavior: "smooth",
         block: "end",
         // inline: "nearest",
+      });
+      gsap.from(plantSelectedRef.current, {
+        opacity: 0,
+        delay: 0.5,
+        y: -50, // Start slightly below
+        duration: 1.2,
+        ease: "power1.out",
+        rotateX: "180deg",
       });
     }
   }, [plantClicked]);
@@ -263,15 +273,15 @@ export default function Domains() {
                               //   }`}
                               // >
                               <button
-                                onClick={() => {setPlantClicked(item.PlantName)}}
+                                onClick={() => {
+                                  setPlantClicked(item.PlantName);
+                                }}
                                 key={index}
                                 className={`${
                                   plantClicked === item.PlantName
                                     ? "btnDark"
                                     : "btnDesignMine"
-                                } ${
-                                  item.IsActive ? "" : "disabled"
-                                }`}
+                                } ${item.IsActive ? "" : "disabled"}`}
                               >
                                 {item.PlantName}
                               </button>
@@ -283,10 +293,11 @@ export default function Domains() {
                   )}
                   {/* showing plants work ends */}
                   {/* showing application work starts */}
-                  <div>
-                    <div ref={plantSelectedRef} className="ButtonGroupControl">
-                      {plantClicked &&
-                        applicationData?.map((item, index) => {
+                  {plantClicked && (
+                    <div ref={plantSelectedRef}>
+                      <h5 style={{marginTop : "8px"}} className="subHeadingDomain">Applications</h5>
+                      <div className="ButtonGroupControl">
+                        {applicationData?.map((item, index) => {
                           return (
                             <a
                               key={index}
@@ -294,24 +305,22 @@ export default function Domains() {
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              <button
-                                key={index}
-                                className={`btnDesignMine`}
-                              >
+                              <button key={index} className={`btnDesignMine`}>
                                 {item.CategoryName}
                               </button>
                             </a>
                           );
                         })}
+                      </div>
                     </div>
-                  </div>
+                  )}
                   {/* showing application work ends */}
                 </div>
               </div>
             </div>
             <div className="col-md-4 p-0 bg-white">
               <div id="imgSection" className="NewRightDesign">
-                <div className="d-flex flex-column align-items-end p-3 ">
+                <div style={{height : "466px"}} className="d-flex flex-column align-items-end justify-content-center p-3 ">
                   <div
                     style={
                       {

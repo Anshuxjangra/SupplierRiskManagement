@@ -41,10 +41,11 @@
   align-items: flex-start;
   flex-direction: column;
   background-color: #fff;
-  min-height: 436px;
+  min-height: 466px;
   border-radius: 4rem 0rem 0rem 4rem;
   margin-left: 23px;
   padding-top: 0.5rem;
+  padding-left: 8px;
   justify-content: flex-start;
 }
 
@@ -104,7 +105,7 @@
 
 .NewRightDesign {
   background-color: #fff;
-  max-height: 436px;
+  max-height: 466px;
 }
 .disabled {
   cursor: not-allowed; /* Change cursor to indicate it's not clickable */
