@@ -21,7 +21,7 @@
   background-color: #bcdaff;
   border-radius: 22px;
   min-width: 214px;
-  min-height: 129px;
+  min-height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -29,7 +29,7 @@
 
 .parentContent h2 {
   color: #0f2634;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   padding: 8px 24px;
   text-align: center;
@@ -44,7 +44,7 @@
   min-height: 436px;
   border-radius: 4rem 0rem 0rem 4rem;
   margin-left: 23px;
-  padding-top: 2rem;
+  padding-top: 0.5rem;
   justify-content: flex-start;
 }
 
@@ -67,7 +67,7 @@
   color: #0f2634;
   /* font-size: 32px; */
   font-weight: 700;
-  padding: 1rem 1.4rem;
+  padding: 0.1rem 1.4rem;
   text-align: start;
 }
 

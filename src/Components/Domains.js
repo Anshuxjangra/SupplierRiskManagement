@@ -67,7 +67,7 @@ export default function Domains() {
   const domainSelected = useSelector((state) => state.domain.domainIndex);
   const businessSelected = useSelector((state) => state.domain.businessIndex);
   const plantSelected = useSelector((state) => state.domain.plantIndex);
-  // const [domainSelected, setDomainSelected] = useState(null);
+  const [doma, setDomainSelected] = useState(null);
   // const [businessSelected, setBusinessSelected] = useState(null);
   //imageLinks arranged in the order of domains in data
   const ImagesLink = [
@@ -132,8 +132,8 @@ export default function Domains() {
     <div>
       <>
         <div className="container">
-          <div id="domains" className="row my-5  ">
-            <h2 style={{ color: "white" }} className="fs-1 mb-5">
+          <div id="domains" className="row mt-5">
+            <h2 style={{ color: "white" }} className="fs-1 mb-3">
               DOMAINS
             </h2>
             {DomainData.map((item, index) => {
@@ -171,7 +171,7 @@ export default function Domains() {
         </div>
 
         {
-          <div id="detailsSection" className="row mt-5 pt-5 ">
+          <div id="detailsSection" className="row pt-5 ">
             <div className="col-md-8 p-0">
               <div className="LeftBtnSection">
                 <div id="btnSection">
@@ -228,16 +228,17 @@ export default function Domains() {
                             businessSelected
                           ].Plants?.map((item, index) => {
                             return (
-                              <a
-                                key={index}
-                                href={item.IsActive ? item.LinkName : ""}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`${
-                                  item.IsActive ? "" : "disabledAnchor"
-                                }`}
-                              >
+                              // <a
+                              //   key={index}
+                              //   href={item.IsActive ? item.LinkName : ""}
+                              //   target="_blank"
+                              //   rel="noopener noreferrer"
+                              //   className={`${
+                              //     item.IsActive ? "" : "disabledAnchor"
+                              //   }`}
+                              // >
                                 <button
+                                onClick={()=>{}}
                                   key={index}
                                   className={`btnDesignMine ${
                                     item.IsActive ? "" : "disabled"
@@ -245,14 +246,46 @@ export default function Domains() {
                                 >
                                   {item.PlantName}
                                 </button>
-                              </a>
+                              // </a>
                             );
                           })}
                       </div>
                     </div>
                   )}
+                  {/* showing plants work ends */}
+                  {/* showing application work starts */}
+                  <div>
+                    <div className="ButtonGroupControl">
+                      {DomainData[domainSelected]?.Businesses[businessSelected]
+                        .Plants.length > 0 &&
+                        DomainData[domainSelected]?.Businesses[
+                          businessSelected
+                        ].Plants?.map((item, index) => {
+                          return (
+                            <a
+                              key={index}
+                              href={item.IsActive ? item.LinkName : ""}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`${
+                                item.IsActive ? "" : "disabledAnchor"
+                              }`}
+                            >
+                              <button
+                                key={index}
+                                className={`btnDesignMine ${
+                                  item.IsActive ? "" : "disabled"
+                                }`}
+                              >
+                                {item.PlantName}
+                              </button>
+                            </a>
+                          );
+                        })}
+                    </div>
+                  </div>
+                  {/* showing application work ends */}
                 </div>
-                {/* showing plants work ends */}
               </div>
             </div>
             <div className="col-md-4 p-0 bg-white">
