@@ -1,9 +1,19 @@
-import React, { useEffect, useRef } from "react"; // Import React (if you're using older versions of React or not using JSX transforms)
+import React, { useEffect, useRef, useState } from "react"; // Import React (if you're using older versions of React or not using JSX transforms)
 import "./App.css";
 import Header from "./Components/header"; // Ensure the component file is named Header.js
 import Home from "./Components/home"; // Ensure the component file is named Home.js
-import { BrowserRouter as Router, Routes, Route} from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Grandopening from "./Components/Grandopening";
 function App() {
+  //work for grand opening starts
+  const [showGrandOpening, setShowGrandOpening] = useState(true);
+  const startTimer = () => {
+    setTimeout(() => {
+      setShowGrandOpening(false);
+    }, 8000);
+  };
+  //work for grand opening ends
+
   //check for authentication
   // useEffect(() => {
   //   const auth = localStorage.getItem("token");
@@ -41,22 +51,26 @@ function App() {
 
   return (
     <div>
-      <Router>
-        <Header onScroll={scrollToSection} />
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <Home
-                solutionsRef={solutionsRef}
-                domainRef={domainRef}
-                plantRef={plantRef}
-                businessRef={businessRef}
-              />
-            }
-          />
-        </Routes>
-      </Router>
+      {showGrandOpening ? (
+        <Grandopening onClick={startTimer} />
+      ) : (
+        <Router>
+          <Header onScroll={scrollToSection} />
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Home
+                  solutionsRef={solutionsRef}
+                  domainRef={domainRef}
+                  plantRef={plantRef}
+                  businessRef={businessRef}
+                />
+              }
+            />
+          </Routes>
+        </Router>
+      )}
     </div>
   );
 }
