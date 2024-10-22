@@ -9,6 +9,8 @@ export default function Grandopening({ onClick }) {
     setIsPlaying(true);
   };
 
+
+
   return (
     <div
       style={{
@@ -21,7 +23,7 @@ export default function Grandopening({ onClick }) {
       {!isPlaying && (
         <div className="d-flex flex-column justify-content-center align-items-center">
           <img
-            style={{ width: "40vw", height: "50vh" }}
+            style={{ width: "37vw", height: "50vh" }}
             src={Images.grandOpeningBg}
             alt="Grand Opening"
           />
