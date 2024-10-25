@@ -45,7 +45,7 @@ export default function Domains() {
     gsap.from("#btnSection", {
       scrollTrigger: {
         trigger: "#detailsSection",
-        start: "top 70%", // Start when the top of the iotRef hits the center of the viewport
+        start: "top 80%", // Start when the top of the iotRef hits the center of the viewport
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
@@ -56,7 +56,7 @@ export default function Domains() {
     gsap.from("#imgSection", {
       scrollTrigger: {
         trigger: "#detailsSection",
-        start: "top 70%", // Start when the top of the iotRef hits the center of the viewport
+        start: "top 80%", // Start when the top of the iotRef hits the center of the viewport
         toggleActions: "play none none reverse", // Play on enter, reverse on exit
       },
       opacity: 0,
@@ -166,7 +166,7 @@ export default function Domains() {
       <>
         <div className="container">
           <div id="domains" className="row mt-5">
-            <h2 style={{ color: "white" }} className="fs-1 mb-3">
+            <h2 style={{ color: "white" }} className="fs-2 mb-3">
               DOMAINS
             </h2>
             {DomainData.map((item, index) => {
@@ -188,7 +188,7 @@ export default function Domains() {
                   >
                     <div className="imageparent">
                       <img
-                        style={{ height: "139px" }}
+                        style={{ height: "120px" }}
                         src={ImagesLink[index]?.small}
                         alt={item?.DomainName}
                         className="imgTag"
@@ -205,14 +205,14 @@ export default function Domains() {
         </div>
 
         {
-          <div id="detailsSection" className="row pt-5 ">
+          <div id="detailsSection" className="row pt-3 ">
             <div className="col-md-8 p-0">
               <div className="LeftBtnSection">
                 <div id="btnSection">
                   <h3 className="headingMineDomain">
                     {DomainData[domainSelected]?.DomainName}
                   </h3>
-                  <h5 className="subHeadingDomain">Businesses</h5>
+                  <h6 className="subHeadingDomain">Businesses</h6>
                   {/* showing business work starts */}
                   <div ref={domainSelectedRef} className="ButtonGroupControl">
                     {DomainData[domainSelected]?.Businesses.length > 0 &&
@@ -254,7 +254,7 @@ export default function Domains() {
                   {/* showing plants work starts */}
                   {businessSelected != null && (
                     <div ref={businessSelectedRef}>
-                      <h5 className="subHeadingDomain">Plants</h5>
+                      <h6 style={{marginTop : "8px"}} className="subHeadingDomain">Plants</h6>
                       <div className="ButtonGroupControl">
                         {DomainData[domainSelected]?.Businesses[
                           businessSelected
@@ -295,7 +295,7 @@ export default function Domains() {
                   {/* showing application work starts */}
                   {plantClicked && (
                     <div ref={plantSelectedRef}>
-                      <h5 style={{marginTop : "8px"}} className="subHeadingDomain">Applications</h5>
+                      <h6 style={{marginTop : "8px"}} className="subHeadingDomain">Applications</h6>
                       <div className="ButtonGroupControl">
                         {applicationData?.map((item, index) => {
                           return (
@@ -320,7 +320,7 @@ export default function Domains() {
             </div>
             <div className="col-md-4 p-0 bg-white">
               <div id="imgSection" className="NewRightDesign">
-                <div style={{height : "466px"}} className="d-flex flex-column align-items-end justify-content-center p-3 ">
+                <div style={{height : "366px"}} className="d-flex flex-column align-items-end justify-content-center p-3 ">
                   <div
                     style={
                       {
@@ -332,7 +332,7 @@ export default function Domains() {
                   >
                     <img
                       style={{
-                        height: "400px",
+                        height: "320px",
                         // maxWidth: "100%",
                         // display: "flex",
                         // alignItems: "center",

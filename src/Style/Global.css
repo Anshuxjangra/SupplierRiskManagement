@@ -259,6 +259,34 @@ button {
   z-index: -1; /* Send behind the button text */
   
 }
+.completeButtonLight {
+  position: relative; /* For positioning */
+  overflow: hidden; /* Hide overflow for rounded corners */
+  background: linear-gradient(
+    86.06deg,
+    #f7dd41 48.84%,
+    #f5ed47 54.05%,
+    #ff8c21 93.13%
+  );
+  z-index: 999;
+  border-radius: 14px;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.completeButtonLight::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 3px;
+  background: linear-gradient(135deg, #f1f8e9, #e1f5fe);
+  border-radius: 12px; /* Match button's border radius */
+  z-index: -1; /* Send behind the button text */
+  
+}
 
 /* mini slider css starts here */
 .miniSliderBox {

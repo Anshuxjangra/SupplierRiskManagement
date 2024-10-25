@@ -530,7 +530,7 @@ export default function Home({
                               className={`${
                                 item.isActive
                                   ? "inProgressButtonLight"
-                                  : "completeButton"
+                                  : "completeButtonLight"
                               } btn`}
                             >
                               {item.PlantName}
@@ -751,7 +751,7 @@ export default function Home({
                               className={`${
                                 item.isActive
                                   ? "inProgressButtonLight"
-                                  : "completeButton"
+                                  : "completeButtonLight"
                               } btn`}
                             >
                               {item.PlantName}
@@ -972,7 +972,7 @@ export default function Home({
                               className={`${
                                 item.isActive
                                   ? "inProgressButtonLight"
-                                  : "completeButton"
+                                  : "completeButtonLight"
                               } btn`}
                             >
                               {item.PlantName}

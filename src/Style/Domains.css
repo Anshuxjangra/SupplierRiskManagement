@@ -12,15 +12,15 @@
 }
 .imageparent {
   background-color: #cfdddd;
-  min-width: 202px;
-  min-height: 129px;
+  min-width: 190px;
+  min-height: 120px;
   border-radius: 22px;
 }
 
 .parentContent {
   background-color: #bcdaff;
   border-radius: 22px;
-  min-width: 214px;
+  min-width: 190px;
   min-height: 120px;
   display: flex;
   align-items: center;
@@ -29,7 +29,7 @@
 
 .parentContent h2 {
   color: #0f2634;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   padding: 8px 24px;
   text-align: center;
@@ -41,10 +41,11 @@
   align-items: flex-start;
   flex-direction: column;
   background-color: #fff;
-  min-height: 466px;
+  min-height: 366px;
   border-radius: 4rem 0rem 0rem 4rem;
   margin-left: 23px;
   padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
   padding-left: 8px;
   justify-content: flex-start;
 }
@@ -59,7 +60,7 @@
 
 .headingMineDomain {
   color: #0f2634;
-  font-size: 32px;
+  font-size: 25px;
   font-weight: 700;
   padding: 0.5rem 1.4rem;
   text-align: start;
@@ -77,8 +78,9 @@
   background-color: #fff;
   border: 1px solid #0f2634;
   border-radius: 8px;
-  padding: 8px 36px;
-  margin: 0.5rem 1rem;
+  padding: 6px 29px;
+  margin: 0.4rem 1rem;
+  font-size: 12px;
 }
 .btnDesignMine:hover {
   color: white;
@@ -90,8 +92,9 @@
   background-color: #0f2634;
   border: 1px solid #0f2634;
   border-radius: 8px !important;
-  padding: 8px 36px;
-  margin: 0rem 1rem;
+  padding: 6px 29px;
+  margin: 0.4rem 1rem;
+  font-size: 12px;
 }
 /* bright color button */
 .btnBright {
@@ -105,7 +108,7 @@
 
 .NewRightDesign {
   background-color: #fff;
-  max-height: 466px;
+  max-height: 366px;
 }
 .disabled {
   cursor: not-allowed; /* Change cursor to indicate it's not clickable */
@@ -113,10 +116,12 @@
   background-color: #f5f5f5; /* Light background color for disabled state */
   border: 1px solid #a0a0a0; /* Border matches the text color */
   border-radius: 8px; /* Same border radius */
-  padding: 8px 36px; /* Same padding */
-  margin: 0.5rem 1rem; /* Same margin */
+  padding: 6px 29px;
+  margin: 0.4rem 1rem;
   opacity: 0.6; /* Slightly reduce opacity for disabled effect */
   pointer-events: none; /* Prevent any click events */
+  font-size: 12px;
+
 }
 .disabledAnchor {
   cursor: not-allowed;
