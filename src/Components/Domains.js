@@ -297,7 +297,7 @@ export default function Domains() {
                     <div ref={plantSelectedRef}>
                       <h6 style={{marginTop : "8px"}} className="subHeadingDomain">Applications</h6>
                       <div className="ButtonGroupControl">
-                        {applicationData?.map((item, index) => {
+                        {applicationData && applicationData?.map((item, index) => {
                           return (
                             <a
                               key={index}
