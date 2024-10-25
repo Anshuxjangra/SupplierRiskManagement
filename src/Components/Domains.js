@@ -165,7 +165,7 @@ export default function Domains() {
     <div>
       <>
         <div className="container">
-          <div id="domains" className="row mt-5">
+          <div id="domains" className="row mt-3">
             <h2 style={{ color: "white" }} className="fs-2 mb-3">
               DOMAINS
             </h2>

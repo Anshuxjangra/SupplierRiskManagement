@@ -28,12 +28,12 @@ body {
 
 .headingMine {
   font-weight: 800;
-  font-size: 48px;
+  font-size: 42px;
   color: #bcdaff;
   max-width: 80%;
 }
 .subHeading {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
   /* color: #BCDAFF; */
   color: #ffffff;
@@ -43,7 +43,7 @@ body {
 
 .subText {
   margin-top: 1rem;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 400;
   color: #bcdaff;
   max-width: 80%;
