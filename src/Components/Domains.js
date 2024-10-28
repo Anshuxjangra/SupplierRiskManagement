@@ -254,7 +254,12 @@ export default function Domains() {
                   {/* showing plants work starts */}
                   {businessSelected != null && (
                     <div ref={businessSelectedRef}>
-                      <h6 style={{marginTop : "8px"}} className="subHeadingDomain">Plants</h6>
+                      <h6
+                        style={{ marginTop: "8px" }}
+                        className="subHeadingDomain"
+                      >
+                        Plants
+                      </h6>
                       <div className="ButtonGroupControl">
                         {DomainData[domainSelected]?.Businesses[
                           businessSelected
@@ -295,22 +300,37 @@ export default function Domains() {
                   {/* showing application work starts */}
                   {plantClicked && (
                     <div ref={plantSelectedRef}>
-                      <h6 style={{marginTop : "8px"}} className="subHeadingDomain">Applications</h6>
+                      <h6
+                        style={{ marginTop: "8px" }}
+                        className="subHeadingDomain"
+                      >
+                        Applications
+                      </h6>
                       <div className="ButtonGroupControl">
-                        {applicationData && applicationData?.map((item, index) => {
-                          return (
-                            <a
-                              key={index}
-                              href={item.LinkName}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              <button key={index} className={`btnDesignMine`}>
-                                {item.CategoryName}
-                              </button>
-                            </a>
-                          );
-                        })}
+                        {applicationData &&
+                          applicationData?.map((item, index) => {
+                            return (
+                              <a
+                                key={index}
+                                href={item.LinkName}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{
+                                  pointerEvents:
+                                    item.LinkName === "" ? "none" : "",
+                                }}
+                              >
+                                <button
+                                  key={index}
+                                  className={`btnDesignMine ${
+                                    item.LinkName === "" ? "disabled" : ""
+                                  }`}
+                                >
+                                  {item.CategoryName}
+                                </button>
+                              </a>
+                            );
+                          })}
                       </div>
                     </div>
                   )}
@@ -320,7 +340,10 @@ export default function Domains() {
             </div>
             <div className="col-md-4 p-0 bg-white">
               <div id="imgSection" className="NewRightDesign">
-                <div style={{height : "366px"}} className="d-flex flex-column align-items-end justify-content-center p-3 ">
+                <div
+                  style={{ height: "366px" }}
+                  className="d-flex flex-column align-items-end justify-content-center p-3 "
+                >
                   <div
                     style={
                       {
