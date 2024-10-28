@@ -915,3 +915,43 @@ export const fetchCategories = (request, callback) => {
     }
   };
 };
+export const validateToken = (customHeader,queryParams, callback) => {
+  return async (dispatch) => {
+    try {
+      const res = await FetchData({
+        methodType: APIMethod.GET,
+        url: ApiConstant.validateToken,
+        isReqToken: false,
+        isNotMINDaURL: false,
+        dispatch: dispatch,
+        isEncypted: false,
+        customHeader : customHeader,
+        params : queryParams
+      });
+
+      if (res.Status === "Success") {
+        if (callback) {
+          callback(res);
+        }
+      } else {
+        const errorResponse = {
+          isErrorOccure: true,
+          errorUrl: ApiConstant.validateToken,
+          errorText: "Something went wrong!",
+          ...res,
+        };
+        // Call the callback with the error response
+        if (callback) {
+          callback(errorResponse);
+        }
+      }
+    } catch (error) {
+      if (callback) {
+        callback({
+          isErrorOccure: true,
+          errorText: "Network error occurred",
+        });
+      }
+    }
+  };
+};

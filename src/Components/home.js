@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
 import SwiperSlider from "./SwiperSlider";
 import { useDispatch } from "react-redux";
-import { fetchPlants } from "../Store/actions/restApiActions";
+import { fetchPlants, validateToken } from "../Store/actions/restApiActions";
 import { useLocation, useNavigate } from "react-router-dom";
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,22 +19,32 @@ export default function Home({
   businessRef,
 }) {
   //getting the query param for token and storing in local storage work starts
-  // const location = useLocation();
-  // const queryParams = new URLSearchParams(location.search);
-  // const token = queryParams.get("token");
-  // // console.log("token", token);
-  // useEffect(() => {
-  //   if (token) {
-  //     localStorage.setItem("token", token);
-  //   }
-  //   const auth = localStorage.getItem("token");
-  //   console.log("auth", auth);
-  //   if (auth === null) {
-  //     window.location.href = "https://sparsh.unominda.com/index.aspx";
-  //   } else {
-  //     // login logic here
-  //   }
-  // });
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const token = queryParams.get("token");
+  if (token) {
+    localStorage.setItem("token", token);
+  }
+  useEffect(() => {
+    const auth = localStorage.getItem("token");
+    console.log("auth", auth);
+    if (auth === null) {
+      window.location.href = "https://sparsh.unominda.com/index.aspx";
+    } else {
+      const customHeader = {
+        User: "MindaIBk%d5s85s85",
+        Password: "6151BIdn25k529sd525siM",
+      };
+      const queryParams = `Token=${token}`
+      dispatch(validateToken(customHeader ,queryParams,(res)=>{
+        console.log(res);
+        if (res.isErrorOccure){
+          localStorage.removeItem("token");
+          window.location.href = "https://sparsh.unominda.com/index.aspx";
+        }
+      } ));
+    }
+  });
   //getting the query param for token and storing in local storage work ends
   const dispatch = useDispatch();
   //flip animation onClick work
