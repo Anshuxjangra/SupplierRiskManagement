@@ -17,4 +17,8 @@
     .text-center-md{
         text-align: center !important;
     }
+    .footer div {
+        width: 90% !important;
+        align-items: center !important;
+    }
 }

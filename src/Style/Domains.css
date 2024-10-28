@@ -1,10 +1,8 @@
 /* Domain Design changes */
 .Box {
-  max-width: 129px;
+  /* max-width: 129px; */
   transition: transform 0.5s ease;
   opacity: 0.6;
-  /* margin: 1em 1em; */
-  /* margin: 1rem 2rem; */
 }
 .Box:hover {
   transform: scale(1.05);
@@ -148,16 +146,17 @@
     margin: 1rem 2rem;
   }
 }
-@media (max-width: 570px) {
+/* @media (max-width: 570px) {
   .Box {
     margin: 1rem 2.5rem;
   }
 }
 @media (max-width: 461px) {
   .Box {
+    max-width: 129px;
     margin: 1rem 0rem;
   }
-}
+} */
 /* coming soon text animation */
 .comingSoon {
   display: inline-block; /* Ensure the element can be scaled properly */

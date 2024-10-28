@@ -20,7 +20,7 @@ const Footer = () => {
       >
         {/* <div className="col-md-6 d-flex justify-content-center align-items-center"> */}
         <img
-          style={{ maxWidth: "170px", minHeight: "60px", height: "100px" }}
+          style={{ minWidth: "130px", minHeight: "60px", height: "100px" }}
           src={Images.MindaLogo2}
           alt="logo"
         />{" "}
@@ -63,7 +63,7 @@ const Footer = () => {
         style={{
           backgroundColor: "white",
           width: "100vw",
-          padding: "15px 0px",
+          padding: "15px 10px",
           gap: "0.5em",
         }}
         className="d-flex justify-content-center align-items-center"

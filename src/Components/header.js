@@ -119,7 +119,7 @@ const navItems = [
     <div className="header-container">
       <div className="lefthead">
         <img
-          style={{ maxWidth: "112px", minHeight: "60px", height: "88px" }}
+          style={{ maxWidth: "130px", minHeight: "60px", height: "88px" }}
           src={ImagePath.MindaLogo}
           alt="logo"
         />
