@@ -11,6 +11,7 @@
 .imageparent {
   background-color: #cfdddd;
   min-width: 190px;
+  max-width: 270px;
   min-height: 120px;
   border-radius: 22px;
 }
@@ -19,6 +20,7 @@
   background-color: #bcdaff;
   border-radius: 22px;
   min-width: 190px;
+  max-width: 270px;
   min-height: 120px;
   display: flex;
   align-items: center;
