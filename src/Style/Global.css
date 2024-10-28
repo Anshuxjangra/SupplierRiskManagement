@@ -187,11 +187,12 @@ button {
   z-index: 999;
   border-radius: 14px;
   width: 70%;
-  min-height: 2.5em;
+  /* min-height: 3.5em; */
   background-clip: padding-box;
 }
 
 .inProgressButton::before {
+  /* min-height: 2.5em; */
   content: "";
   position: absolute;
   top: 0;
@@ -215,7 +216,7 @@ button {
   border-radius: 14px;
   width: 70%;
   background-clip: padding-box;
-  min-height: 2.5em;
+  /* min-height: 2.5em; */
 }
 
 .inProgressButtonLight::before {
@@ -244,6 +245,7 @@ button {
   border-radius: 14px;
   pointer-events: none;
   cursor: not-allowed;
+  width: 70%;
 }
 
 .completeButton::before {
@@ -257,7 +259,6 @@ button {
   background-color: rgba(3, 18, 42, 0.94);
   border-radius: 12px; /* Match button's border radius */
   z-index: -1; /* Send behind the button text */
-  
 }
 .completeButtonLight {
   position: relative; /* For positioning */
@@ -272,6 +273,7 @@ button {
   border-radius: 14px;
   pointer-events: none;
   cursor: not-allowed;
+  width: 70%;
 }
 
 .completeButtonLight::before {
@@ -285,7 +287,6 @@ button {
   background: linear-gradient(135deg, #f1f8e9, #e1f5fe);
   border-radius: 12px; /* Match button's border radius */
   z-index: -1; /* Send behind the button text */
-  
 }
 
 /* mini slider css starts here */
@@ -313,6 +314,6 @@ button {
   }
 }
 
-.interFont{
-  font-family: 'Inter', sans-serif !important;
+.interFont {
+  font-family: "Inter", sans-serif !important;
 }
