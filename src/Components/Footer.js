@@ -80,6 +80,7 @@ const Footer = () => {
             fontSize: "16px",
             fontWeight: "800",
           }}
+          className="copyrightText"
         >
           22.10.2024, SmartFactory. All rights are reserved.
         </p>

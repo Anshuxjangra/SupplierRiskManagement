@@ -36,8 +36,8 @@ const ReviewSlide = () => {
   return (
     <div className="review-slider ">
       <div className="m-5 py-5 text-center">
-        <h2 style={{ color: "#BCDAFF" }}>Unlock Tomorrow’s Technology Today</h2>
-        <h3 style={{ color: "#fff" }}>Explore Our Latest Smart Factory Updates</h3>
+        <h2 className='sliderH2' style={{ color: "#BCDAFF" }}>Unlock Tomorrow’s Technology Today</h2>
+        <h3 className='sliderH3' style={{ color: "#fff" }}>Explore Our Latest Smart Factory Updates</h3>
       </div>
       <div style={{overflow:"hidden" ,width:"100%" , paddingBottom : "55px"}}>
       <Slider {...settings}>

@@ -142,6 +142,12 @@
     top: 0;
     left: 0;
   }
+  .sliderH2{
+    font-size: 1.4em;
+  }
+  .sliderH3{
+    font-size: 1.2em;
+  }
 }
 @media (max-width: 1200px) {
   .Box {
