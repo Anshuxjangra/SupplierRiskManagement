@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   setBusinessSelected,
   setDomainSelected,
+  setPlantClicked,
 } from "../Store/slices/domainSlice";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -70,7 +71,8 @@ export default function Domains() {
   const domainSelected = useSelector((state) => state.domain.domainIndex);
   const businessSelected = useSelector((state) => state.domain.businessIndex);
   const plantSelected = useSelector((state) => state.domain.plantIndex);
-  const [plantClicked, setPlantClicked] = useState(null);
+  const plantClicked = useSelector((state) => state.domain.plantClicked);
+  // const [plantClicked, setPlantClicked] = useState(null);
   const [applicationData, setApplicationData] = useState(null);
   useEffect(() => {
     const reqBody = {
@@ -177,7 +179,7 @@ export default function Domains() {
                   onClick={() => {
                     dispatch(setDomainSelected(index));
                     dispatch(setBusinessSelected(null));
-                    setPlantClicked(null);
+                    dispatch(setPlantClicked(null));
                   }}
                   style={{ cursor: "pointer" }}
                   className="col"
@@ -229,7 +231,7 @@ export default function Domains() {
                               <button
                                 onClick={() => {
                                   dispatch(setBusinessSelected(index));
-                                  setPlantClicked(null);
+                                  dispatch(setPlantClicked(null));
                                 }}
                                 key={index}
                                 className={`${
@@ -279,7 +281,7 @@ export default function Domains() {
                               // >
                               <button
                                 onClick={() => {
-                                  setPlantClicked(item.PlantName);
+                                  dispatch(setPlantClicked(item.PlantName))
                                 }}
                                 key={index}
                                 className={`${

@@ -6,7 +6,8 @@ const domainSlice = createSlice({
     domainIndex: 0,
     businessIndex: null,
     // plant index is used to trigger useEffect scroll when businesInd and domainInd remains same
-    plantIndex : null
+    plantIndex : null,
+    plantClicked : ""
   },
   reducers: {
     setPlantIndices: (state, action) => {
@@ -29,9 +30,12 @@ const domainSlice = createSlice({
     },
     setPlantSelected : (state,action)=>{
       state.plantIndex = action.payload;
+    },
+    setPlantClicked : (state,action)=>{
+      state.plantClicked = action.payload;
     }
   },
 });
 
-export const { setPlantIndices, setDomainSelected , setBusinessSelected,setPlantSelected } = domainSlice.actions;
+export const { setPlantIndices, setDomainSelected , setBusinessSelected,setPlantSelected,setPlantClicked } = domainSlice.actions;
 export default domainSlice.reducer;

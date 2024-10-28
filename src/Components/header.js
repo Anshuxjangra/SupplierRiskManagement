@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   setBusinessSelected,
   setDomainSelected,
+  setPlantClicked,
   setPlantIndices,
   setPlantSelected,
 } from "../Store/slices/domainSlice";
@@ -97,6 +98,7 @@ const navItems = [
     } else if (i === 4) {
       dispatch(setPlantIndices({ plantName: item , domainData : domainData }));
       dispatch(setPlantSelected(item));
+      dispatch(setPlantClicked(item));
     }
   };
 
