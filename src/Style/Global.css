@@ -317,3 +317,9 @@ button {
 .interFont {
   font-family: "Inter", sans-serif !important;
 }
+/* hidding the icons scroll trigger animation on small screen */
+@media (max-width: 615px) {
+  .content-bar {
+    display: none !important;
+  }
+}

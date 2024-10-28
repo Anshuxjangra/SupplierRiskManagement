@@ -6,7 +6,7 @@
   /* margin: 1em 1em; */
   /* margin: 1rem 2rem; */
 }
-.Box:hover{
+.Box:hover {
   transform: scale(1.05);
   opacity: 1;
 }
@@ -121,7 +121,6 @@
   opacity: 0.6; /* Slightly reduce opacity for disabled effect */
   pointer-events: none; /* Prevent any click events */
   font-size: 12px;
-
 }
 .disabledAnchor {
   cursor: not-allowed;
@@ -147,7 +146,16 @@
 @media (max-width: 1200px) {
   .Box {
     margin: 1rem 2rem;
-    /* gap: 5rem; */
+  }
+}
+@media (max-width: 570px) {
+  .Box {
+    margin: 1rem 2.5rem;
+  }
+}
+@media (max-width: 461px) {
+  .Box {
+    margin: 1rem 0rem;
   }
 }
 /* coming soon text animation */
@@ -157,9 +165,18 @@
 }
 @keyframes scaleAnimation {
   0% {
-      transform: scale(1); 
+    transform: scale(1);
   }
   100% {
-      transform: scale(1.2); /* Scaled up */
+    transform: scale(1.2); /* Scaled up */
+  }
+}
+/* centering the big image of domains on mobile sceens */
+.imgContainingDiv {
+  align-items: end;
+}
+@media (max-width: 767px) {
+  .imgContainingDiv {
+    align-items: center;
   }
 }

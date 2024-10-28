@@ -1015,7 +1015,7 @@ export default function Home({
         {/* 7th screen ends */}
         {/* video starts */}
         <div
-          className="d-flex justify-content-center align-items-center"
+          className="d-flex justify-content-center align-items-center content-bar"
           style={{ position: "relative" }}
         >
           <video

@@ -342,7 +342,7 @@ export default function Domains() {
               <div id="imgSection" className="NewRightDesign">
                 <div
                   style={{ height: "366px" }}
-                  className="d-flex flex-column align-items-end justify-content-center p-3 "
+                  className="d-flex flex-column imgContainingDiv justify-content-center p-3 "
                 >
                   <div
                     style={
