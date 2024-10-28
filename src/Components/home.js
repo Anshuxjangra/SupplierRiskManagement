@@ -409,7 +409,7 @@ export default function Home({
                         <div
                           className=".h1 comingSoon"
                           style={{
-                            color: "rgb(15 10 217 / 12%) 98.91%",
+                            color: "white",
                             fontSize: "0.8em",
                             textAlign: "center",
                             width: "100%",
