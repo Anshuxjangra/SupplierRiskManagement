@@ -23,12 +23,15 @@ export default function Home({
   const queryParams = new URLSearchParams(location.search);
   const token = queryParams.get("token");
   if (token) {
+    debugger
     localStorage.setItem("token", token);
   }
   useEffect(() => {
+    debugger
     const auth = localStorage.getItem("token");
     console.log("auth", auth);
     if (auth === null) {
+      debugger
       window.location.href = "https://sparsh.unominda.com/index.aspx";
     } else {
       // dev env details
