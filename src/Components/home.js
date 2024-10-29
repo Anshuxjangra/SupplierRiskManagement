@@ -31,6 +31,7 @@ export default function Home({
     if (auth === null) {
       window.location.href = "https://sparsh.unominda.com/index.aspx";
     } else {
+      // dev env details
       const customHeader = {
         User: "MindaIBk%d5s85s85",
         Password: "6151BIdn25k529sd525siM",
