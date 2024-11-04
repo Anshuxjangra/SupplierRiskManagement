@@ -31,10 +31,12 @@ export default function Home({
     const auth = localStorage.getItem("token");
     console.log("auth", auth);
     if (auth === null) {
+      console.log("no token found")
       debugger
       // window.location.href = "https://sparsh.unominda.com/index.aspx";
     } else {
       // dev env details
+      console.log("token found , will check from here" , auth)
       const customHeader = {
         User: "MindaIBk%d5s85s85",
         Password: "6151BIdn25k529sd525siM",
@@ -43,6 +45,8 @@ export default function Home({
       dispatch(validateToken(customHeader ,queryParams,(res)=>{
         console.log(res);
         if (res.isErrorOccure){
+          console.log("error occured in validation api")
+
           localStorage.removeItem("token");
           // window.location.href = "https://sparsh.unominda.com/index.aspx";
         }
