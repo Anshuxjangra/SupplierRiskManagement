@@ -126,7 +126,7 @@ const FetchData = async ({
   isReqToken,
   stopLoading = true,
 }) => {
-  // debugger
+  debugger
   let baseURL2 = customBaseUrl ? customBaseUrl : "";
   let authData = JSON.parse(localStorage.getItem("authData"));
 
@@ -917,6 +917,7 @@ export const fetchCategories = (request, callback) => {
 };
 export const validateToken = (customHeader,queryParams, callback) => {
   return async (dispatch) => {
+    debugger
     try {
       const res = await FetchData({
         methodType: APIMethod.GET,
