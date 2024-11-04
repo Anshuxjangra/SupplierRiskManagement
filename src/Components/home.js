@@ -32,7 +32,7 @@ export default function Home({
     console.log("auth", auth);
     if (auth === null) {
       debugger
-      window.location.href = "https://sparsh.unominda.com/index.aspx";
+      // window.location.href = "https://sparsh.unominda.com/index.aspx";
     } else {
       // dev env details
       const customHeader = {
@@ -44,7 +44,7 @@ export default function Home({
         console.log(res);
         if (res.isErrorOccure){
           localStorage.removeItem("token");
-          window.location.href = "https://sparsh.unominda.com/index.aspx";
+          // window.location.href = "https://sparsh.unominda.com/index.aspx";
         }
       } ));
     }
