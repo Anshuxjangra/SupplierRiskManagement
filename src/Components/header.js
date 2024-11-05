@@ -35,11 +35,11 @@ export default function Header({ onScroll }) {
   domainData.forEach((domain) => {
     categoryList.domainNames.push(domain.DomainName);
     domain.Businesses.forEach((business) => {
-      if (business.BusinessName) {
-        categoryList.businessNames.push(business.BusinessName.trim());
+      if (business.BusinessName &&  business.Plants.length>0) {
+        categoryList.businessNames.push(business.BusinessName);
         business.Plants.forEach((plant) => {
           if (plant.PlantName) {
-            categoryList.plantNames.push(plant.PlantName.trim());
+            categoryList.plantNames.push(plant.PlantName);
           }
         });
       }
