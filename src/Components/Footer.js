@@ -31,7 +31,7 @@ const Footer = () => {
           className="d-flex flex-column align-items-end rightInfoBox"
         >
           <p style={{ fontSize: "24px", fontWeight: "800", margin: 0 }}>
-            SMART FACTORY
+           DIGITAL FACTORY
           </p>
           <p
             className="interFont"
@@ -82,7 +82,7 @@ const Footer = () => {
           }}
           className="copyrightText"
         >
-          22.10.2024, SmartFactory. All rights are reserved.
+          2024, SmartFactory. All rights are reserved.
         </p>
       </div>
     </div>
