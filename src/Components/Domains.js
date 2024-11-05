@@ -319,7 +319,7 @@ export default function Domains() {
                             return (
                               <a
                                 key={index}
-                                href={!auth ? item.LinkName + "?token=" + auth : item.LinkName}
+                                href={auth ? item.LinkName + "?token=" + auth : item.LinkName}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style={{
