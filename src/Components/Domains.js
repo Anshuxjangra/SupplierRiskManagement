@@ -20,6 +20,7 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(Flip);
 export default function Domains() {
   const dispatch = useDispatch();
+  const auth = localStorage.getItem("token");
 
   //fetching the domainsData starts
   useEffect(() => {
@@ -216,7 +217,11 @@ export default function Domains() {
                   </h3>
                   <h6 className="subHeadingDomain">Businesses</h6>
                   {/* showing business work starts */}
-                  <div ref={domainSelectedRef} id="domainScroll" className="ButtonGroupControl">
+                  <div
+                    ref={domainSelectedRef}
+                    id="domainScroll"
+                    className="ButtonGroupControl"
+                  >
                     {DomainData[domainSelected]?.Businesses.length > 0 &&
                     DomainData[domainSelected]?.Businesses.some(
                       (item) => item.BusinessName && item.Plants.length > 0
@@ -281,7 +286,7 @@ export default function Domains() {
                               // >
                               <button
                                 onClick={() => {
-                                  dispatch(setPlantClicked(item.PlantName))
+                                  dispatch(setPlantClicked(item.PlantName));
                                 }}
                                 key={index}
                                 className={`${
@@ -314,7 +319,7 @@ export default function Domains() {
                             return (
                               <a
                                 key={index}
-                                href={item.LinkName}
+                                href={!auth ? item.LinkName + "?token=" + auth : item.LinkName}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style={{
