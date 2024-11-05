@@ -216,7 +216,7 @@ export default function Domains() {
                   </h3>
                   <h6 className="subHeadingDomain">Businesses</h6>
                   {/* showing business work starts */}
-                  <div ref={domainSelectedRef} className="ButtonGroupControl">
+                  <div ref={domainSelectedRef} id="domainScroll" className="ButtonGroupControl">
                     {DomainData[domainSelected]?.Businesses.length > 0 &&
                     DomainData[domainSelected]?.Businesses.some(
                       (item) => item.BusinessName && item.Plants.length > 0
@@ -255,7 +255,7 @@ export default function Domains() {
                   {/* showing business work ends */}
                   {/* showing plants work starts */}
                   {businessSelected != null && (
-                    <div ref={businessSelectedRef}>
+                    <div id="businessScroll" ref={businessSelectedRef}>
                       <h6
                         style={{ marginTop: "8px" }}
                         className="subHeadingDomain"
@@ -301,7 +301,7 @@ export default function Domains() {
                   {/* showing plants work ends */}
                   {/* showing application work starts */}
                   {plantClicked && (
-                    <div ref={plantSelectedRef}>
+                    <div id="plantScroll" ref={plantSelectedRef}>
                       <h6
                         style={{ marginTop: "8px" }}
                         className="subHeadingDomain"

@@ -18,6 +18,8 @@ import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 export default function Header({ onScroll }) {
   const dispatch = useDispatch();
   const domainData = useSelector((state) => state.restApiState.DomainData);
+  const businessSelected = useSelector((state) => state.domain.businessIndex);
+  const plantClicked = useSelector((state) => state.domain.plantClicked);
   // const [activeItem, setActiveItem] = useState("Home");
   const [expandedItem, setExpandedItem] = useState(null); // State for expanded mobile menu item
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -89,21 +91,34 @@ export default function Header({ onScroll }) {
     if (i === 2) {
       let index = globalFunctions.findDomainIndex(item, domainData);
       dispatch(setDomainSelected(index));
-      const targetElement = document.getElementById("domains");
+      const targetElement = document.getElementById("domainScroll");
       targetElement.scrollIntoView({
         behavior: "smooth",
         block: "end",
       });
-      // window.scrollBy(0, -window.innerHeight / 2);
     } else if (i === 3) {
       let { businessIndex: bi, domainIndex: di } =
         globalFunctions.findDomainAndBusinessIndices(item, domainData);
       dispatch(setDomainSelected(di));
       dispatch(setBusinessSelected(bi));
+      if (businessSelected != null) {
+        const targetElement = document.getElementById("businessScroll");
+        targetElement.scrollIntoView({
+          behavior: "smooth",
+          block: "end",
+        });
+      }
     } else if (i === 4) {
       dispatch(setPlantIndices({ plantName: item, domainData: domainData }));
       dispatch(setPlantSelected(item));
       dispatch(setPlantClicked(item));
+      if (plantClicked) {
+        const targetElement = document.getElementById("plantScroll");
+        targetElement.scrollIntoView({
+          behavior: "smooth",
+          block: "end",
+        });
+      }
     }
   };
 
