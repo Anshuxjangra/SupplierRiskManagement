@@ -17,59 +17,58 @@ import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 
 export default function Header({ onScroll }) {
   const dispatch = useDispatch();
-  const domainData = useSelector((state)=>state.restApiState.DomainData)
+  const domainData = useSelector((state) => state.restApiState.DomainData);
   // const [activeItem, setActiveItem] = useState("Home");
   const [expandedItem, setExpandedItem] = useState(null); // State for expanded mobile menu item
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-//storing the sperate list in the navItems start
-const categoryList = {
-  domainNames: [],
-  businessNames: [],
-  plantNames: []
-};
+  //storing the sperate list in the navItems start
+  const categoryList = {
+    domainNames: [],
+    businessNames: [],
+    plantNames: [],
+  };
 
-// Extract domain names, business names, and plant names
-domainData.forEach(domain => {
-  categoryList.domainNames.push(domain.DomainName);
-  domain.Businesses.forEach(business => {
-    if (business.BusinessName) {
-      categoryList.businessNames.push(business.BusinessName.trim());
-      business.Plants.forEach(plant => {
-        if (plant.PlantName) {
-          categoryList.plantNames.push(plant.PlantName.trim());
-        }
-      });
-    }
+  // Extract domain names, business names, and plant names
+  domainData.forEach((domain) => {
+    categoryList.domainNames.push(domain.DomainName);
+    domain.Businesses.forEach((business) => {
+      if (business.BusinessName) {
+        categoryList.businessNames.push(business.BusinessName.trim());
+        business.Plants.forEach((plant) => {
+          if (plant.PlantName) {
+            categoryList.plantNames.push(plant.PlantName.trim());
+          }
+        });
+      }
+    });
   });
-});
 
-// Create the navItems structure
-const solutionsList = [
-  "Internet Of Things",
-  "Manufacturing Execution System",
-  "Warehouse Management",
-  "Energy Monitoring System",
-  "Robotic Process Automation",
-  "Advanced Planning System",
-
-]
-const idMapping = {
-  "Internet Of Things": "iot",
-  "Manufacturing Execution System": "mes",
-  "Warehouse Management": "wms",
-  "Energy Monitoring System": "ems",
-  "Robotic Process Automation": "rpa",
-  "Advanced Planning System": "aps",
-};
-const navItems = [
-  { title: "Home", list: [] },
-  { title: "Solution", list: solutionsList },
-  { title: "Domain", list: categoryList.domainNames },
-  { title: "Business", list: categoryList.businessNames },
-  { title: "Plant", list: categoryList.plantNames },
-];
-//storing the sperate list in the navItems end
+  // Create the navItems structure
+  const solutionsList = [
+    "Internet Of Things",
+    "Manufacturing Execution System",
+    "Warehouse Management",
+    "Energy Monitoring System",
+    "Robotic Process Automation",
+    "Advanced Planning System",
+  ];
+  const idMapping = {
+    "Internet Of Things": "iot",
+    "Manufacturing Execution System": "mes",
+    "Warehouse Management": "wms",
+    "Energy Monitoring System": "ems",
+    "Robotic Process Automation": "rpa",
+    "Advanced Planning System": "aps",
+  };
+  const navItems = [
+    { title: "Home", list: [] },
+    { title: "Solution", list: solutionsList },
+    { title: "Domain", list: categoryList.domainNames },
+    { title: "Business", list: categoryList.businessNames },
+    { title: "Plant", list: categoryList.plantNames },
+  ];
+  //storing the sperate list in the navItems end
 
   const handleMenuClick = (item) => {
     // setActiveItem(item);
@@ -77,26 +76,32 @@ const navItems = [
   };
 
   const handleNavButtonClick = (item, i) => {
-    if (i===1){
+    if (i === 1) {
       const id = idMapping[item];
-    const targetElement = document.getElementById(id);
-    if (targetElement) {
-      targetElement.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start', // Adjusts the position in the viewport
-      });
-    }
+      const targetElement = document.getElementById(id);
+      if (targetElement) {
+        targetElement.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
     }
     if (i === 2) {
-      let index = globalFunctions.findDomainIndex(item,domainData);
+      let index = globalFunctions.findDomainIndex(item, domainData);
       dispatch(setDomainSelected(index));
+      const targetElement = document.getElementById("domains");
+      targetElement.scrollIntoView({
+        behavior: "smooth",
+        block: "end",
+      });
+      // window.scrollBy(0, -window.innerHeight / 2);
     } else if (i === 3) {
       let { businessIndex: bi, domainIndex: di } =
-        globalFunctions.findDomainAndBusinessIndices(item,domainData);
+        globalFunctions.findDomainAndBusinessIndices(item, domainData);
       dispatch(setDomainSelected(di));
       dispatch(setBusinessSelected(bi));
     } else if (i === 4) {
-      dispatch(setPlantIndices({ plantName: item , domainData : domainData }));
+      dispatch(setPlantIndices({ plantName: item, domainData: domainData }));
       dispatch(setPlantSelected(item));
       dispatch(setPlantClicked(item));
     }
@@ -148,7 +153,7 @@ const navItems = [
                   <div
                     style={{
                       position: "absolute",
-                      top: "32px",
+                      top: "30px",
                       right: "0em",
                       backgroundColor: " #464c75fc",
                       border: "1px solid #464c75fc",
@@ -156,8 +161,8 @@ const navItems = [
                       zIndex: 2,
                       minWidth: "12em",
                       borderRadius: "1em",
-                      maxHeight : "400px",
-                      overflowY : "auto"
+                      maxHeight: "400px",
+                      overflowY: "auto",
                     }}
                     className="d-flex flex-column"
                   >
@@ -195,7 +200,6 @@ const navItems = [
               </>
             </li>
           ))}
-     
         </ul>
       </div>
 
@@ -244,7 +248,6 @@ const navItems = [
                     style={{
                       paddingLeft: "1em", // Indentation for sub-items
                       backgroundColor: "#f9f9f9", // Optional background color for sub-items
-                      
                     }}
                   >
                     {item.list.map((subItem, index) => (

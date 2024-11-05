@@ -65,7 +65,7 @@ const SwiperSlider = () => {
       direction="vertical"
       style={{ height: "100%" }}
       autoplay={{
-        delay: 1500, // Time in milliseconds between slides
+        delay: 3000, // Time in milliseconds between slides
         disableOnInteraction: false, // Keep autoplay running after user interactions
       }}
       loop = {true}
