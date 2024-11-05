@@ -25,6 +25,8 @@ export default function Home({
   if (token) {
     debugger
     localStorage.setItem("token", token);
+  }else{
+    localStorage.removeItem("token");
   }
   useEffect(() => {
     debugger
