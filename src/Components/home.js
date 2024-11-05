@@ -43,13 +43,10 @@ export default function Home({
       };
       const queryParams = `Token=${token}`
       dispatch(validateToken(customHeader ,queryParams,(res)=>{
-        console.log(res);
-        if (res.isErrorOccure){
-          console.log("error occured in validation api")
-
-          localStorage.removeItem("token");
-          window.location.href = "https://sparsh.unominda.com/index.aspx";
-        }
+        // console.log(res);
+        // if (res.isErrorOccure){
+    
+        // }
       } ));
     }
   });

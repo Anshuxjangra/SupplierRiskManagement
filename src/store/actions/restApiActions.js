@@ -126,7 +126,7 @@ const FetchData = async ({
   isReqToken,
   stopLoading = true,
 }) => {
-  debugger
+  debugger;
   let baseURL2 = customBaseUrl ? customBaseUrl : "";
   let authData = JSON.parse(localStorage.getItem("authData"));
 
@@ -915,9 +915,9 @@ export const fetchCategories = (request, callback) => {
     }
   };
 };
-export const validateToken = (customHeader,queryParams, callback) => {
+export const validateToken = (customHeader, queryParams, callback) => {
   return async (dispatch) => {
-    debugger
+    debugger;
     try {
       const res = await FetchData({
         methodType: APIMethod.GET,
@@ -926,15 +926,18 @@ export const validateToken = (customHeader,queryParams, callback) => {
         isNotMINDaURL: false,
         dispatch: dispatch,
         isEncypted: false,
-        customHeader : customHeader,
-        params : queryParams
+        customHeader: customHeader,
+        params: queryParams,
       });
 
-      if (res.Status === "Success") {
+      if (res[0].Status === "Success") {
         if (callback) {
           callback(res);
         }
       } else {
+        console.log("error occured in validation api");
+        window.location.href = "https://sparsh.unominda.com/index.aspx";
+        localStorage.removeItem("token");
         const errorResponse = {
           isErrorOccure: true,
           errorUrl: ApiConstant.validateToken,
