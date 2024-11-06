@@ -31,7 +31,7 @@ const Footer = () => {
           className="d-flex flex-column align-items-end rightInfoBox"
         >
           <p style={{ fontSize: "24px", fontWeight: "800", margin: 0 }}>
-           DIGITAL FACTORY
+           DIGITAL SMART FACTORY
           </p>
           <p
             className="interFont"

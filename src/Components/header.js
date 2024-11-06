@@ -101,6 +101,7 @@ export default function Header({ onScroll }) {
         globalFunctions.findDomainAndBusinessIndices(item, domainData);
       dispatch(setDomainSelected(di));
       dispatch(setBusinessSelected(bi));
+      dispatch(setPlantClicked(""))
       if (businessSelected != null) {
         const targetElement = document.getElementById("businessScroll");
         targetElement.scrollIntoView({

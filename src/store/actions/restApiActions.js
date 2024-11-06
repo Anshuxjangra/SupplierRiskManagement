@@ -936,7 +936,7 @@ export const validateToken = (customHeader, queryParams, callback) => {
         }
       } else {
         console.log("error occured in validation api");
-        // window.location.href = "https://sparsh.unominda.com/index.aspx";
+        window.location.href = "https://sparsh.unominda.com/index.aspx";
         localStorage.removeItem("token");
         const errorResponse = {
           isErrorOccure: true,
