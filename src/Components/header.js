@@ -91,6 +91,7 @@ export default function Header({ onScroll }) {
     if (i === 2) {
       let index = globalFunctions.findDomainIndex(item, domainData);
       dispatch(setDomainSelected(index));
+      dispatch(setPlantClicked(""))
       const targetElement = document.getElementById("domainScroll");
       targetElement.scrollIntoView({
         behavior: "smooth",
