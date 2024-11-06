@@ -23,33 +23,31 @@ export default function Home({
   const queryParams = new URLSearchParams(location.search);
   const token = queryParams.get("token");
   if (token) {
-    debugger
     localStorage.setItem("token", token);
-  }else{
+  } else {
     localStorage.removeItem("token");
   }
   useEffect(() => {
-    debugger
     const auth = localStorage.getItem("token");
     console.log("auth", auth);
     if (auth === null) {
-      console.log("no token found")
-      debugger
+      console.log("no token found");
       window.location.href = "https://sparsh.unominda.com/index.aspx";
     } else {
       // dev env details
-      console.log("token found , will check from here" , auth)
+      console.log("token found , will check from here", auth);
       const customHeader = {
         User: "MindaIBk%d5s85s85",
         Password: "6151BIdn25k529sd525siM",
       };
-      const queryParams = `Token=${token}`
-      dispatch(validateToken(customHeader ,queryParams,(res)=>{
-        // console.log(res);
-        // if (res.isErrorOccure){
-    
-        // }
-      } ));
+      const queryParams = `Token=${token}`;
+      dispatch(
+        validateToken(customHeader, queryParams, (res) => {
+          // console.log(res);
+          // if (res.isErrorOccure){
+          // }
+        })
+      );
     }
   });
   const auth = localStorage.getItem("token");
@@ -406,7 +404,13 @@ export default function Home({
                           return (
                             <a
                               key={index}
-                              href={item.isActive ? auth ? item.LinkName + "?token=" + auth : item.LinkName : ""}
+                              href={
+                                item.isActive
+                                  ? auth
+                                    ? item.LinkName + "?token=" + auth
+                                    : item.LinkName
+                                  : ""
+                              }
                               target="_blank"
                               style={{
                                 fontFamily: "Manrope, sans-serif",
@@ -541,7 +545,13 @@ export default function Home({
                           return (
                             <a
                               key={index}
-                              href={item.isActive ? auth ? item.LinkName + "?token=" + auth : item.LinkName : ""}
+                              href={
+                                item.isActive
+                                  ? auth
+                                    ? item.LinkName + "?token=" + auth
+                                    : item.LinkName
+                                  : ""
+                              }
                               target="_blank"
                               style={{ fontFamily: "Manrope, sans-serif" }}
                               rel="noopener noreferrer"
@@ -646,7 +656,13 @@ export default function Home({
                           return (
                             <a
                               key={index}
-                              href={item.isActive ? auth ? item.LinkName + "?token=" + auth : item.LinkName : ""}
+                              href={
+                                item.isActive
+                                  ? auth
+                                    ? item.LinkName + "?token=" + auth
+                                    : item.LinkName
+                                  : ""
+                              }
                               target="_blank"
                               style={{
                                 fontFamily: "Manrope, sans-serif",
@@ -762,7 +778,13 @@ export default function Home({
                           return (
                             <a
                               key={index}
-                              href={item.isActive ? auth ? item.LinkName + "?token=" + auth : item.LinkName : ""}
+                              href={
+                                item.isActive
+                                  ? auth
+                                    ? item.LinkName + "?token=" + auth
+                                    : item.LinkName
+                                  : ""
+                              }
                               target="_blank"
                               style={{ fontFamily: "Manrope, sans-serif" }}
                               rel="noopener noreferrer"
@@ -867,7 +889,13 @@ export default function Home({
                           return (
                             <a
                               key={index}
-                              href={item.isActive ? auth ? item.LinkName + "?token=" + auth : item.LinkName : ""}
+                              href={
+                                item.isActive
+                                  ? auth
+                                    ? item.LinkName + "?token=" + auth
+                                    : item.LinkName
+                                  : ""
+                              }
                               target="_blank"
                               style={{
                                 fontFamily: "Manrope, sans-serif",
@@ -983,7 +1011,13 @@ export default function Home({
                           return (
                             <a
                               key={index}
-                              href={item.isActive ? auth ? item.LinkName + "?token=" + auth : item.LinkName : ""}
+                              href={
+                                item.isActive
+                                  ? auth
+                                    ? item.LinkName + "?token=" + auth
+                                    : item.LinkName
+                                  : ""
+                              }
                               target="_blank"
                               style={{ fontFamily: "Manrope, sans-serif" }}
                               rel="noopener noreferrer"

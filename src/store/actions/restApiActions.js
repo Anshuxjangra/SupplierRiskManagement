@@ -126,7 +126,6 @@ const FetchData = async ({
   isReqToken,
   stopLoading = true,
 }) => {
-  debugger;
   let baseURL2 = customBaseUrl ? customBaseUrl : "";
   let authData = JSON.parse(localStorage.getItem("authData"));
 
@@ -468,13 +467,11 @@ const FetchData = async ({
       return imgUrl;
     } else {
       try {
-        // debugger
         const res = await axios.get(completeURL, {
           headers: reqHeaders,
           // timeout: 1000 * 25000,
         });
         console.log(res);
-        // debugger
         if (res && res.data) {
           if (res.data.status >= 500) {
             let resReqData = {
@@ -711,7 +708,6 @@ export const setIsLoading = (flag) => {
 //         // request: request,  //for post requests to send the payload
 //       });
 //       if (res) {
-//         // debugger;
 //         dispatch({
 //           type: ReduxValues.RestApiActions.SET_ALL_DOMAINS,
 //           payload: res,
@@ -917,7 +913,6 @@ export const fetchCategories = (request, callback) => {
 };
 export const validateToken = (customHeader, queryParams, callback) => {
   return async (dispatch) => {
-    debugger;
     try {
       const res = await FetchData({
         methodType: APIMethod.GET,
@@ -950,6 +945,9 @@ export const validateToken = (customHeader, queryParams, callback) => {
         }
       }
     } catch (error) {
+      console.log("catch error occured in validation api");
+      window.location.href = "https://sparsh.unominda.com/index.aspx";
+      localStorage.removeItem("token");
       if (callback) {
         callback({
           isErrorOccure: true,
