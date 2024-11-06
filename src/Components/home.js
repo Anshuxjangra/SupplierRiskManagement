@@ -34,11 +34,11 @@ export default function Home({
       console.log("no token found");
       window.location.href = "https://sparsh.unominda.com/index.aspx";
     } else {
-      // dev env details
+      // prod env details
       console.log("token found , will check from here", auth);
       const customHeader = {
-        User: "MindaIBk%d5s85s85",
-        Password: "6151BIdn25k529sd525siM",
+        User: "Mind85$32aIBk%d5s85s85", //prod username
+        Password: "6151BI%&@@#dn25k529sd525siM", // pod password
       };
       const queryParams = `Token=${token}`;
       dispatch(
