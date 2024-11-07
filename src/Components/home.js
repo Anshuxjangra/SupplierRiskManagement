@@ -37,8 +37,8 @@ export default function Home({
       // prod env details
       console.log("token found , will check from here", auth);
       const customHeader = {
-        User: "Mind85$32aIBk%d5s85s85", //prod username
-        Password: "6151BI%&@@#dn25k529sd525siM", // pod password
+        User: "MindaIBk%d5s85s85", //prod username
+        Password: "6151BIdn25k529sd525siM", // prod password
       };
       const queryParams = `Token=${token}`;
       dispatch(
