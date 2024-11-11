@@ -22,12 +22,29 @@ export default function Domains() {
   const dispatch = useDispatch();
   const auth = localStorage.getItem("token");
 
-  //fetching the domainsData starts
-  useEffect(() => {
-    dispatch(fetchAllDomains());
-  }, [dispatch]);
-  //fetching the domainsData ends
+  const [retryCount, setRetryCount] = useState(0); // Track retry count
   const DomainData = useSelector((state) => state.restApiState.DomainData);
+
+  const fetchDomainData = () => {
+    // Dispatch action to fetch domain data
+    dispatch(fetchAllDomains());
+  };
+
+  const retryFetchDomainData = () => {
+    if (retryCount < 3) {
+      fetchDomainData(); // Retry fetching domain data
+      setRetryCount(retryCount + 1); // Increment retry count
+    } else {
+      console.error("Max retries reached for fetching Domain Data");
+    }
+  };
+
+  useEffect(() => {
+    // Only try to fetch domain data if it's empty and retry count is less than 3
+    if (!DomainData || DomainData.length === 0) {
+      retryFetchDomainData();
+    }
+  }, [dispatch, DomainData, retryCount]);
   // gsap animation work starts
   useGSAP(() => {
     // const state = Flip.getState(businessSelectedRef.current);
@@ -319,7 +336,11 @@ export default function Domains() {
                             return (
                               <a
                                 key={index}
-                                href={auth ? item.LinkName + "?token=" + auth : item.LinkName}
+                                href={
+                                  auth
+                                    ? item.LinkName + "?token=" + auth
+                                    : item.LinkName
+                                }
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style={{

@@ -32,7 +32,7 @@ export default function Home({
     console.log("auth", auth);
     if (auth === null) {
       console.log("no token found");
-      window.location.href = "https://sparsh.unominda.com/index.aspx";
+      // window.location.href = "https://sparsh.unominda.com/index.aspx";
     } else {
       // prod env details
       console.log("token found , will check from here", auth);
@@ -98,48 +98,111 @@ export default function Home({
   const [apsPlants, setApsPlants] = useState([]);
   const [rpaPlants, setRpaPlants] = useState([]);
 
+  // Retry count for each category
+  const [retryCounts, setRetryCounts] = useState({
+    IOT: 0,
+    EMS: 0,
+    WMS: 0,
+    MES: 0,
+    APS: 0,
+    RPA: 0,
+  });
+
   // Categories to fetch
   const categories = ["IOT", "EMS", "WMS", "MES", "APS", "RPA"];
-  useEffect(() => {
-    const fetchCategoryPlants = (category) => {
-      const reqBody = { categoryname: category };
-      dispatch(
-        fetchPlants(reqBody, (res) => {
-          if (res && !res.isErrorOccure) {
-            switch (category) {
-              case "IOT":
-                setIotPlants(res);
-                break;
-              case "EMS":
-                setEmsPlants(res);
-                break;
-              case "WMS":
-                setWmsPlants(res);
-                break;
-              case "MES":
-                setMesPlants(res);
-                break;
-              case "APS":
-                setApsPlants(res);
-                break;
-              case "RPA":
-                setRpaPlants(res);
-                break;
-              default:
-                break;
-            }
-          } else {
-            console.error(`Data fetch failed for ${category}`, res);
-          }
-        })
-      );
-    };
 
-    // Fetch data for each category
+  const fetchCategoryPlants = (category) => {
+    const reqBody = { categoryname: category };
+
+    dispatch(
+      fetchPlants(reqBody, (res) => {
+        if (res && !res.isErrorOccure) {
+          switch (category) {
+            case "IOT":
+              setIotPlants(res);
+              break;
+            case "EMS":
+              setEmsPlants(res);
+              break;
+            case "WMS":
+              setWmsPlants(res);
+              break;
+            case "MES":
+              setMesPlants(res);
+              break;
+            case "APS":
+              setApsPlants(res);
+              break;
+            case "RPA":
+              setRpaPlants(res);
+              break;
+            default:
+              break;
+          }
+        } else {
+          console.error(`Data fetch failed for ${category}`, res);
+        }
+      })
+    );
+  };
+
+  const retryFetch = (category, retryCount) => {
+    if (retryCount < 3) {
+      fetchCategoryPlants(category); // Retry fetching data
+      setRetryCounts((prevCounts) => ({
+        ...prevCounts,
+        [category]: retryCount + 1,
+      }));
+      console.log("retry", retryCount, category);
+    } else {
+      console.log(`Max retries reached for ${category}`);
+    }
+  };
+
+  useEffect(() => {
     categories.forEach((category) => {
-      fetchCategoryPlants(category);
+      // Only attempt to fetch if the category's data is empty
+      if (retryCounts[category] < 3) {
+        switch (category) {
+          case "IOT":
+            if (iotPlants.length === 0)
+              retryFetch(category, retryCounts[category]);
+            break;
+          case "EMS":
+            if (emsPlants.length === 0)
+              retryFetch(category, retryCounts[category]);
+            break;
+          case "WMS":
+            if (wmsPlants.length === 0)
+              retryFetch(category, retryCounts[category]);
+            break;
+          case "MES":
+            if (mesPlants.length === 0)
+              retryFetch(category, retryCounts[category]);
+            break;
+          case "APS":
+            if (apsPlants.length === 0)
+              retryFetch(category, retryCounts[category]);
+            break;
+          case "RPA":
+            if (rpaPlants.length === 0)
+              retryFetch(category, retryCounts[category]);
+            break;
+          default:
+            break;
+        }
+      }
     });
-  }, [dispatch]);
+  }, [
+    dispatch,
+    iotPlants,
+    emsPlants,
+    wmsPlants,
+    mesPlants,
+    apsPlants,
+    rpaPlants,
+    retryCounts,
+  ]);
   //fetching all the domains ends
 
   //api data fetching work ends
