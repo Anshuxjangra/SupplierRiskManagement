@@ -147,7 +147,7 @@ export default function Home({
   };
 
   const retryFetch = (category, retryCount) => {
-    if (retryCount < 3) {
+    if (retryCount < 5) {
       fetchCategoryPlants(category); // Retry fetching data
       setRetryCounts((prevCounts) => ({
         ...prevCounts,

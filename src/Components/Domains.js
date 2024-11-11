@@ -31,7 +31,7 @@ export default function Domains() {
   };
 
   const retryFetchDomainData = () => {
-    if (retryCount < 3) {
+    if (retryCount < 5) {
       fetchDomainData(); // Retry fetching domain data
       setRetryCount(retryCount + 1); // Increment retry count
     } else {
