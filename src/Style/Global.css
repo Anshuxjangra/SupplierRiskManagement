@@ -1,0 +1,326 @@
+* {
+  font-family: "Playfair Display";
+}
+body {
+  font-family: "Playfair Display";
+}
+
+.subText {
+  /* font-family: 'Roboto', sans-serif; */
+  font-family: "Manrope", sans-serif !important;
+}
+.leftSection {
+  background-color: #bcdaff;
+  min-height: 87vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.RightSection {
+  background-color: #0f2634;
+  min-height: 87vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.headingMine {
+  font-weight: 800;
+  font-size: 40px;
+  color: #bcdaff;
+  max-width: 80%;
+}
+.subHeading {
+  font-size: 22px;
+  font-weight: 600;
+  /* color: #BCDAFF; */
+  color: #ffffff;
+  max-width: 80%;
+  font-style: italic;
+}
+
+.subText {
+  margin-top: 1rem;
+  font-size: 16px;
+  font-weight: 400;
+  color: #bcdaff;
+  max-width: 80%;
+}
+/* leanr more button css */
+.learnMore {
+  color: black;
+  background-color: #bcdaff;
+  padding: 0.8em 1.1em;
+  width: 9em;
+  border: none;
+  border-radius: 6px;
+}
+/* card/image border with shadows and all whit dark nature */
+.darkCardBorder {
+  border: 2px solid #bcdaff;
+  box-shadow: 0px 4px 40px rgba(188, 218, 255, 0.5),
+    inset 0px 2px 30px rgba(188, 218, 255, 0.3);
+  border-radius: 6px;
+}
+/* some css for light solution component */
+.lightCardBorder {
+  border: 2px solid black;
+  border-radius: 6px;
+}
+.lightLearnMore {
+  color: white;
+  background-color: #0f2634;
+  padding: 0.8em 1.1em;
+  width: 9em;
+  border: none;
+  border-radius: 6px;
+}
+.btnBright {
+  color: black;
+  background-color: #bcdaff;
+  border: 1px solid #0f2634;
+  border-radius: 500px !important;
+  padding: 8px 36px;
+  margin: 1rem 1rem;
+  min-width: 11rem !important;
+}
+.btnDark {
+  color: white;
+  background-color: #0f2634;
+  border: 1px solid #0f2634;
+  border-radius: 500px !important;
+  padding: 8px 36px;
+  margin: 1rem 1rem;
+  min-width: 11rem !important;
+}
+/* card flip animation */
+.content {
+  perspective: 500px;
+}
+
+.flip-card {
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  transition: transform 1s;
+  transform-style: preserve-3d;
+}
+
+.front,
+.back {
+  height: 100%;
+  width: 387px;
+  line-height: 300px;
+  color: #03446a;
+  text-align: center;
+  font-size: 60px;
+  border-radius: 5px;
+  backface-visibility: hidden;
+  /* flex-wrap: wrap; */
+  max-height: 385px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+}
+
+.back {
+  /* From https://css.glass */
+  background: linear-gradient(135deg, #f1f8e9, #e1f5fe);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8.1px);
+  -webkit-backdrop-filter: blur(8.1px);
+  /* border: 1px solid rgba(151, 151, 186, 0.6); */
+  position: absolute;
+  top: 0;
+  gap: 0.2em;
+  color: black;
+  height: 365px;
+  transform: rotateY(180deg);
+  padding: 0.2em;
+}
+.backDark {
+  background: linear-gradient(
+    181.35deg,
+    rgb(3 18 42 / 94%) 1.15%,
+    rgb(36 36 34 / 0%) 98.91%
+  );
+}
+
+/* Flipping effects */
+.flip-card.flipped {
+  transform: rotateY(180deg);
+}
+
+/* button css starts */
+
+button {
+  color: #ffffff;
+  background: transparent; /* No background color */
+  border: 4px solid transparent; /* Create space for gradient border */
+  border-radius: 12px; /* Border radius for the button */
+  padding: 8px 24px;
+  font-weight: 600;
+  font-size: 13px;
+  position: relative; /* For positioning */
+  transition: transform 0.3s, box-shadow 0.3s; /* Button scale transition and box shadow */
+  font-family: "Manrope", sans-serif !important;
+  margin: 2px 12px;
+  cursor: pointer; /* Change cursor to pointer */
+  box-shadow: 0 0 0 3px transparent; /* Create space for the outer shadow */
+}
+
+/* Gradient border styles for in-progress button */
+.inProgressButton {
+  position: relative; /* For positioning */
+  background: linear-gradient(
+    210deg,
+    #08ffb8 20.72%,
+    #30f47e 51.46%,
+    #77bc08 86.6%
+  );
+  z-index: 999;
+  border-radius: 14px;
+  width: 70%;
+  /* min-height: 3.5em; */
+  background-clip: padding-box;
+}
+
+.inProgressButton::before {
+  /* min-height: 2.5em; */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 3px;
+  background-color: rgba(3, 18, 42, 0.94);
+  border-radius: 14px; /* Match button's border radius */
+  z-index: -1; /* Send behind the button text */
+}
+.inProgressButtonLight {
+  position: relative; /* For positioning */
+  background: linear-gradient(
+    210deg,
+    #02c58e 20.72%,
+    #30f47e 51.46%,
+    #77bc08 86.6%
+  );
+  z-index: 999;
+  border-radius: 14px;
+  width: 70%;
+  background-clip: padding-box;
+  /* min-height: 2.5em; */
+}
+
+.inProgressButtonLight::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 3px;
+  background: linear-gradient(135deg, #f1f8e9, #e1f5fe);
+  border-radius: inherit; /* Match button's border radius */
+  z-index: -1; /* Send behind the button text */
+}
+
+.completeButton {
+  position: relative; /* For positioning */
+  overflow: hidden; /* Hide overflow for rounded corners */
+  background: linear-gradient(
+    86.06deg,
+    #f7dd41 48.84%,
+    #f5ed47 54.05%,
+    #ff8c21 93.13%
+  );
+  z-index: 999;
+  border-radius: 14px;
+  pointer-events: none;
+  cursor: not-allowed;
+  width: 70%;
+}
+
+.completeButton::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 3px;
+  background-color: rgba(3, 18, 42, 0.94);
+  border-radius: 12px; /* Match button's border radius */
+  z-index: -1; /* Send behind the button text */
+}
+.completeButtonLight {
+  position: relative; /* For positioning */
+  overflow: hidden; /* Hide overflow for rounded corners */
+  background: linear-gradient(
+    86.06deg,
+    #f7dd41 48.84%,
+    #f5ed47 54.05%,
+    #ff8c21 93.13%
+  );
+  z-index: 999;
+  border-radius: 14px;
+  pointer-events: none;
+  cursor: not-allowed;
+  width: 70%;
+  min-height: 40px;
+}
+
+.completeButtonLight::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 3px;
+  background: linear-gradient(135deg, #f1f8e9, #e1f5fe);
+  border-radius: 12px; /* Match button's border radius */
+  z-index: -1; /* Send behind the button text */
+}
+
+/* mini slider css starts here */
+.miniSliderBox {
+  height: 5em;
+  width: 5em;
+  display: flex;
+  background-color: white;
+  overflow: hidden;
+  border-radius: 100%;
+  padding: 0.8em;
+}
+
+/* button zoom effect on hover of the card */
+.buttonScale {
+  display: inline-block; /* Ensure the element can be scaled properly */
+  animation: scaleAnimation 0.6s infinite alternate; /* Use animation */
+}
+@keyframes scaleAnimation {
+  0% {
+    transform: scale(1); /* Original size */
+  }
+  100% {
+    transform: scale(1.2); /* Scaled up */
+  }
+}
+
+.interFont {
+  font-family: "Inter", sans-serif !important;
+}
+/* hidding the icons scroll trigger animation on small screen */
+@media (max-width: 615px) {
+  .content-bar {
+    display: none !important;
+  }
+}

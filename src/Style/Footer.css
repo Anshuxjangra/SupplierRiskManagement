@@ -1,0 +1,28 @@
+.footer {
+}
+.rightInfoBox{
+
+}
+.text-center-md{
+}
+
+/* Media query for screens below md (less than 768px) */
+@media (max-width: 767.98px) {
+    .copyrightText{
+        font-size: 14px !important;
+    }
+    .footer {
+        flex-direction: column;
+    }
+    .rightInfoBox{
+        align-items: center;
+    }
+    .text-center-md{
+        text-align: center !important;
+    }
+    .footer div {
+        width: 90% !important;
+        align-items: center !important;
+        margin-top: 2em;
+    }
+}
