@@ -55,17 +55,12 @@ function App() {
         <Grandopening onClick={startTimer} />
       ) : ( */}
         <Router>
-          <Header onScroll={scrollToSection} />
+         
           <Routes>
             <Route
               path="/"
               element={
-                <Home
-                  solutionsRef={solutionsRef}
-                  domainRef={domainRef}
-                  plantRef={plantRef}
-                  businessRef={businessRef}
-                />
+                <Home />
               }
             />
           </Routes>
