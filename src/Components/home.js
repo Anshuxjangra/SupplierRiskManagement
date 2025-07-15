@@ -9,13 +9,9 @@ import gsap from "gsap";
 import SwiperSlider from "./SwiperSlider";
 import { useDispatch } from "react-redux";
 import { fetchPlants, validateToken } from "../Store/actions/restApiActions";
-<<<<<<< HEAD
-import { useLocation, useNavigate } from "react-router-dom";
-=======
 import { useLocation,  } from "react-router-dom";
 import checkEncription from "../utilities/CASHeUtils";
 
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home({
@@ -127,11 +123,6 @@ export default function Home({
           switch (category) {
             case "IOT":
               setIotPlants(res);
-<<<<<<< HEAD
-              break;
-            case "EMS":
-              setEmsPlants(res);
-=======
               // checkEncription("my-secret-key");
               const result = checkEncription("Gautam", "apul", "706685awSI5rgDtP",);
                 console.log("Returned:", result);
@@ -139,7 +130,6 @@ export default function Home({
             case "EMS":
               setEmsPlants(res);
               console.log(emsPlants, res, "testEms");
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
               break;
             case "WMS":
               setWmsPlants(res);
@@ -162,8 +152,6 @@ export default function Home({
       })
     );
   };
-<<<<<<< HEAD
-=======
   const iotPlantsAllData = [
     { _id: "X053", group: "MILD4", plant: "MILD4_CORP_ALL", scode: "MILD9jFd576ajed4TTG", UrlCode: "mild4corpall_dkmtg" },
     { _id: "X039", group: "MILD4", plant: "MILD4_GUJ_ASY", scode: "MILD9jFd576ajed4TTG", UrlCode: "mild4gujasy_wqctbh" },
@@ -255,7 +243,6 @@ export default function Home({
     }
     return false;
   };
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
 
   const retryFetch = (category, retryCount) => {
     if (retryCount < 5) {
@@ -477,13 +464,10 @@ export default function Home({
     },
   ];
   console.log("url", document.querySelectorAll(".learnMore")[0]);
-<<<<<<< HEAD
-=======
   
   const matchedPlants = iotPlantsAllData.filter(iotPlant =>  
     iotPlants.some(item => item.PlantName === iotPlant.plant)  
   );  
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
   return (
     <div>
       <div className="text-center">
@@ -580,20 +564,6 @@ export default function Home({
                       />
                     </div>
                     <div id="plantCardsIOT" className="back backDark">
-<<<<<<< HEAD
-                      {iotPlants.length > 0 ? (
-                        iotPlants?.map((item, index) => {
-                          return (
-                            <a
-                              key={index}
-                              href={
-                                item.isActive
-                                  ? auth
-                                    ? item.LinkName + "?token=" + auth
-                                    : item.LinkName
-                                  : ""
-                              }
-=======
                     {iotPlants.length > 0 ? (  
                     iotPlants.map((item, index) => {  
                       const plantCode = plantNameToCodeMap[item.PlantName];  
@@ -627,7 +597,6 @@ export default function Home({
                               //     : ""
                               // }
                               href={url} // The constructed URL
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                               target="_blank"
                               style={{
                                 fontFamily: "Manrope, sans-serif",
@@ -688,10 +657,7 @@ export default function Home({
               style={{ backgroundColor: "white" }}
               className="RightSection"
             >
-<<<<<<< HEAD
-=======
               
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
               <h3 style={{ color: "black" }} className="headingMine">
                 Manufacturing Execution System
               </h3>
@@ -769,11 +735,7 @@ export default function Home({
                               href={
                                 item.isActive
                                   ? auth
-<<<<<<< HEAD
-                                    ? item.LinkName + "?token=" + auth
-=======
                                     ? item.LinkName + "&token=" + auth
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                                     : item.LinkName
                                   : ""
                               }
@@ -884,11 +846,7 @@ export default function Home({
                               href={
                                 item.isActive
                                   ? auth
-<<<<<<< HEAD
-                                    ? item.LinkName + "?token=" + auth
-=======
                                     ? item.LinkName + "&token=" + auth
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                                     : item.LinkName
                                   : ""
                               }
@@ -1004,26 +962,19 @@ export default function Home({
                     <div id="plantCardsEMS" className="back">
                       {emsPlants.length > 0 ? (
                         emsPlants?.map((item, index) => {
-<<<<<<< HEAD
-=======
                           // console.log("Application Data item:", item);
 
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                           return (
                             <a
                               key={index}
                               href={
                                 item.isActive
                                   ? auth
-<<<<<<< HEAD
-                                    ? item.LinkName + "?token=" + auth
-=======
                                     ? checkPlantForToken(item.PlantName)
                                       ? item.LinkName +
                                         "&Token=" +
                                         checkPlantForToken(item.PlantName)
                                       : item.LinkName + "&token=" + auth
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                                     : item.LinkName
                                   : ""
                               }
@@ -1036,11 +987,7 @@ export default function Home({
                                   : "completeButtonLight"
                               } btn`}
                             >
-<<<<<<< HEAD
-                              {item.PlantName}
-=======
                               {item?.PlantName}
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                             </a>
                           );
                         })
@@ -1138,11 +1085,7 @@ export default function Home({
                               href={
                                 item.isActive
                                   ? auth
-<<<<<<< HEAD
-                                    ? item.LinkName + "?token=" + auth
-=======
                                     ? item.LinkName + "&token=" + auth
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                                     : item.LinkName
                                   : ""
                               }
@@ -1264,11 +1207,7 @@ export default function Home({
                               href={
                                 item.isActive
                                   ? auth
-<<<<<<< HEAD
-                                    ? item.LinkName + "?token=" + auth
-=======
                                     ? item.LinkName + "&token=" + auth
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                                     : item.LinkName
                                   : ""
                               }

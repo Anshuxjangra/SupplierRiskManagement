@@ -69,10 +69,7 @@ const Images = {
   bannerIcon_5,
   copyrightIcon,
   openingVideo,
-<<<<<<< HEAD
-=======
   grandOpeningBg,
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
   openingNewVideo
 };
 export default Images;

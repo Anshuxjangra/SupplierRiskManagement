@@ -159,10 +159,7 @@ export default function Domains() {
       })
     );
   }, [plantClicked]);
-<<<<<<< HEAD
-=======
   console.log("applicationData", applicationData);
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
   // const [businessSelected, setBusinessSelected] = useState(null);
   //imageLinks arranged in the order of domains in data
   const ImagesLink = [
@@ -393,25 +390,18 @@ export default function Domains() {
                       <div className="ButtonGroupControl">
                         {applicationData &&
                           applicationData?.map((item, index) => {
-<<<<<<< HEAD
-=======
                             console.log("Application Data item:", item);
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                             return (
                               <a
                                 key={index}
                                 href={
                                   auth
-<<<<<<< HEAD
-                                    ? item.LinkName + "?token=" + auth
-=======
                                     ? checkPlantForToken(plantClicked) &&
                                       item.CategoryName === "EMS"
                                       ? item.LinkName +
                                         "&Token=" +
                                         checkPlantForToken(plantClicked)
                                       : item.LinkName + "&token=" + auth
->>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                                     : item.LinkName
                                 }
                                 target="_blank"
