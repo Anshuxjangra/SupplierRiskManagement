@@ -33,6 +33,7 @@ import bannerIcon_5 from "./Icon_5.png";
 import copyrightIcon from "./copyrightIcon.png";
 import openingVideo from "./opening.mp4";
 import openingNewVideo from "./curtains.mp4";
+import grandOpeningBg from "./grandOpeningBg.png";
 
 import bgVedio from "./waterDropEffect.mp4";
 
@@ -68,6 +69,10 @@ const Images = {
   bannerIcon_5,
   copyrightIcon,
   openingVideo,
+<<<<<<< HEAD
+=======
+  grandOpeningBg,
+>>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
   openingNewVideo
 };
 export default Images;

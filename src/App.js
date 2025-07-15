@@ -3,9 +3,22 @@ import "./App.css";
 import Header from "./Components/header"; // Ensure the component file is named Header.js
 import Home from "./Components/home"; // Ensure the component file is named Home.js
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+<<<<<<< HEAD
 
 function App() {
 
+=======
+// import Grandopening from "./Components/Grandopening";
+function App() {
+  //work for grand opening starts
+  // const [showGrandOpening, setShowGrandOpening] = useState(true);
+  // const startTimer = () => {
+  //   setTimeout(() => {
+  //     setShowGrandOpening(false);
+  //   }, 2500);
+  // };
+  //work for grand opening ends
+>>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
 
   //check for authentication
   // useEffect(() => {
@@ -44,7 +57,9 @@ function App() {
 
   return (
     <div>
-    
+      {/* {showGrandOpening ? (
+        <Grandopening onClick={startTimer} />
+      ) : ( */}
         <Router>
           <Header onScroll={scrollToSection} />
           <Routes>

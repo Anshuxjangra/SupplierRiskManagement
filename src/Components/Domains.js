@@ -38,6 +38,63 @@ export default function Domains() {
       console.error("Max retries reached for fetching Domain Data");
     }
   };
+  // let AutologinData={
+  //         2715 - Rinder Hosur - https://ems.unominda.com/?Token=umlrh
+  //     2201 - Densoten Bawal - https://ems.unominda.com/?Token=densob
+  //     1003 - Switch Pantnagar - https://ems.unominda.com/?Token=umlsp
+  //     2712 - Rinder Bahadurgarh - https://ems.unominda.com/?Token=umlrb
+  //     2711 - Rinder Pune - https://ems.unominda.com/?Token=umlrp
+  //     1001 - Switch Manesar - https://ems.unominda.com/?Token=xyz
+
+  //   1066 - Alloy Wheel SUPA - https://ems.unominda.com/?Token=umlsupa
+  // 3402 - UMLEVSPL - https://ems.unominda.com/?Token=umlev
+  // 2714 - UML Sonipat - https://ems.unominda.com/?Token=umlsoni
+  // 1008 - Switch Hosur - https://ems.unominda.com/?Token=umlsh
+  // 1408 - MRPL Gujarat - https://ems.unominda.com/?Token=mrplguj
+  // }
+  const AutologinData = {
+    "Rinder Hosur": "https://ems.unominda.com/?Token=umlrh",
+    "Densoten Bawal": "https://ems.unominda.com/?Token=densob",
+    "Switch Pantnagar": "https://ems.unominda.com/?Token=umlsp",
+    "Rinder Bahadurgarh": "https://ems.unominda.com/?Token=umlrb",
+    "Rinder Pune": "https://ems.unominda.com/?Token=umlrp",
+    "Switch Manesar": "https://ems.unominda.com/?Token=xyz",
+  };
+
+  const checkPlantForToken = (plantName) => {
+    debugger
+    console.log("plantname", plantName);
+    if (plantName === "MTNI- Bawal\r\n") {
+      return "densob";
+    } else if (plantName === "UML-Rinder Hosur") {
+      return "umlrh";
+    } else if (plantName === "UML-Switch-Pantnagar") {
+      return "umlsp";
+    } else if (plantName === "UML - Rinder Bahadurgarh\r\n") {
+      return "umlrb";
+    } else if (plantName === "UML-Rinder Pune") {
+      return "umlrp";
+    } else if (plantName === "UML-Switch Manesar") {
+      return "xyz";
+    } else if (plantName === "UML - Alloy Wheel Division - 2W\r\n") {
+      return "umlsupa";
+    } else if (plantName === "UNOMINDA EV SYSTEMS PRIVATE LIMITED") {
+      return "umlev";
+    } else if (plantName === "UML-Rinder Sonipath") {
+      return "umlsoni";
+    } else if (plantName === "UML-Switch Hosur") {
+      return "umlsh";
+    } else if (plantName === "MRPL-Gujrat") {
+      return "mrplguj";
+    } else if (plantName === "UML-Lighting Khed") {
+      return "lkhed";
+    } else if (plantName === "MIL- Switch PUNE") {
+      return "swpune";
+    }
+    return false;
+  };
+
+  // https://digitalfactory.unominda.com/?token=706685KoycQ1Ehs6
   useEffect(() => {
     // Only try to fetch domain data if it's empty and retry count is less than 3
     if (!DomainData || DomainData.length === 0) {
@@ -102,6 +159,10 @@ export default function Domains() {
       })
     );
   }, [plantClicked]);
+<<<<<<< HEAD
+=======
+  console.log("applicationData", applicationData);
+>>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
   // const [businessSelected, setBusinessSelected] = useState(null);
   //imageLinks arranged in the order of domains in data
   const ImagesLink = [
@@ -332,12 +393,25 @@ export default function Domains() {
                       <div className="ButtonGroupControl">
                         {applicationData &&
                           applicationData?.map((item, index) => {
+<<<<<<< HEAD
+=======
+                            console.log("Application Data item:", item);
+>>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                             return (
                               <a
                                 key={index}
                                 href={
                                   auth
+<<<<<<< HEAD
                                     ? item.LinkName + "?token=" + auth
+=======
+                                    ? checkPlantForToken(plantClicked) &&
+                                      item.CategoryName === "EMS"
+                                      ? item.LinkName +
+                                        "&Token=" +
+                                        checkPlantForToken(plantClicked)
+                                      : item.LinkName + "&token=" + auth
+>>>>>>> 6801958b2e92a70b6ad28e53c665cd68c6884daf
                                     : item.LinkName
                                 }
                                 target="_blank"
