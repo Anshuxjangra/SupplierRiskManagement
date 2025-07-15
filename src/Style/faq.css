@@ -1,0 +1,56 @@
+.accordion-item {
+    font-family: 'Manrope', sans-serif; /* Ensure the font is applied here */
+    min-width: 80%;
+    text-align: left;
+
+    background-color: #0f2634 !important;
+  }
+
+  .MuiAccordion-rounded{
+    margin: 8px 0px;
+    padding: 4px 0px;
+    background-color: #0f2634 !important;
+    color: #fff !important;
+  }
+  .accordion-title {
+    font-family: 'Manrope', sans-serif; /* Title font style */
+  }
+  
+  .accordion-content {
+    font-family: 'Manrope', sans-serif; /* Content font style */
+  }
+  
+  /* Optional: Override MUI styles if needed */
+  .MuiAccordionDetails-root {
+    font-family: 'Manrope', sans-serif; /* Content font style */
+  }
+
+  .css-eqpfi5-MuiAccordionSummary-content.Mui-expanded {
+    margin: 20px 0;
+    font-family: Manrope, sans-serif;
+}
+.MuiAccordionDetails-root.css-15v22id-MuiAccordionDetails-root strong{
+    font-family: Manrope, sans-serif;
+}
+.MuiAccordionDetails  p ,dl, ol, ul, li ,strong{
+    font-family: Manrope, sans-serif;
+}
+.MuiAccordionDetails-root.css-15v22id-MuiAccordionDetails-root p{
+    font-family: Manrope, sans-serif;
+}
+.MuiAccordionDetails  strong{
+    font-family: Manrope, sans-serif;
+}
+.MuiAccordionDetails  ul{
+    font-family: Manrope, sans-serif;
+}
+.MuiAccordionDetails  ul li{
+    font-family: Manrope, sans-serif;
+}
+
+.MuiAccordionSummary{
+    font-family: Manrope, sans-serif;
+}
+.MuiAccordionSummary-content.MuiAccordionSummary-contentGutters.css-eqpfi5-MuiAccordionSummary-content {
+    font-family: Manrope, sans-serif;
+}

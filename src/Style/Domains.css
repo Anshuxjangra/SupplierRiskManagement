@@ -1,0 +1,189 @@
+/* Domain Design changes */
+.Box {
+  /* max-width: 129px; */
+  transition: transform 0.5s ease;
+  opacity: 0.6;
+}
+.Box:hover {
+  transform: scale(1.05);
+  opacity: 1;
+}
+.imageparent {
+  background-color: #cfdddd;
+  min-width: 190px;
+  max-width: 270px;
+  min-height: 120px;
+  border-radius: 22px;
+}
+
+.parentContent {
+  background-color: #bcdaff;
+  border-radius: 22px;
+  min-width: 190px;
+  max-width: 270px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parentContent h2 {
+  color: #0f2634;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 24px;
+  text-align: center;
+}
+
+.LeftBtnSection {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  background-color: #fff;
+  min-height: 366px;
+  border-radius: 4rem 0rem 0rem 4rem;
+  margin-left: 23px;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  padding-left: 8px;
+  justify-content: flex-start;
+}
+
+.ButtonGroupControl {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.headingMineDomain {
+  color: #0f2634;
+  font-size: 25px;
+  font-weight: 700;
+  padding: 0.5rem 1.4rem;
+  text-align: start;
+}
+.subHeadingDomain {
+  color: #0f2634;
+  /* font-size: 32px; */
+  font-weight: 700;
+  padding: 0rem 1.4rem;
+  text-align: start;
+}
+
+.btnDesignMine {
+  color: #0f2634;
+  background-color: #fff;
+  border: 1px solid #0f2634;
+  border-radius: 8px;
+  padding: 6px 29px;
+  margin: 0.4rem 1rem;
+  font-size: 12px;
+}
+.btnDesignMine:hover {
+  color: white;
+  background-color: #0f2634;
+}
+/* dark color button */
+.btnDark {
+  color: white;
+  background-color: #0f2634;
+  border: 1px solid #0f2634;
+  border-radius: 8px !important;
+  padding: 6px 29px;
+  margin: 0.4rem 1rem;
+  font-size: 12px;
+}
+/* bright color button */
+.btnBright {
+  color: black;
+  background-color: #bcdaff;
+  /* border: 1px solid #0F2634; */
+  border-radius: 8px;
+  padding: 8px 36px;
+  margin: 1rem 1rem;
+}
+
+.NewRightDesign {
+  background-color: #fff;
+  max-height: 366px;
+}
+.disabled {
+  cursor: not-allowed; /* Change cursor to indicate it's not clickable */
+  color: #706f6f; /* Change text color to a lighter shade */
+  background-color: #f5f5f5; /* Light background color for disabled state */
+  border: 1px solid #a0a0a0; /* Border matches the text color */
+  border-radius: 8px; /* Same border radius */
+  padding: 6px 29px;
+  margin: 0.4rem 1rem;
+  opacity: 0.6; /* Slightly reduce opacity for disabled effect */
+  pointer-events: none; /* Prevent any click events */
+  font-size: 12px;
+}
+.disabledAnchor {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.domainRightImage {
+  /* position: absolute;
+  top: -12%;
+  left: 15%; */
+}
+
+@media (max-width: 768px) {
+  .LeftBtnSection {
+    border-radius: 0;
+    margin-left: 0;
+  }
+  .domainRightImage {
+    position: relative;
+    top: 0;
+    left: 0;
+  }
+  .sliderH2{
+    font-size: 1.4em;
+  }
+  .sliderH3{
+    font-size: 1.2em;
+  }
+}
+@media (max-width: 1200px) {
+  .Box {
+    margin: 1rem 2rem;
+  }
+}
+/* @media (max-width: 570px) {
+  .Box {
+    margin: 1rem 2.5rem;
+  }
+}
+@media (max-width: 461px) {
+  .Box {
+    max-width: 129px;
+    margin: 1rem 0rem;
+  }
+} */
+/* coming soon text animation */
+.comingSoon {
+  display: inline-block; /* Ensure the element can be scaled properly */
+  animation: scaleAnimation 0.6s infinite alternate; /* Use animation */
+}
+@keyframes scaleAnimation {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.2); /* Scaled up */
+  }
+}
+/* centering the big image of domains on mobile sceens */
+.imgContainingDiv {
+  align-items: end;
+}
+@media (max-width: 767px) {
+  .imgContainingDiv {
+    align-items: center;
+  }
+}

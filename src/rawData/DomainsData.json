@@ -1,0 +1,121 @@
+[
+  {
+      "DomainID": 1,
+      "DomainName": "Electronics & Control Systems",
+      "Businesses": [
+          {
+              "BusinessID": 1,
+              "BusinessName": "UML- Switch Division",
+              "Plants": [
+                  {
+                      "PlantID": 1,
+                      "PlantName": "UML SWITCH Manesar",
+                      "LinkName": "https://digitalfactory-milsw-pm84d54.azurewebsites.net/v02/milswmnsrasy_vqhqq/dashboard"
+                  },
+                  {
+                      "PlantID": 2,
+                      "PlantName": "UML SWITCH Hosur",
+                      "LinkName": "https://digitalfactory-milsw-pm84d54.azurewebsites.net/v02/milswhsrasy_vtmmgn/dashboard"
+                  }
+              ]
+          },
+          {
+              "BusinessID": 2,
+              "BusinessName": "Mindarika (MRPL)",
+              "Plants": [
+                  {
+                      "PlantID": 3,
+                      "PlantName": "MRPL-Gujrat",
+                      "LinkName": "https://digitalfactory-mrpl-mh74d54d.azurewebsites.net/v02/uc/login"
+                  },
+                  {
+                      "PlantID": 4,
+                      "PlantName": "MRPL - Manesar",
+                      "LinkName": "https://digitalfactory-mrpl-mh74d54d.azurewebsites.net/v02/mrplmnsrasy_fqstfy/dashboard"
+                  },
+                  {
+                      "PlantID": 5,
+                      "PlantName": "MRPL - Chennai",
+                      "LinkName": "https://digitalfactory-mrpl-mh74d54d.azurewebsites.net/v02/mrplchnasy_dkbvkys/lineperformance"
+                  }
+              ]
+          }
+      ]
+  },
+  {
+      "DomainID": 2,
+      "DomainName": "Light Metal & Powertrain Systems",
+      "Businesses": [
+          {
+              "BusinessID": 3,
+              "BusinessName": "Sensors",
+              "Plants": [
+                  {
+                      "PlantID": 7,
+                      "PlantName": "MRPL-Pune",
+                      "LinkName": "https://digitalfactory-mrpl-mh74d54d.azurewebsites.net/v02/mrplpuneasy_fxunxa/dashboard"
+                  },
+                  {
+                      "PlantID": 10,
+                      "PlantName": "SUPA - IOT",
+                      "LinkName": "https://appcenter.datonis.io/login"
+                  },
+                  {
+                      "PlantID": 11,
+                      "PlantName": "WAD",
+                      "LinkName": "https://lakshya.unominda.com/Identity/Account/Login"
+                  }
+              ]
+          }
+      ]
+  },
+  {
+      "DomainID": 3,
+      "DomainName": "Safety & Comfort Systems",
+      "Businesses": [
+          {
+              "BusinessID": null,
+              "BusinessName": null,
+              "Plants": []
+          }
+      ]
+  },
+  {
+      "DomainID": 4,
+      "DomainName": "After Market",
+      "Businesses": [
+          {
+              "BusinessID": null,
+              "BusinessName": null,
+              "Plants": []
+          }
+      ]
+  },
+  {
+      "DomainID": 5,
+      "DomainName": "Lighting & Acoustics Systems",
+      "Businesses": [
+          {
+              "BusinessID": 5,
+              "BusinessName": "UML- Lighting 2W",
+              "Plants": [
+                  {
+                      "PlantID": 9,
+                      "PlantName": "Minda Rinder Hosur",
+                      "LinkName": "https://digitalfactory-rinder-rm94d54.azurewebsites.net/v02/rindhsrasy_mzmetpg/dashboard"
+                  },
+                  {
+                      "PlantID": 15,
+                      "PlantName": "Minda Rinder Sonipat",
+                      "LinkName": "https://digitalfactory-milsw-pm84d54.azurewebsites.net/v02/milswhsrasy_vtmmgn/dashboard"
+                  },
+                  {
+                      "PlantID": 16,
+                      "PlantName": "Minda Rinder Bahadurgarh",
+                      "LinkName": "https://digitalfactory-rinder-rm94d54.azurewebsites.net/v02/rindbhadasy_bmwfjr/dashboard"
+                  }
+              ]
+          }
+      ]
+  }
+]
