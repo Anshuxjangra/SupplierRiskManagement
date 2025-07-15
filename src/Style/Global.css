@@ -274,10 +274,6 @@ button {
   pointer-events: none;
   cursor: not-allowed;
   width: 70%;
-<<<<<<< HEAD
-  min-height: 40px;
-=======
->>>>>>> abca4f8068cb4c4d201e062c91d07b44aa272495
 }
 
 .completeButtonLight::before {
