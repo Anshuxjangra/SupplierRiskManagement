@@ -35,7 +35,7 @@ export default function Home({
     console.log("auth", auth);
     if (auth === null) {
       console.log("no token found");
-       window.location.href = "https://sparsh.unominda.com/index.aspx";
+      //  window.location.href = "https://sparsh.unominda.com/index.aspx";
     } else {
       // prod env details
       console.log("token found , will check from here", auth);
