@@ -9,9 +9,7 @@ import gsap from "gsap";
 import SwiperSlider from "./SwiperSlider";
 import { useDispatch } from "react-redux";
 import { fetchPlants, validateToken } from "../Store/actions/restApiActions";
-import { useLocation,  } from "react-router-dom";
-import checkEncription from "../utilities/CASHeUtils";
-
+import { useLocation, useNavigate } from "react-router-dom";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home({
@@ -31,11 +29,10 @@ export default function Home({
   }
   useEffect(() => {
     const auth = localStorage.getItem("token");
-    debugger
     console.log("auth", auth);
     if (auth === null) {
       console.log("no token found");
-       window.location.href = "https://sparsh.unominda.com/index.aspx";
+      // window.location.href = "https://sparsh.unominda.com/index.aspx";
     } else {
       // prod env details
       console.log("token found , will check from here", auth);
@@ -123,13 +120,9 @@ export default function Home({
           switch (category) {
             case "IOT":
               setIotPlants(res);
-              // checkEncription("my-secret-key");
-              const result = checkEncription("Gautam", "apul", "706685awSI5rgDtP",);
-                console.log("Returned:", result);
               break;
             case "EMS":
               setEmsPlants(res);
-              console.log(emsPlants, res, "testEms");
               break;
             case "WMS":
               setWmsPlants(res);
@@ -151,97 +144,6 @@ export default function Home({
         }
       })
     );
-  };
-  const iotPlantsAllData = [
-    { _id: "X053", group: "MILD4", plant: "MILD4_CORP_ALL", scode: "MILD9jFd576ajed4TTG", UrlCode: "mild4corpall_dkmtg" },
-    { _id: "X039", group: "MILD4", plant: "MILD4_GUJ_ASY", scode: "MILD9jFd576ajed4TTG", UrlCode: "mild4gujasy_wqctbh" },
-    { _id: "X040", group: "MILD4", plant: "MILD4_MNSR_ASY", scode: "MILD9jFd576ajed4TTG", UrlCode: "mild4mnsrasy_ddrcj" },
-    { _id: "X072", group: "MILD4", plant: "MILD4_MNSR_PP", scode: "MILD9jFd576ajed4TTG", UrlCode: "mild4mnsrpp_ddrcj" },
-    { _id: "X073", group: "MILD4", plant: "MILD4_PUN_ASY", scode: "MILD9jFd576ajed4TTG", UrlCode: "mild4puneasy_wqbtbh" },
-    { _id: "X062", group: "MILD4", plant: "MILD4_PUN_PP", scode: "MILD9jFd576ajed4TTG", UrlCode: "mild4punepp_wqctbh" },
-    { _id: "X054", group: "MILSW", plant: "MILSW_CORP_ALL", scode: "MILSWhaDC6vasr2TGS5", UrlCode: "milswcorpall_srcxm" },
-    { _id: "X056", group: "MILSW", plant: "MILSW_HSR_ASY", scode: "MILSWhaDC6vasr2TGS5", UrlCode: "milswhsrasy_vtmmgn" },
-    { _id: "X049", group: "MILSW", plant: "MILSW_MNSR_ASY", scode: "MILSWhaDC6vasr2TGS5", UrlCode: "milswmnsrasy_vqhqq" },
-    { _id: "X074", group: "MILSW", plant: "MILSW_MNSR_DC", scode: "MILSWhaDC6vasr2TGS5", UrlCode: "milswmnsrdc_ykvjqm" },
-    { _id: "X046", group: "MILSW", plant: "MILSW_MNSR_PP", scode: "MILSWhaDC6vasr2TGS5", UrlCode: "milswmnsrpp_ykvjqm" },
-    { _id: "X035", group: "MRPL", plant: "MRPL_CHN_ASY", scode: "MRPL7theTr52g87Wxcf", UrlCode: "mrplchnasy_dkbvkys" },
-    { _id: "X052", group: "MRPL", plant: "MRPL_CORP_ALL", scode: "MRPL7theTr52g87Wxcf", UrlCode: "mrplcorpall_gkujeysc" },
-    { _id: "X071", group: "MRPL", plant: "MRPL_FKNR_PP", scode: "MRPL7tunTr52g87Wxcf", UrlCode: "mrplfknrpp_ntdtcxb" },
-    { _id: "T071", group: "MRPL", plant: "MRPL_FKNR_PP", scode: "MRPL7theTr52g87Wxcf", UrlCode: "mrplfknrpp_ntdtcxc" },
-    { _id: "X014", group: "MRPL", plant: "MRPL_GGNPP", scode: "MRPL7theTr52g87Wxcf", UrlCode: "mrplmnsrpp_ntdtcxc" },
-    { _id: "X034", group: "MRPL", plant: "MRPL_GUJ_ASY", scode: "MRPL7theTr52g87Wxcf", UrlCode: "mrplgujasy_qsgryjc" },
-    { _id: "X033", group: "MRPL", plant: "MRPL_MNSR_ASY", scode: "MRPL7theTr52g87Wxcf", UrlCode: "mrplmnsrasy_fqstfy" },
-    { _id: "T033", group: "MRPL", plant: "MRPL_MNSR_ASY", scode: "MRPL7tunTr52g87Wxcf", UrlCode: "mrplmnsrasy_fqstun" },
-    { _id: "X036", group: "MRPL", plant: "MRPL_PUN_ASY", scode: "MRPL7theTr52g87Wxcf", UrlCode: "mrplpuneasy_fxunxa" },
-    { _id: "X051", group: "MRPL", plant: "RIND_BHAD_ASY", scode: "RIND56HfgWsx&hd9h42", UrlCode: "rindbhadasy_bmwfjr" },
-    { _id: "X048", group: "MRPL", plant: "RIND_HSR_ASY", scode: "RIND56HfgWsx&hd9h42", UrlCode: "rindhsrasy_mzmetpg" },
-    { _id: "X047", group: "MRPL", plant: "RIND_SON_ASY", scode: "RIND56HfgWsx&hd9h42", UrlCode: "rindsoniasy_jhwckc" },
-    { _id: "X050", group: "RIND", plant: "RIND_CORP_ALL", scode: "RIND56HfgWsx&hd9h42", UrlCode: "rindcorpall_ufwtrr" }
-  ];
-  const plantNameToCodeMap = {  
-    "UML-Switch Manesar": "MILSW_MNSR_ASY",  
-    "UML-Switch Hosur": "MILSW_HSR_ASY",  
-    "MRPL-Gujrat": "MRPL_GUJ_ASY",  
-    "MRPL - Manesar": "MRPL_MNSR_ASY",  
-    "MRPL - Chennai": "MRPL_CHN_ASY",  
-    "MRPL-Pune": "MRPL_PUN_ASY",  
-    "Minda Rinder Hosur": "RIND_HSR_ASY",  
-    "UML - Alloy Wheel Division - 2W": "MILD4_CORP_ALL",  // guessing, please verify if different  
-    "UML - Wheel Assembly Division": "MILSW_CORP_ALL",    // guessing, please verify if different  
-    "Minda Rinder Sonipat": "RIND_SON_ASY",  
-    "MRPL-Corporate All": "MRPL_CORP_ALL",  
-    "MRPL-FKNR PP": "MRPL_FKNR_PP",  
-    "MRPL-GGNPP": "MRPL_GGNPP",  
-    "MRPL-Rind BHAD ASY": "RIND_BHAD_ASY",  
-    "MRPL-Rind SON ASY": "RIND_SON_ASY",  
-    "MILD4-Gujrat ASY": "MILD4_GUJ_ASY",  
-    "MILD4-Manesar ASY": "MILD4_MNSR_ASY",  
-    "MILD4-Manesar PP": "MILD4_MNSR_PP",  
-    "MILD4-Pune ASY": "MILD4_PUN_ASY",  
-    "MILD4-Pune PP": "MILD4_PUN_PP",  
-    "MILSW-MNSR DC": "MILSW_MNSR_DC",  
-    "MILSW-MNSR PP": "MILSW_MNSR_PP",  
-    "MILSW-MNSR ASY": "MILSW_MNSR_ASY",  
-    "MILSW-HSR ASY": "MILSW_HSR_ASY",  
-    "MILSW-Corporate All": "MILSW_CORP_ALL",  
-    "MRPL-Chennai ASY": "MRPL_CHN_ASY",  
-    "MRPL-FKNR PP Tun": "T071",  // This is an _id, adjust if needed  
-    "MRPL-MNSR ASY Tun": "T033", // This is an _id, adjust if needed  
-    // Add or adjust as per your exact naming conventions  
-  };  
-  
-
-  const checkPlantForToken = (plantName) => {
-    console.log("plantname", plantName);
-    if (plantName === "MTNI- Bawal\r\n") {
-      
-      return "densob";
-    } else if (plantName === "UML-Rinder Hosur") {
-      return "umlrh";
-    } else if (plantName === "UML-Switch-Pantnagar") {
-      return "umlsp";
-    } else if (plantName === "UML - Rinder Bahadurgarh\r\n") {
-      return "umlrb";
-    } else if (plantName === "UML-Rinder Pune") {
-      return "umlrp";
-    } else if (plantName === "UML-Switch Manesar") {
-      return "xyz";
-    } else if (plantName === "UML - Alloy Wheel Division - 2W\r\n") {
-      return "umlsupa";
-    } else if (plantName === "UNOMINDA EV SYSTEMS PRIVATE LIMITED") {
-      return "umlev";
-    } else if (plantName === "UML-Rinder Sonipath") {
-      return "umlsoni";
-    } else if (plantName === "UML-Switch Hosur") {
-      return "umlsh";
-    } else if (plantName === "MRPL-GUJRAT") {
-      return "mrplguj";
-    } else if (plantName === "UML-Lighting Khed") {
-      return "lkhed";
-    } else if (plantName === "MIL- Switch PUNE") {
-      return "swpune";
-    }
-    return false;
   };
 
   const retryFetch = (category, retryCount) => {
@@ -464,10 +366,6 @@ export default function Home({
     },
   ];
   console.log("url", document.querySelectorAll(".learnMore")[0]);
-  
-  const matchedPlants = iotPlantsAllData.filter(iotPlant =>  
-    iotPlants.some(item => item.PlantName === iotPlant.plant)  
-  );  
   return (
     <div>
       <div className="text-center">
@@ -564,39 +462,18 @@ export default function Home({
                       />
                     </div>
                     <div id="plantCardsIOT" className="back backDark">
-                    {iotPlants.length > 0 ? (  
-                    iotPlants.map((item, index) => {  
-                      const plantCode = plantNameToCodeMap[item.PlantName];  
-
-                      // if (!plantCode) {  
-                      //   console.warn(`No plant code found for: ${item.PlantName}`);  
-                      //   return null;  
-                      // }  
-
-                      // const matchedPlant = iotPlantsAllData.find(value => value.plant === plantCode);  
-
-                      // if (!matchedPlant) {  
-                      //   console.warn(`No matching plant data for code: ${plantCode}`);  
-                      //   return null;  
-                      // }  
-
-                      // const url = item.isActive  
-                      //   ? `${item.LinkName}&token=${localStorage.getItem("token") || 'null'}&id=${matchedPlant._id || 'undefined'}&plant=${encodeURIComponent(matchedPlant.plant)}&scode=${matchedPlant.scode || 'undefined'}&urlcode=${matchedPlant.UrlCode || 'undefined'}`  
-                      //   : "";  
-                      const url = item.isActive
-                            ? `${item.LinkName}&token=${localStorage.getItem("token") || 'null'}`
-                            : "";
+                      {iotPlants.length > 0 ? (
+                        iotPlants?.map((item, index) => {
                           return (
                             <a
                               key={index}
-                              // href={
-                              //   item.isActive
-                              //     ? auth
-                              //       ? item.LinkName + "?token=" + auth
-                              //       : item.LinkName
-                              //     : ""
-                              // }
-                              href={url} // The constructed URL
+                              href={
+                                item.isActive
+                                  ? auth
+                                    ? item.LinkName + "?token=" + auth
+                                    : item.LinkName
+                                  : ""
+                              }
                               target="_blank"
                               style={{
                                 fontFamily: "Manrope, sans-serif",
@@ -657,7 +534,6 @@ export default function Home({
               style={{ backgroundColor: "white" }}
               className="RightSection"
             >
-              
               <h3 style={{ color: "black" }} className="headingMine">
                 Manufacturing Execution System
               </h3>
@@ -735,7 +611,7 @@ export default function Home({
                               href={
                                 item.isActive
                                   ? auth
-                                    ? item.LinkName + "&token=" + auth
+                                    ? item.LinkName + "?token=" + auth
                                     : item.LinkName
                                   : ""
                               }
@@ -846,7 +722,7 @@ export default function Home({
                               href={
                                 item.isActive
                                   ? auth
-                                    ? item.LinkName + "&token=" + auth
+                                    ? item.LinkName + "?token=" + auth
                                     : item.LinkName
                                   : ""
                               }
@@ -962,19 +838,13 @@ export default function Home({
                     <div id="plantCardsEMS" className="back">
                       {emsPlants.length > 0 ? (
                         emsPlants?.map((item, index) => {
-                          // console.log("Application Data item:", item);
-
                           return (
                             <a
                               key={index}
                               href={
                                 item.isActive
                                   ? auth
-                                    ? checkPlantForToken(item.PlantName)
-                                      ? item.LinkName +
-                                        "&Token=" +
-                                        checkPlantForToken(item.PlantName)
-                                      : item.LinkName + "&token=" + auth
+                                    ? item.LinkName + "?token=" + auth
                                     : item.LinkName
                                   : ""
                               }
@@ -987,7 +857,7 @@ export default function Home({
                                   : "completeButtonLight"
                               } btn`}
                             >
-                              {item?.PlantName}
+                              {item.PlantName}
                             </a>
                           );
                         })
@@ -1085,7 +955,7 @@ export default function Home({
                               href={
                                 item.isActive
                                   ? auth
-                                    ? item.LinkName + "&token=" + auth
+                                    ? item.LinkName + "?token=" + auth
                                     : item.LinkName
                                   : ""
                               }
@@ -1207,7 +1077,7 @@ export default function Home({
                               href={
                                 item.isActive
                                   ? auth
-                                    ? item.LinkName + "&token=" + auth
+                                    ? item.LinkName + "?token=" + auth
                                     : item.LinkName
                                   : ""
                               }
